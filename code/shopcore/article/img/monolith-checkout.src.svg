@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1280 720" width="1280" height="720"
+     font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Build 01: the monolith checkout</title>
+  <desc>The shopper calls one process. CheckoutService calls eight modules as plain method calls inside one database transaction, writes the order to one schema, and loyalty points and the email follow after commit.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M1 1 L7 4 L1 7" fill="none" stroke="#232F3E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .title { font-size: 20px; font-weight: 600; fill: #232F3E; }
+      .eyebrow { font-size: 10px; letter-spacing: 0.08em; fill: #5F6B7A; }
+      .name { font-size: 12px; font-weight: 600; fill: #232F3E; text-anchor: middle; }
+      .sub, .elabel { font-size: 10px; fill: #5F6B7A; text-anchor: middle; }
+      .group { font-size: 12px; font-weight: 600; fill: #232F3E; }
+      .legend { font-size: 10px; fill: #5F6B7A; }
+      .edge { fill: none; stroke: #232F3E; stroke-width: 1.2; marker-end: url(#arrow); }
+      .noarrow { marker-end: none; }
+      .async { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+  <text class="title" x="40" y="44">Build 01, monolith: one checkout is one local transaction</text>
+  <text class="eyebrow" x="40" y="64">EVERY STEP IS A METHOD CALL; A DECLINED PAYMENT ROLLS BACK STOCK, COUPON AND ORDER TOGETHER</text>
+  <rect x="40" y="336" width="96" height="48" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="88" y="358">Shopper</text>
+  <text class="sub" x="88" y="372">POST /checkout</text>
+  <rect x="184" y="96" width="728" height="552" fill="none" stroke="#7D8998" stroke-width="1" stroke-dasharray="6 4"/>
+  <text class="group" x="200" y="120">shopcore-monolith (1 JVM, 1 transaction)</text>
+  <path class="edge" d="M140 360 H244"/>
+  <rect x="248" y="332" width="160" height="56" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="328" y="358">CheckoutService</text>
+  <text class="sub" x="328" y="372">@Transactional</text>
+  <path class="edge noarrow" d="M408 360 H480"/>
+  <path class="edge noarrow" d="M480 166 V530"/>
+  <path class="edge" d="M480 166 H540"/>
+  <rect x="484" y="150" width="32" height="16" fill="#FFFFFF"/>
+  <text class="elabel" x="500" y="162">call</text>
+  <rect x="544" y="144" width="200" height="44" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="644" y="164">cart</text>
+  <text class="sub" x="644" y="178">read the cart</text>
+  <path class="edge" d="M480 218 H540"/>
+  <rect x="484" y="202" width="32" height="16" fill="#FFFFFF"/>
+  <text class="elabel" x="500" y="214">call</text>
+  <rect x="544" y="196" width="200" height="44" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="644" y="216">customer</text>
+  <text class="sub" x="644" y="230">tier, address, lock points</text>
+  <path class="edge" d="M480 270 H540"/>
+  <rect x="484" y="254" width="32" height="16" fill="#FFFFFF"/>
+  <text class="elabel" x="500" y="266">call</text>
+  <rect x="544" y="248" width="200" height="44" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="644" y="268">catalog</text>
+  <text class="sub" x="644" y="282">sellable variants</text>
+  <path class="edge" d="M480 322 H540"/>
+  <rect x="484" y="306" width="32" height="16" fill="#FFFFFF"/>
+  <text class="elabel" x="500" y="318">call</text>
+  <rect x="544" y="300" width="200" height="44" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="644" y="320">pricing</text>
+  <text class="sub" x="644" y="334">quote: promo, coupon, tax</text>
+  <path class="edge" d="M480 374 H540"/>
+  <rect x="484" y="358" width="32" height="16" fill="#FFFFFF"/>
+  <text class="elabel" x="500" y="370">call</text>
+  <rect x="544" y="352" width="200" height="44" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="644" y="372">inventory</text>
+  <text class="sub" x="644" y="386">reserve stock rows</text>
+  <path class="edge" d="M480 426 H540"/>
+  <rect x="484" y="410" width="32" height="16" fill="#FFFFFF"/>
+  <text class="elabel" x="500" y="422">call</text>
+  <rect x="544" y="404" width="200" height="44" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="644" y="424">fulfilment</text>
+  <text class="sub" x="644" y="438">carrier quote, parcels</text>
+  <path class="edge" d="M480 478 H540"/>
+  <rect x="484" y="462" width="32" height="16" fill="#FFFFFF"/>
+  <text class="elabel" x="500" y="474">call</text>
+  <rect x="544" y="456" width="200" height="44" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="644" y="476">payment</text>
+  <text class="sub" x="644" y="490">authorize, fraud rules</text>
+  <path class="edge" d="M480 530 H540"/>
+  <rect x="484" y="514" width="32" height="16" fill="#FFFFFF"/>
+  <text class="elabel" x="500" y="526">call</text>
+  <rect x="544" y="508" width="200" height="44" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="644" y="528">ordering</text>
+  <text class="sub" x="644" y="542">save order, close cart</text>
+  <rect x="976" y="312" width="224" height="96" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="1088" y="358">H2 database</text>
+  <text class="sub" x="1088" y="372">one schema, local transactions</text>
+  <path class="edge" d="M744 360 H972"/>
+  <rect x="822" y="344" width="68" height="16" fill="#FFFFFF"/>
+  <text class="elabel" x="856" y="356">one commit</text>
+  <text class="legend" x="976" y="448">After commit (same process):</text>
+  <text class="legend" x="976" y="464">loyalty points, coupon count, email</text>
+  <path class="edge" d="M40 684 H72"/>
+  <text class="legend" x="80" y="688">method call</text>
+  <text class="legend" x="1240" y="688" text-anchor="end">0 network calls per checkout</text>
+</svg>

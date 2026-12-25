@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1280 720" width="1280" height="720"
+     font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>How the Fulcrum signals were measured</title>
+  <desc>Probe timings give E, the seven recorded feature patches give S, and the code's shared types and call graph give L. They combine into the deployment score and RVx, the score is banded, and the weakest signal names the fix.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M1 1 L7 4 L1 7" fill="none" stroke="#232F3E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .title { font-size: 20px; font-weight: 600; fill: #232F3E; }
+      .eyebrow { font-size: 10px; letter-spacing: 0.08em; fill: #5F6B7A; }
+      .name { font-size: 12px; font-weight: 600; fill: #232F3E; text-anchor: middle; }
+      .sub, .elabel { font-size: 10px; fill: #5F6B7A; text-anchor: middle; }
+      .group { font-size: 12px; font-weight: 600; fill: #232F3E; }
+      .legend { font-size: 10px; fill: #5F6B7A; }
+      .edge { fill: none; stroke: #232F3E; stroke-width: 1.2; marker-end: url(#arrow); }
+      .noarrow { marker-end: none; }
+      .async { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+  <text class="title" x="40" y="44">How we measured: three data planes, one score per boundary</text>
+  <text class="eyebrow" x="40" y="64">THE SAME PIPELINE RUNS ON ALL THREE BUILDS; IT IS NEVER TOLD WHICH BUILD IS WHICH</text>
+  <text class="eyebrow" x="40" y="112">DATA WE COLLECTED</text>
+  <text class="eyebrow" x="344" y="112">SIGNAL (0 TO 1)</text>
+  <text class="eyebrow" x="648" y="112">COMPOSITE</text>
+  <text class="eyebrow" x="952" y="112">DECISION</text>
+  <rect x="40" y="160" width="240" height="64" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="160" y="190">Probe in every JVM</text>
+  <text class="sub" x="160" y="204">request + outbound call timings</text>
+  <path class="edge" d="M280 192 H340"/>
+  <rect x="344" y="160" width="240" height="64" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="464" y="190">E  kinetic efficiency</text>
+  <text class="sub" x="464" y="204">callee self time / caller wait</text>
+  <rect x="40" y="300" width="240" height="64" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="160" y="330">7 feature patches</text>
+  <text class="sub" x="160" y="344">recorded in all 3 builds</text>
+  <path class="edge" d="M280 332 H340"/>
+  <rect x="344" y="300" width="240" height="64" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="464" y="330">S  semantic distinctness</text>
+  <text class="sub" x="464" y="344">1 - co-change share</text>
+  <rect x="40" y="440" width="240" height="64" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="160" y="470">Source code</text>
+  <text class="sub" x="160" y="484">shared types, sync and event links</text>
+  <path class="edge" d="M280 472 H340"/>
+  <rect x="344" y="440" width="240" height="64" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="464" y="470">L  cognitive load</text>
+  <text class="sub" x="464" y="484">surface / 20, capped at 1</text>
+  <rect x="648" y="300" width="240" height="64" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="768" y="330">Deployment score</text>
+  <text class="sub" x="768" y="344">(E + S + 1 - L) / 3, banded</text>
+  <rect x="648" y="440" width="240" height="64" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="768" y="470">RVx (diagnostic)</text>
+  <text class="sub" x="768" y="484">E^1.2 x S / (L^0.8 + 0.1)</text>
+  <path class="edge" d="M584 192 H604 Q612 192 612 200 V324 Q612 332 620 332 H644"/>
+  <path class="edge" d="M584 332 H644"/>
+  <path class="edge noarrow" d="M584 472 H604 Q612 472 612 464 V348 Q612 340 620 340 H644"/>
+  <path class="edge" d="M612 472 H644"/>
+  <rect x="952" y="248" width="288" height="64" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="1096" y="278">Band</text>
+  <text class="sub" x="1096" y="292">below 0.4 DM, 0.4 to 0.7 at risk, above 0.7 ok</text>
+  <rect x="952" y="352" width="288" height="64" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="1096" y="382">Weakest signal names the fix</text>
+  <text class="sub" x="1096" y="396">E: batch or event  S: re-cut  L: own the model</text>
+  <path class="edge" d="M888 320 H908 Q916 320 916 312 V288 Q916 280 924 280 H948"/>
+  <path class="edge" d="M888 340 H908 Q916 340 916 348 V376 Q916 384 924 384 H948"/>
+  <rect x="952" y="480" width="288" height="64" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="1096" y="510">Checked against outcomes</text>
+  <text class="sub" x="1096" y="524">p95, CPU, blast radius, wasted wait</text>
+  <text class="legend" x="40" y="584">Outcomes are measured separately (load test and failure drills) and never fed into the score.</text>
+  <text class="legend" x="40" y="600">Shared-library changes count against every service that depends on the library.</text>
+  <path class="edge" d="M40 684 H72"/>
+  <text class="legend" x="80" y="688">data flow</text>
+  <text class="legend" x="1240" y="688" text-anchor="end">definitions fixed before the measured run</text>
+</svg>

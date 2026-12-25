@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1280 720" width="1280" height="720"
+     font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Build 02: the distributed-monolith checkout</title>
+  <desc>dm-checkout calls eleven services one after another, about 33 blocking HTTP calls per checkout, and every one of the 13 services reads and writes the same shared schema through one shared library.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M1 1 L7 4 L1 7" fill="none" stroke="#232F3E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .title { font-size: 20px; font-weight: 600; fill: #232F3E; }
+      .eyebrow { font-size: 10px; letter-spacing: 0.08em; fill: #5F6B7A; }
+      .name { font-size: 12px; font-weight: 600; fill: #232F3E; text-anchor: middle; }
+      .sub, .elabel { font-size: 10px; fill: #5F6B7A; text-anchor: middle; }
+      .group { font-size: 12px; font-weight: 600; fill: #232F3E; }
+      .legend { font-size: 10px; fill: #5F6B7A; }
+      .edge { fill: none; stroke: #232F3E; stroke-width: 1.2; marker-end: url(#arrow); }
+      .noarrow { marker-end: none; }
+      .async { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+  <text class="title" x="40" y="44">Build 02, distributed monolith: one checkout makes 33 blocking calls</text>
+  <text class="eyebrow" x="40" y="64">SPLIT BY TABLE, SAME CALL SEQUENCE AS THE MONOLITH, NOW OVER HTTP, ONE SHARED SCHEMA</text>
+  <rect x="40" y="336" width="96" height="48" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="88" y="358">Shopper</text>
+  <text class="sub" x="88" y="372">POST /checkout</text>
+  <path class="edge" d="M140 360 H180"/>
+  <rect x="184" y="332" width="152" height="56" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="260" y="358">dm-checkout</text>
+  <text class="sub" x="260" y="372">orchestrates in order</text>
+  <path class="edge noarrow" d="M336 360 H400"/>
+  <path class="edge noarrow" d="M400 108 V588"/>
+  <path class="edge" d="M400 108 H476"/>
+  <rect x="403" y="92" width="52" height="16" fill="#FFFFFF"/>
+  <text class="elabel" x="429" y="104">x2 wait</text>
+  <rect x="480" y="88" width="176" height="40" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="568" y="112">dm-cart</text>
+  <path class="edge" d="M400 156 H476"/>
+  <rect x="403" y="140" width="52" height="16" fill="#FFFFFF"/>
+  <text class="elabel" x="429" y="152">x3 wait</text>
+  <rect x="480" y="136" width="176" height="40" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="568" y="154">dm-customer</text>
+  <text class="sub" x="568" y="168" fill="#B5452F">if down: 100% checkouts fail</text>
+  <path class="edge" d="M400 204 H476"/>
+  <rect x="403" y="188" width="52" height="16" fill="#FFFFFF"/>
+  <text class="elabel" x="429" y="200">x3 wait</text>
+  <rect x="480" y="184" width="176" height="40" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="568" y="202">dm-catalog</text>
+  <text class="sub" x="568" y="216" fill="#B5452F">if down: 100% checkouts fail</text>
+  <path class="edge" d="M400 252 H476"/>
+  <rect x="403" y="236" width="52" height="16" fill="#FFFFFF"/>
+  <text class="elabel" x="429" y="248">x3 wait</text>
+  <rect x="480" y="232" width="176" height="40" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="568" y="250">dm-price</text>
+  <text class="sub" x="568" y="264" fill="#B5452F">if down: 100% checkouts fail</text>
+  <path class="edge" d="M400 300 H476"/>
+  <rect x="404" y="284" width="68" height="16" fill="#FFFFFF"/>
+  <text class="elabel" x="438" y="296">x4.19 wait</text>
+  <rect x="480" y="280" width="176" height="40" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="568" y="298">dm-promotion</text>
+  <text class="sub" x="568" y="312" fill="#B5452F">if down: 100% checkouts fail</text>
+  <path class="edge" d="M400 348 H476"/>
+  <rect x="403" y="332" width="52" height="16" fill="#FFFFFF"/>
+  <text class="elabel" x="429" y="344">x3 wait</text>
+  <rect x="480" y="328" width="176" height="40" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="568" y="346">dm-tax</text>
+  <text class="sub" x="568" y="360" fill="#B5452F">if down: 100% checkouts fail</text>
+  <path class="edge" d="M400 396 H476"/>
+  <rect x="403" y="380" width="52" height="16" fill="#FFFFFF"/>
+  <text class="elabel" x="429" y="392">x3 wait</text>
+  <rect x="480" y="376" width="176" height="40" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="568" y="394">dm-inventory</text>
+  <text class="sub" x="568" y="408" fill="#B5452F">if down: 100% checkouts fail</text>
+  <path class="edge" d="M400 444 H476"/>
+  <rect x="403" y="428" width="52" height="16" fill="#FFFFFF"/>
+  <text class="elabel" x="429" y="440">x2 wait</text>
+  <rect x="480" y="424" width="176" height="40" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="568" y="442">dm-shipping</text>
+  <text class="sub" x="568" y="456" fill="#B5452F">if down: 100% checkouts fail</text>
+  <path class="edge" d="M400 492 H476"/>
+  <rect x="403" y="476" width="52" height="16" fill="#FFFFFF"/>
+  <text class="elabel" x="429" y="488">x1 wait</text>
+  <rect x="480" y="472" width="176" height="40" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="568" y="490">dm-payment</text>
+  <text class="sub" x="568" y="504" fill="#B5452F">if down: 100% checkouts fail</text>
+  <path class="edge" d="M400 540 H476"/>
+  <rect x="403" y="524" width="52" height="16" fill="#FFFFFF"/>
+  <text class="elabel" x="429" y="536">x2 wait</text>
+  <rect x="480" y="520" width="176" height="40" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="568" y="538">dm-order</text>
+  <text class="sub" x="568" y="552" fill="#B5452F">if down: 100% checkouts fail</text>
+  <path class="edge" d="M400 588 H476"/>
+  <rect x="403" y="572" width="52" height="16" fill="#FFFFFF"/>
+  <text class="elabel" x="429" y="584">x1 wait</text>
+  <rect x="480" y="568" width="176" height="40" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="568" y="586">dm-notification</text>
+  <text class="sub" x="568" y="600" fill="#2E7D5B">if down: 0% checkouts fail</text>
+  <rect x="468" y="76" width="396" height="568" fill="none" stroke="#7D8998" stroke-width="1" stroke-dasharray="6 4"/>
+  <path class="edge" d="M656 492 H700"/>
+  <rect x="670" y="476" width="20" height="16" fill="#FFFFFF"/>
+  <text class="elabel" x="680" y="488">x1</text>
+  <rect x="704" y="472" width="136" height="40" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="772" y="490">dm-fraud</text>
+  <text class="sub" x="772" y="504" fill="#B5452F">if down: 100% checkouts fail</text>
+  <text class="legend" x="664" y="112">also calls catalog x3, customer x1</text>
+  <text class="legend" x="664" y="592">also calls dm-customer x1</text>
+  <path class="edge" d="M868 360 H932"/>
+  <rect x="886" y="332" width="28" height="16" fill="#FFFFFF"/>
+  <text class="elabel" x="900" y="344">SQL</text>
+  <rect x="936" y="312" width="264" height="96" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="1068" y="358">dm-database (H2 TCP)</text>
+  <text class="sub" x="1068" y="372">one schema for all 13 services</text>
+  <text class="sub" x="1068" y="392" fill="#B5452F">if down: 100% checkouts fail</text>
+  <rect x="936" y="472" width="264" height="64" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="1068" y="502">platform-common.jar</text>
+  <text class="sub" x="1068" y="516">every entity and DTO, in every service</text>
+  <text class="legend" x="936" y="584">A field added here rebuilds and</text>
+  <text class="legend" x="936" y="600">redeploys all 13 services.</text>
+  <path class="edge" d="M40 684 H72"/>
+  <text class="legend" x="80" y="688">blocking HTTP call (count per checkout)</text>
+  <text class="legend" x="1240" y="688" text-anchor="end">x = calls per checkout, measured; 'if down' = failure drill</text>
+</svg>

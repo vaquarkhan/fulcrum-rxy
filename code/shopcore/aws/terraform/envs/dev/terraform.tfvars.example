@@ -1,0 +1,6 @@
+# Copy to terraform.tfvars (git-ignored) and fill in. Never commit the real file.
+aws_profile         = "<your-dev-profile-name>"
+allowed_account_ids = ["<your-12-digit-dev-account-id>"]
+region              = "<your-region>"
+instance_type       = "<instance-type-with-8-or-more-vcpus>"
+run_args            = "--requests 3000 --concurrency 16 --repeats 3"

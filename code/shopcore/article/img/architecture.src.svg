@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1280 720" width="1280" height="720"
+     font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>ShopCore: monolith, distributed monolith and microservices</title>
+  <desc>The same shop is built three ways. The monolith runs ten modules in one JVM on one schema. The distributed monolith splits it into 13 services by table that share one library and one database and make about 33 blocking calls per checkout. The microservices build has 8 services that each own their data, make 3 batched sync calls per checkout and exchange everything else as events.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M1 1 L7 4 L1 7" fill="none" stroke="#232F3E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .title { font-size: 20px; font-weight: 600; fill: #232F3E; }
+      .eyebrow { font-size: 10px; letter-spacing: 0.08em; fill: #5F6B7A; }
+      .name { font-size: 12px; font-weight: 600; fill: #232F3E; text-anchor: middle; }
+      .sub, .elabel { font-size: 10px; fill: #5F6B7A; text-anchor: middle; }
+      .group { font-size: 12px; font-weight: 600; fill: #232F3E; }
+      .legend { font-size: 10px; fill: #5F6B7A; }
+      .edge { fill: none; stroke: #232F3E; stroke-width: 1.2; marker-end: url(#arrow); }
+      .async { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+    <text class="title" x="40" y="44">ShopCore built three ways: same features, same data, different boundaries</text>
+  <text class="eyebrow" x="40" y="64">ONE CHECKOUT JOURNEY, MEASURED WITH FULCRUM E / S / L</text>
+  <rect x="40" y="96" width="296" height="552" fill="none" stroke="#7D8998" stroke-width="1" stroke-dasharray="6 4"/>
+  <text class="group" x="56" y="120">1. Monolith</text>
+  <text class="legend" x="56" y="136">one process, one schema</text>
+  <rect x="64" y="160" width="248" height="268" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="188" y="184">shopcore-monolith (1 JVM)</text>
+  <rect x="80" y="200" width="104" height="32" fill="none" stroke="#5F6B7A" stroke-width="1" stroke-dasharray="3 3"/>
+  <text class="sub" x="132" y="220">customer</text>
+  <rect x="192" y="200" width="104" height="32" fill="none" stroke="#5F6B7A" stroke-width="1" stroke-dasharray="3 3"/>
+  <text class="sub" x="244" y="220">catalog</text>
+  <rect x="80" y="244" width="104" height="32" fill="none" stroke="#5F6B7A" stroke-width="1" stroke-dasharray="3 3"/>
+  <text class="sub" x="132" y="264">pricing</text>
+  <rect x="192" y="244" width="104" height="32" fill="none" stroke="#5F6B7A" stroke-width="1" stroke-dasharray="3 3"/>
+  <text class="sub" x="244" y="264">inventory</text>
+  <rect x="80" y="288" width="104" height="32" fill="none" stroke="#5F6B7A" stroke-width="1" stroke-dasharray="3 3"/>
+  <text class="sub" x="132" y="308">cart</text>
+  <rect x="192" y="288" width="104" height="32" fill="none" stroke="#5F6B7A" stroke-width="1" stroke-dasharray="3 3"/>
+  <text class="sub" x="244" y="308">ordering</text>
+  <rect x="80" y="332" width="104" height="32" fill="none" stroke="#5F6B7A" stroke-width="1" stroke-dasharray="3 3"/>
+  <text class="sub" x="132" y="352">payment</text>
+  <rect x="192" y="332" width="104" height="32" fill="none" stroke="#5F6B7A" stroke-width="1" stroke-dasharray="3 3"/>
+  <text class="sub" x="244" y="352">fulfilment</text>
+  <rect x="80" y="376" width="104" height="32" fill="none" stroke="#5F6B7A" stroke-width="1" stroke-dasharray="3 3"/>
+  <text class="sub" x="132" y="396">notification</text>
+  <rect x="192" y="376" width="104" height="32" fill="none" stroke="#5F6B7A" stroke-width="1" stroke-dasharray="3 3"/>
+  <text class="sub" x="244" y="396">checkout</text>
+  <path class="edge" d="M188 432 V488"/>
+  <rect x="140" y="452" width="96" height="16" fill="#FFFFFF"/>
+  <text class="elabel" x="188" y="464">in-process calls</text>
+  <rect x="64" y="492" width="248" height="48" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="188" y="514">H2 database</text>
+  <text class="sub" x="188" y="528">one schema, local transactions</text>
+  <text class="legend" x="64" y="580">Calls between modules: method calls</text>
+  <text class="legend" x="64" y="596">Deploy unit: 1</text>
+  <rect x="368" y="96" width="456" height="552" fill="none" stroke="#7D8998" stroke-width="1" stroke-dasharray="6 4"/>
+  <text class="group" x="384" y="120">2. Distributed monolith</text>
+  <text class="legend" x="384" y="136">13 services split by table, one shared schema</text>
+  <rect x="392" y="160" width="128" height="32" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="456" y="180">checkout-svc</text>
+  <rect x="532" y="160" width="128" height="32" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="596" y="180">cart-svc</text>
+  <rect x="672" y="160" width="128" height="32" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="736" y="180">customer-svc</text>
+  <rect x="392" y="204" width="128" height="32" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="456" y="224">catalog-svc</text>
+  <rect x="532" y="204" width="128" height="32" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="596" y="224">price-svc</text>
+  <rect x="672" y="204" width="128" height="32" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="736" y="224">promotion-svc</text>
+  <rect x="392" y="248" width="128" height="32" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="456" y="268">tax-svc</text>
+  <rect x="532" y="248" width="128" height="32" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="596" y="268">inventory-svc</text>
+  <rect x="672" y="248" width="128" height="32" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="736" y="268">shipping-svc</text>
+  <rect x="392" y="292" width="128" height="32" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="456" y="312">fraud-svc</text>
+  <rect x="532" y="292" width="128" height="32" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="596" y="312">payment-svc</text>
+  <rect x="672" y="292" width="128" height="32" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="736" y="312">order-svc</text>
+  <rect x="392" y="336" width="128" height="32" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="456" y="356">notification-svc</text>
+  <rect x="392" y="416" width="408" height="40" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="596" y="434">platform-common.jar</text>
+  <text class="sub" x="596" y="448">shared entities in every service</text>
+  <path class="edge" d="M596 460 V508"/>
+  <rect x="534" y="480" width="124" height="16" fill="#FFFFFF"/>
+  <text class="elabel" x="596" y="492">all 13 read and write</text>
+  <rect x="392" y="512" width="408" height="48" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="596" y="534">dm-database (H2 TCP)</text>
+  <text class="sub" x="596" y="548">one schema shared by all</text>
+  <text class="legend" x="392" y="600">Checkout: about 33 blocking HTTP calls</text>
+  <text class="legend" x="392" y="616">Deploy units: 14, but they change together</text>
+  <rect x="856" y="96" width="384" height="552" fill="none" stroke="#7D8998" stroke-width="1" stroke-dasharray="6 4"/>
+  <text class="group" x="872" y="120">3. Microservices</text>
+  <text class="legend" x="872" y="136">8 bounded contexts, each owns its data</text>
+  <rect x="880" y="160" width="144" height="48" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="952" y="182">ordering-svc</text>
+  <text class="sub" x="952" y="196">own H2</text>
+  <rect x="1072" y="160" width="144" height="48" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="1144" y="182">pricing-svc</text>
+  <text class="sub" x="1144" y="196">own H2</text>
+  <rect x="880" y="224" width="144" height="48" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="952" y="246">catalog-svc</text>
+  <text class="sub" x="952" y="260">own H2</text>
+  <rect x="1072" y="224" width="144" height="48" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="1144" y="246">inventory-svc</text>
+  <text class="sub" x="1144" y="260">own H2</text>
+  <rect x="880" y="288" width="144" height="48" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="952" y="310">customer-svc</text>
+  <text class="sub" x="952" y="324">own H2</text>
+  <rect x="1072" y="288" width="144" height="48" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="1144" y="310">payment-svc</text>
+  <text class="sub" x="1144" y="324">own H2</text>
+  <rect x="880" y="352" width="144" height="48" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="952" y="374">fulfilment-svc</text>
+  <text class="sub" x="952" y="388">own H2</text>
+  <rect x="1072" y="352" width="144" height="48" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="1144" y="374">notification-svc</text>
+  <text class="sub" x="1144" y="388">own H2</text>
+  <path d="M1028 184 H1048 V304 Q1048 312 1056 312" fill="none" stroke="#232F3E" stroke-width="1.2"/>
+  <path class="edge" d="M1048 184 H1068"/>
+  <path class="edge" d="M1048 248 H1068"/>
+  <path class="edge" d="M1056 312 H1068"/>
+  <rect x="880" y="448" width="336" height="40" fill="none" stroke="#232F3E" stroke-width="1"/>
+  <text class="name" x="1048" y="466">outbox + HTTP event delivery</text>
+  <text class="sub" x="1048" y="480">retries, inbox dedup</text>
+  <path class="edge async" d="M952 404 V444"/>
+  <path class="edge async" d="M1144 404 V444"/>
+  <rect x="1024" y="416" width="48" height="16" fill="#FFFFFF"/>
+  <text class="elabel" x="1048" y="428">events</text>
+  <text class="legend" x="880" y="576">Checkout: 3 batched sync calls</text>
+  <text class="legend" x="880" y="592">Everything else: events</text>
+  <path class="edge" d="M40 684 H72"/>
+  <text class="legend" x="80" y="688">synchronous call</text>
+  <path class="edge async" d="M200 684 H232"/>
+  <text class="legend" x="240" y="688">event (async)</text>
+  <text class="legend" x="1240" y="688" text-anchor="end">Same 10 domain modules, same seed data, same checkout in all three builds</text>
+</svg>

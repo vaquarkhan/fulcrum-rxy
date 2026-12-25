@@ -1,0 +1,25 @@
+# build output
+target/
+*.class
+__pycache__/
+
+# local scratch and generated bundles
+_work/
+results/aws/*.zip
+results/aws/*.tgz
+results/logs/
+
+# terraform state and plans contain resource identifiers; never commit them
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+**/terraform.tfvars
+**/backend.hcl
+# keep .terraform.lock.hcl: it pins provider versions and checksums
+
+# credentials must never be in this folder
+.aws/
+*.pem
+*.key
+.env

@@ -54,6 +54,7 @@ rank your real services.
 | `code/testbed/` | Local real-HTTP testbed that measures E on a running system |
 | `code/aws-prod-validation/` | Real-AWS validation harness + `VALIDATION-REPORT.md` + data |
 | `code/aws-pipeline-validation/` | CloudFormation + RVx CI/CD gate (CodeCommit/CodePipeline) |
+| `code/shopcore/` | ShopCore proof: same order platform as monolith, distributed monolith, and microservices |
 | `figures/` | Figures, including the real-AWS validation (Figure 10) |
 | `PRACTITIONER-GUIDANCE.md` | One-page "how to cut microservices" checklist |
 

@@ -1,0 +1,31 @@
+#!/bin/bash
+# Runs once at boot: fetch the bundle, run the experiment, upload results, power off (terminates).
+set -euo pipefail
+exec > /var/log/fulcrum-proof.log 2>&1
+shutdown -h +${max_minutes}            # hard stop no matter what happens below
+
+dnf install -y -q java-21-amazon-corretto-headless python3 unzip
+mkdir -p /opt/proof && cd /opt/proof
+for i in $(seq 1 60); do
+  aws s3 cp "s3://${bucket}/bundle/fulcrum-proof.zip" bundle.zip --region ${region} && break
+  sleep 10
+done
+test -f bundle.zip
+unzip -q bundle.zip
+export JAVA_HOME=/usr/lib/jvm/java-21-amazon-corretto
+
+TOKEN=$(curl -s -X PUT http://169.254.169.254/latest/api/token -H "X-aws-ec2-metadata-token-ttl-seconds: 60")
+ITYPE=$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/instance-type)
+mkdir -p results/aws
+printf '{"instance_type": "%s", "region": "%s", "cpus": %s, "java": "%s"}\n' \
+  "$ITYPE" "${region}" "$(nproc)" "$($JAVA_HOME/bin/java -version 2>&1 | head -1 | tr -d '"')" > results/aws/host.json
+
+set +e
+python3 harness/run_experiment.py ${run_args} --out results/aws/raw > results/aws/run.log 2>&1
+echo "run exit $?" >> results/aws/run.log
+set -e
+
+cp /var/log/fulcrum-proof.log results/aws/ || true
+tar czf results.tgz results/aws
+aws s3 cp results.tgz "s3://${bucket}/results/results.tgz" --region ${region}
+shutdown -h now

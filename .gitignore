@@ -28,3 +28,19 @@ _invoke_payload.json
 # Local paper copies (published separately on arXiv; do not commit)
 *.pdf
 **/*.pdf
+
+# ShopCore proof: build output, Terraform state, and local credential files
+code/shopcore/**/target/
+code/shopcore/**/*.class
+code/shopcore/_work/
+code/shopcore/results/aws/*.zip
+code/shopcore/results/aws/*.tgz
+code/shopcore/results/logs/
+code/shopcore/**/.terraform/
+code/shopcore/**/*.tfstate
+code/shopcore/**/*.tfstate.*
+code/shopcore/**/*.tfplan
+code/shopcore/**/terraform.tfvars
+code/shopcore/**/backend.hcl
+code/shopcore/**/*.key
+code/shopcore/**/.env
