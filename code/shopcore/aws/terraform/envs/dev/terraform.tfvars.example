@@ -1,4 +1,6 @@
 # Copy to terraform.tfvars (git-ignored) and fill in. Never commit the real file.
+# Use YOUR AWS account only: your CLI profile, your 12-digit account id, and your region.
+# Do not paste anyone else's account number, keys, or ARNs into this repo.
 aws_profile         = "<your-dev-profile-name>"
 allowed_account_ids = ["<your-12-digit-dev-account-id>"]
 region              = "<your-region>"

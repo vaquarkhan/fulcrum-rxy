@@ -26,9 +26,9 @@ run as a pull-request advisory or a CI/CD fitness gate.
 
 ## Paper
 
-The full paper (definitions, formal properties, evaluation protocol, and results) is on arXiv:
+The full paper (definitions, formal properties, evaluation protocol, and results) is on Zenodo:
 
-> **arXiv:** _link to be added once posted_
+> **Zenodo:** [https://zenodo.org/records/23284522](https://zenodo.org/records/23284522)
 > **Viquar Khan.** *Fulcrum: Quantitative, Governed Granularity for Microservice Boundaries with the RVx Index.* 2026. ORCID [0009-0008-3592-4162](https://orcid.org/0009-0008-3592-4162).
 
 **Provenance.** This is the rigorous research treatment of ideas developed openly since 2017 in the
@@ -37,13 +37,13 @@ where Fulcrum appears as the Adaptive Granularity Governance chapter.
 
 ## Try it
 
-**Live site (GitHub Pages):** enable Pages with source = `/docs`. Visitors land on `docs/index.html`
-(an illustrated overview of the Khan family of patterns) and click through to the calculator at
-`docs/calculator.html`.
+**Live site:** [https://vaquarkhan.github.io/fulcrum-rxy/](https://vaquarkhan.github.io/fulcrum-rxy/)
+(overview), [calculator](https://vaquarkhan.github.io/fulcrum-rxy/calculator.html), and
+[lab](https://vaquarkhan.github.io/fulcrum-rxy/lab.html).
 
 Or open **[`docs/calculator.html`](docs/calculator.html)** directly in a browser. Score a boundary,
 score an AI agent's tool surface (RVx-A), pick a saga topology (SCS), or paste `name,E,S,L` rows to
-rank your real services.
+rank your real services. Do not paste account IDs or credentials into the calculator.
 
 ## What's here
 

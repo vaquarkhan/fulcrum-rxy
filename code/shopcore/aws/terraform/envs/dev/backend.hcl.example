@@ -1,4 +1,5 @@
-# Example remote-state settings. Copy to backend.hcl (git-ignored) and fill in your own values.
+# Example remote-state settings. Copy to backend.hcl (git-ignored) and fill in YOUR bucket and region.
+# Never commit backend.hcl or terraform state. Use your own account, not anyone else's.
 bucket       = "<your-terraform-state-bucket>"
 key          = "fulcrum-proof/dev/terraform.tfstate"
 region       = "<your-state-bucket-region>"

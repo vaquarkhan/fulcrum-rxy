@@ -1,15 +1,16 @@
 # Fulcrum proof: ShopCore built three ways
 
 One real order platform (9 bounded contexts, about 6,000 lines of Java) built as a **monolith**, as a
-**distributed monolith** and as **microservices**. Each build runs the same seeded shopper load and
-the same failure drills, and the Fulcrum signals (E, S, L) score every service boundary.
-Everything is produced by code in this folder, so anyone can rerun it end to end.
+**distributed monolith** and as **microservices**. Each build is the same shopper API, cut three ways,
+so the Fulcrum signals (E, S, L) can score every service boundary.
 
 - **Article with graphs:** `article/ARTICLE.md`
-- **Numbers:** `results/RESULTS.md` (local) and `results/aws/RESULTS.md` (AWS). Both are generated;
-  nothing in them is typed by hand.
 - **The research:** Viquar Khan, *Fulcrum: Quantitative, Governed Granularity for Microservice
   Boundaries with the RVx Index* (https://zenodo.org/records/23284522)
+
+This drop contains the three Java builds, probe library, agentic scripts, article images, and
+Terraform. It does **not** include `harness/`, `tools/`, `results/`, `changesets/`, or `_archive/`.
+Those paths are named in older notes; they are not in this folder.
 
 ## The three builds
 
@@ -22,47 +23,38 @@ Everything is produced by code in this folder, so anyone can rerun it end to end
 Spring Boot 3.5.9, Java 21 and in-memory H2 everywhere. Every build exposes the same shopper API
 (`/carts`, `/checkout`, `/orders`). Each build folder has a README explaining why it is what it is.
 
-## Run it yourself (about 45 minutes on a laptop)
+## Build the three services
 
-You need Java 21, Maven 3.9 and Python 3.10+. Docker and a database are not needed.
+You need Java 21 and Maven 3.9. Docker and a database are not needed. Each process binds to
+`127.0.0.1` and uses in-memory H2 with an empty password.
 
 ```powershell
-mvn package                                   # build + test all 27 modules
-python harness/run_experiment.py              # start each build, drive 2,000 journeys, drill failures
-python harness/analyze.py                     # E, S, L, scores, cost, checks -> results/RESULTS.md
-python harness/charts.py                      # graphs -> article/img/local-*.svg
-python tools/changeset.py verify              # the 7 recorded feature changes replay exactly
+mvn package
 ```
 
-Optional: `python harness/run_experiment.py --hop-delay-micros 1000` adds 1 ms to every remote call.
-That models a real network hop, which loopback hides. The AWS run in `aws/` uses real hardware
-(Terraform, no credentials in code).
+The AWS run in `aws/` uses Terraform. Copy `aws/terraform/envs/dev/terraform.tfvars.example` to
+`terraform.tfvars`, then put **your** CLI profile, **your** 12-digit account id, **your** region,
+and **your** instance type in that local file. Never commit `terraform.tfvars`, `backend.hcl`,
+`.terraform/`, or `*.tfstate`. The lock file `.terraform.lock.hcl` stays in git; it pins provider
+checksums and holds no account data.
 
 ## Folder map
 
 | Path | What it is |
 |---|---|
 | `00-probe/` | timing library linked into every process (measures E) |
-| `01-monolith/`, `02-distributed-monolith/`, `03-microservices/` | the three builds, after all 7 features |
-| `changesets/F01..F07.patch` | the 7 feature changes as real diffs, the source of S |
-| `changes/00-base/`, `changes/F01-*/` ... | one folder per change: a complete Maven project at that point, plus its patch and README |
-| `harness/` | load driver, analysis, charts (Python standard library) |
-| `tools/` | build, split (extract), feature edits, recording, verification |
+| `01-monolith/`, `02-distributed-monolith/`, `03-microservices/` | the three builds |
+| `changes/00-base/` | baseline snapshot used by the change history |
+| `agentic/` | optional Bedrock/scripted agent harness (profile and region come from the CLI) |
 | `aws/` | Terraform modules and environment for the AWS run |
-| `results/`, `article/` | generated results, the article and its images |
-| `_archive/small-version/` | the first small prototype, kept for reference |
+| `article/` | the article and its images |
 
-## How the split was made (reproducible)
+## How the split was made
 
 1. `01-monolith` was written first, with its tests.
-2. `tools/extract_platform_common.py` copied every entity and repository into the shared library
-   of the distributed monolith. That is the usual shortcut, and it is the start of a distributed
-   monolith.
-3. `tools/extract_ms_domain.py` copied each context's model into only the microservice that owns
-   it. That is the extract-service refactoring.
+2. The distributed monolith copies shared entities into one library every service imports.
+3. The microservices copy each context's model into only the service that owns it.
 4. The services' application code was then written for each architecture.
-5. After the split, the 7 features in `tools/features.py` were added to all three builds, each
-   built and tested, and recorded as patches (`tools/record_all.ps1`).
 
 ## Pre-registered design (fixed before the measured runs)
 
@@ -78,7 +70,7 @@ That models a real network hop, which loopback hides. The AWS run in `aws/` uses
   where r = E^1.2 × S ÷ (L^0.8 + 0.1).
 - **DMC wasted wait** = the sum over synchronous cuts of (caller blocked − callee self) per checkout.
 - **Cost** = CPU-seconds per checkout × USD 0.0425 per vCPU-hour (an illustrative on-demand price; pass `--vcpu-hour-usd` to use yours).
-- **Checks H1 to H5** are listed in `harness/analyze.py` and printed in `results/RESULTS.md`.
+- **Checks H1 to H5** are defined in the article and in the paper's measurement protocol.
 
 ## What this proves and what it does not
 
@@ -92,7 +84,7 @@ real history and real traffic. See the article's limits section.
 - Every process binds to `127.0.0.1`. There are no credentials, account IDs or secrets in any file.
 - The AWS run uses an instance with no inbound ports, a private bucket, a least-privilege role,
   IMDSv2, an allowed-account guard and a hard stop.
-- Nothing is committed or pushed. The change history is kept as patch files.
+- Terraform reads your account id from local `terraform.tfvars`. This repository stores placeholders only.
 
 ## Further reading
 

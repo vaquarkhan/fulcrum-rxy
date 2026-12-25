@@ -4,7 +4,7 @@ variable "aws_profile" {
 }
 
 variable "allowed_account_ids" {
-  description = "Account ids Terraform may act on. Put yours in terraform.tfvars (git-ignored), not in code."
+  description = "Your 12-digit AWS account id. Put yours in terraform.tfvars (git-ignored). Never commit account numbers."
   type        = list(string)
   validation {
     condition     = length(var.allowed_account_ids) > 0 && alltrue([for a in var.allowed_account_ids : can(regex("^[0-9]{12}$", a))])

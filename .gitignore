@@ -44,3 +44,14 @@ code/shopcore/**/terraform.tfvars
 code/shopcore/**/backend.hcl
 code/shopcore/**/*.key
 code/shopcore/**/.env
+
+# Terraform init caches and local state (keep .terraform.lock.hcl)
+**/.terraform/
+**/.terraform.tfstate.lock.info
+**/crash.log
+**/crash.*.log
+**/*.tfstate
+**/*.tfstate.*
+**/*.tfplan
+**/terraform.tfvars
+**/backend.hcl

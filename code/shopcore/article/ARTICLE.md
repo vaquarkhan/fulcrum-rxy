@@ -1057,7 +1057,7 @@ check it yourself, or better, run it on your own system and tell me what you fin
 If you use the paper, this experiment or the book, please cite it.
 
 - **Paper:** Khan, V. (2026). Fulcrum: Quantitative, governed granularity for microservice boundaries with the RVx Index. Zenodo. https://zenodo.org/records/23284522
-- **This experiment:** Khan, V. (2026). ShopCore: a reproducible test of the Fulcrum / RVx Index on one shop built three ways [Software and report]. https://vaquarkhan.github.io/fulcrum-rxy/shopcore/
+- **This experiment:** Khan, V. (2026). ShopCore: a reproducible test of the Fulcrum / RVx Index on one shop built three ways [Software and report]. https://github.com/vaquarkhan/fulcrum-rxy
 - **Book:** Khan, V. (2026). Microservices recipes: The architect's field guide (Version 2.1). https://doi.org/10.5281/zenodo.22654421
 
 ```bibtex
@@ -1072,7 +1072,7 @@ If you use the paper, this experiment or the book, please cite it.
   author = {Khan, Viquar},
   title  = {ShopCore: a reproducible test of the Fulcrum / RVx Index on one shop built three ways},
   year   = {2026},
-  url    = {https://vaquarkhan.github.io/fulcrum-rxy/shopcore/}
+  url    = {https://github.com/vaquarkhan/fulcrum-rxy}
 }
 @book{khan2026recipes,
   author = {Khan, Viquar},

@@ -41,7 +41,7 @@ python aws/make_bundle.py                          # -> results/aws/fulcrum-proo
 
 # 2. configure (once)
 cd aws/terraform/envs/dev
-copy terraform.tfvars.example terraform.tfvars     # fill every <placeholder>: profile, account id, region, instance type
+copy terraform.tfvars.example terraform.tfvars     # use YOUR profile, YOUR 12-digit account id, YOUR region, and YOUR instance type
 terraform init
 terraform plan -out run.tfplan
 terraform apply run.tfplan                         # creates bucket, uploads bundle, starts runner
