@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>dev.shopcore</groupId>
+    <artifactId>shopcore-parent</artifactId>
+    <version>1.0.0</version>
+    <relativePath>../pom.xml</relativePath>
+  </parent>
+  <artifactId>build-02-distributed-monolith</artifactId>
+  <packaging>pom</packaging>
+  <name>Build 02: ShopCore distributed monolith, 13 services + shared DB (run "mvn package" in this folder)</name>
+  <modules>
+    <module>../00-probe</module>
+    <module>platform-common</module>
+    <module>database</module>
+    <module>customer-svc</module>
+    <module>catalog-svc</module>
+    <module>price-svc</module>
+    <module>promotion-svc</module>
+    <module>tax-svc</module>
+    <module>inventory-svc</module>
+    <module>cart-svc</module>
+    <module>checkout-svc</module>
+    <module>order-svc</module>
+    <module>payment-svc</module>
+    <module>fraud-svc</module>
+    <module>shipping-svc</module>
+    <module>notification-svc</module>
+  </modules>
+</project>

@@ -38,7 +38,10 @@ where Fulcrum appears as the Adaptive Granularity Governance chapter.
 ## Try it
 
 **Live site:** [https://vaquarkhan.github.io/fulcrum-rxy/](https://vaquarkhan.github.io/fulcrum-rxy/)
-(overview), [calculator](https://vaquarkhan.github.io/fulcrum-rxy/calculator.html), and
+(overview), [tutorials](https://vaquarkhan.github.io/fulcrum-rxy/tutorials.html),
+[deck](https://vaquarkhan.github.io/fulcrum-rxy/deck.html),
+[ShopCore proof](https://vaquarkhan.github.io/fulcrum-rxy/shopcore/),
+[calculator](https://vaquarkhan.github.io/fulcrum-rxy/calculator.html), and
 [lab](https://vaquarkhan.github.io/fulcrum-rxy/lab.html).
 
 Or open **[`docs/calculator.html`](docs/calculator.html)** directly in a browser. Score a boundary,
@@ -55,6 +58,8 @@ rank your real services. Do not paste account IDs or credentials into the calcul
 | `code/aws-prod-validation/` | Real-AWS validation harness + `VALIDATION-REPORT.md` + data |
 | `code/aws-pipeline-validation/` | CloudFormation + RVx CI/CD gate (CodeCommit/CodePipeline) |
 | `code/shopcore/` | ShopCore proof: same order platform as monolith, distributed monolith, and microservices |
+| `code/shopcore/deck/` | Research deck (HTML slides and PDF) |
+| `docs/tutorials.html` / `docs/deck.html` | Pages tutorials hub and deck viewer |
 | `figures/` | Figures, including the real-AWS validation (Figure 10) |
 | `PRACTITIONER-GUIDANCE.md` | One-page "how to cut microservices" checklist |
 

@@ -1,0 +1,8 @@
+{
+  "_note": "Illustrative public list prices used only to turn measured resource use into money. They are not tied to any account or region in this repo. Replace them with your own negotiated or regional prices; every figure in deploy_cost.py scales linearly with them.",
+  "vm_usd_per_vcpu_hour": {"value": 0.0425, "basis": "general-purpose on-demand VM, price per vCPU-hour, memory included", "source": "https://aws.amazon.com/ec2/pricing/on-demand/", "status": "illustrative, confirm for your region and family"},
+  "container_usd_per_vcpu_hour": {"value": 0.04048, "basis": "serverless container (Fargate-style), Linux x86, per vCPU-hour", "source": "https://aws.amazon.com/fargate/pricing/", "status": "illustrative list price, confirm on the pricing page"},
+  "container_usd_per_gb_hour": {"value": 0.004445, "basis": "serverless container memory, per GB-hour", "source": "https://aws.amazon.com/fargate/pricing/", "status": "illustrative list price, confirm on the pricing page"},
+  "function_usd_per_gb_second": {"value": 0.0000166667, "basis": "function compute (Lambda-style), x86, first tier, per GB-second", "source": "https://aws.amazon.com/lambda/pricing/", "status": "checked on the pricing page"},
+  "function_usd_per_million_requests": {"value": 0.20, "basis": "function requests, per million", "source": "https://aws.amazon.com/lambda/pricing/", "status": "checked on the pricing page"}
+}

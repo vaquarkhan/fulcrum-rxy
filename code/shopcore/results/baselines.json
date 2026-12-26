@@ -1,0 +1,78 @@
+{
+ "Fulcrum deployment score (as built)": {
+  "auc": 0.980952380952381,
+  "se": 0.02304908074298968,
+  "lo": 0.9357761826961213,
+  "hi": 1.0,
+  "ties": 0,
+  "misordered": 2
+ },
+ "Fulcrum RVx (as built)": {
+  "auc": 0.8285714285714285,
+  "se": 0.11170556884411434,
+  "lo": 0.6096285136369644,
+  "hi": 1.0,
+  "ties": 24,
+  "misordered": 6
+ },
+ "Fulcrum score, shared-library rules off": {
+  "auc": 0.6761904761904762,
+  "se": 0.1654147996204829,
+  "lo": 0.3519774689343298,
+  "hi": 1.0,
+  "ties": 0,
+  "misordered": 34
+ },
+ "Fulcrum RVx, shared-library rules off": {
+  "auc": 0.6285714285714287,
+  "se": 0.16551594980674098,
+  "lo": 0.30416016695021636,
+  "hi": 0.952982690192641,
+  "ties": 2,
+  "misordered": 38
+ },
+ "baseline: fewer calls per checkout": {
+  "auc": 0.8333333333333334,
+  "se": 0.06299407883487121,
+  "lo": 0.7098649388169858,
+  "hi": 0.956801727849681,
+  "ties": 35,
+  "misordered": 0
+ },
+ "baseline: lower sync fan-in + fan-out": {
+  "auc": 0.8666666666666666,
+  "se": 0.06060915267313264,
+  "lo": 0.7478727274273266,
+  "hi": 0.9854606059060066,
+  "ties": 28,
+  "misordered": 0
+ },
+ "baseline: lower logical coupling (co-changes)": {
+  "auc": 0.4238095238095238,
+  "se": 0.1027953959282043,
+  "lo": 0.22233054779024336,
+  "hi": 0.6252884998288042,
+  "ties": 69,
+  "misordered": 26
+ },
+ "baseline: no shared-library dependency": {
+  "auc": 1.0,
+  "se": 0.0,
+  "lo": 1.0,
+  "hi": 1.0,
+  "ties": 0,
+  "misordered": 0
+ },
+ "baseline: fewer shared domain types": {
+  "auc": 1.0,
+  "se": 0.0,
+  "lo": 1.0,
+  "hi": 1.0,
+  "ties": 0,
+  "misordered": 0
+ },
+ "_n": {
+  "ms": 7,
+  "dm": 15
+ }
+}

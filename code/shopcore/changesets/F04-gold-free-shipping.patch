@@ -1,0 +1,84 @@
+diff --git a/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/checkout/CheckoutService.java b/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/checkout/CheckoutService.java
+index 8fcfca5..57f3bb1 100644
+--- a/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/checkout/CheckoutService.java
++++ b/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/checkout/CheckoutService.java
+@@ -91,7 +91,8 @@ public class CheckoutService {
+                     variants.get(a.variantId()).weightGrams()));
+         }
+         FulfilmentService.ShippingQuote shipping = fulfilment.quote(ship.getRegion(), FulfilmentService.parcels(allocated));
+-        long total = quote.totalCents() + shipping.cents();
++        long shippingCents = customer.getTier() == Customer.Tier.GOLD ? 0 : shipping.cents();   // F04
++        long total = quote.totalCents() + shippingCents;
+ 
+         // 4. take the money (a decline rolls back the stock hold and everything above)
+         PaymentService.Authorization auth = payments.authorize(orderRef, customer.getId(), total, req.cardToken());
+@@ -102,7 +103,7 @@ public class CheckoutService {
+         // 5. record the order, open shipments, close the cart
+         Order order = new Order(orderRef, customer.getId(),
+                 new Order.ShipTo(ship.getLine1(), ship.getCity(), ship.getRegion(), ship.getPostalCode()),
+-                quote.subtotalCents(), quote.discountCents(), quote.taxCents(), shipping.cents(), quote.couponCode());
++                quote.subtotalCents(), quote.discountCents(), quote.taxCents(), shippingCents, quote.couponCode());
+         Map<Long, PricingService.PricedLine> priced = quote.lines().stream()
+                 .collect(Collectors.toMap(PricingService.PricedLine::variantId, Function.identity()));
+         for (Cart.Line l : cart.getLines()) {
+diff --git a/02-distributed-monolith/checkout-svc/src/main/java/dev/shopcore/dm/checkout/CheckoutService.java b/02-distributed-monolith/checkout-svc/src/main/java/dev/shopcore/dm/checkout/CheckoutService.java
+index 020bfd6..949b5e3 100644
+--- a/02-distributed-monolith/checkout-svc/src/main/java/dev/shopcore/dm/checkout/CheckoutService.java
++++ b/02-distributed-monolith/checkout-svc/src/main/java/dev/shopcore/dm/checkout/CheckoutService.java
+@@ -96,7 +96,8 @@ class CheckoutService {
+         }
+         Dtos.ShippingQuote shipping = remote.post("dm-shipping", "/shipping/quote",
+                 new Dtos.ShippingQuoteRequest(ship.region(), parcels(allocatedLines)), Dtos.ShippingQuote.class);
+-        long total = subtotal - discount + tax + shipping.cents();
++        long shippingCents = "GOLD".equals(customer.tier()) ? 0 : shipping.cents();   // F04
++        long total = subtotal - discount + tax + shippingCents;
+ 
+         // 4. take the money
+         Dtos.Authorization auth;
+@@ -122,7 +123,7 @@ class CheckoutService {
+         Dtos.OrderCreated order;
+         try {
+             order = remote.post("dm-order", "/orders", new Dtos.CreateOrderRequest(orderRef, customer.id(), ship, subtotal,
+-                    discount, tax, shipping.cents(), cartDiscount.couponCode(), lines, req.giftMessage()), Dtos.OrderCreated.class);
++                    discount, tax, shippingCents, cartDiscount.couponCode(), lines, req.giftMessage()), Dtos.OrderCreated.class);
+             remote.post("dm-shipping", "/shipments/allocate",
+                     new Dtos.AllocateRequest(orderRef, ship.region(), shipping.carrierCode(), allocatedLines), List.class);
+             remote.postNoBody("dm-order", "/orders/{ref}/advance", new Dtos.AdvanceRequest("ALLOCATED"), orderRef);
+@@ -141,7 +142,7 @@ class CheckoutService {
+                 Dtos.CustomerInfo.class, customer.id()));
+         safely(() -> remote.postNoBody("dm-notification", "/notifications", new Dtos.NotifyRequest(customer.id(), "order-confirmed",
+                 Map.of("ref", orderRef, "total", money(order.totalCents()), "eta", String.valueOf(shipping.etaDays())))));
+-        return new Dtos.CheckoutResult(order.orderId(), orderRef, "ALLOCATED", subtotal, discount, tax, shipping.cents(),
++        return new Dtos.CheckoutResult(order.orderId(), orderRef, "ALLOCATED", subtotal, discount, tax, shippingCents,
+                 order.totalCents(), shipping.etaDays(), applied);
+     }
+ 
+diff --git a/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/app/CheckoutService.java b/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/app/CheckoutService.java
+index 15b03b5..bceda28 100644
+--- a/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/app/CheckoutService.java
++++ b/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/app/CheckoutService.java
+@@ -121,6 +121,9 @@ public class CheckoutService {
+             release(orderRef);
+             throw Problems.Problem.rule("no-carrier", "no carrier configured");
+         }
++        if ("GOLD".equals(customer.getTier())) {
++            shippingCents = 0;   // F04
++        }
+         long total = quote.path("totalCents").asLong() + shippingCents;
+ 
+         // 4. sync call 3 of 3: authorize; a decline or outage releases the hold (compensation)
+diff --git a/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/domain/Replicas.java b/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/domain/Replicas.java
+index 24475a2..7b9f236 100644
+--- a/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/domain/Replicas.java
++++ b/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/domain/Replicas.java
+@@ -47,6 +47,10 @@ public final class Replicas {
+             return customerId;
+         }
+ 
++        public String getTier() {
++            return tier;
++        }
++
+         public int getLoyaltyPercent() {
+             return loyaltyPercent;
+         }

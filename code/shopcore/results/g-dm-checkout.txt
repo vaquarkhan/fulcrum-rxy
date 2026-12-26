@@ -1,0 +1,60 @@
+2026-12-24T23:10:55.416-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-7] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-inventory is unavailable
+2026-12-24T23:10:55.416-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-6] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-inventory is unavailable
+2026-12-24T23:10:55.416-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-5] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-inventory is unavailable
+2026-12-24T23:10:55.416-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-1] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-inventory is unavailable
+2026-12-24T23:10:55.695-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-3] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-inventory is unavailable
+2026-12-24T23:10:55.695-06:00  WARN 38932 --- [dm-checkout] [.1-9108-exec-10] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-inventory is unavailable
+2026-12-24T23:10:55.699-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-2] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-inventory is unavailable
+2026-12-24T23:10:55.711-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-9] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-inventory is unavailable
+2026-12-24T23:10:55.943-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-4] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-inventory is unavailable
+2026-12-24T23:10:55.943-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-8] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-inventory is unavailable
+2026-12-24T23:10:55.956-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-7] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-inventory is unavailable
+2026-12-24T23:10:55.997-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-6] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-inventory is unavailable
+2026-12-24T23:10:56.212-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-5] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-inventory is unavailable
+2026-12-24T23:10:56.214-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-1] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-inventory is unavailable
+2026-12-24T23:10:56.229-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-3] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-inventory is unavailable
+2026-12-24T23:10:56.281-06:00  WARN 38932 --- [dm-checkout] [.1-9108-exec-10] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-inventory is unavailable
+2026-12-24T23:10:56.470-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-9] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-inventory is unavailable
+2026-12-24T23:10:56.471-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-2] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-inventory is unavailable
+2026-12-24T23:10:56.504-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-8] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-inventory is unavailable
+2026-12-24T23:10:56.560-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-4] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-inventory is unavailable
+2026-12-24T23:11:10.854-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-5] d.shopcore.dm.checkout.CheckoutService   : checkout 2da40108-5f3a-43ff-937d-bc9de32423c2 failed after payment; refunding and releasing stock
+2026-12-24T23:11:10.855-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-7] d.shopcore.dm.checkout.CheckoutService   : checkout b0442d32-01b5-4f6e-b86e-8ca512979b57 failed after payment; refunding and releasing stock
+2026-12-24T23:11:10.854-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-6] d.shopcore.dm.checkout.CheckoutService   : checkout 1e36a4e3-6bac-4a6a-a8ab-8aad66a50ef6 failed after payment; refunding and releasing stock
+2026-12-24T23:11:10.855-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-1] d.shopcore.dm.checkout.CheckoutService   : checkout ffdd22ed-ee73-4da5-92fb-af85e1d631dc failed after payment; refunding and releasing stock
+2026-12-24T23:11:11.477-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-3] d.shopcore.dm.checkout.CheckoutService   : checkout 98a15f7e-c5d4-4bb7-b7ec-23b3f012d1fd failed after payment; refunding and releasing stock
+2026-12-24T23:11:11.483-06:00  WARN 38932 --- [dm-checkout] [.1-9108-exec-10] d.shopcore.dm.checkout.CheckoutService   : checkout d3b97b61-aa4a-4967-b241-543a20dd32d6 failed after payment; refunding and releasing stock
+2026-12-24T23:11:11.494-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-9] d.shopcore.dm.checkout.CheckoutService   : checkout 30ba0f5b-1f7a-47fb-aaaf-505c5bbb4bac failed after payment; refunding and releasing stock
+2026-12-24T23:11:11.501-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-2] d.shopcore.dm.checkout.CheckoutService   : checkout 93c7e848-f5c4-4717-aee5-37d4bd9d98ce failed after payment; refunding and releasing stock
+2026-12-24T23:11:11.907-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-8] d.shopcore.dm.checkout.CheckoutService   : checkout 2f33aab3-93d8-4f7e-adaf-841a0b3ffb8a failed after payment; refunding and releasing stock
+2026-12-24T23:11:11.929-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-4] d.shopcore.dm.checkout.CheckoutService   : checkout fd223baa-4662-467f-8c90-438c46d21207 failed after payment; refunding and releasing stock
+2026-12-24T23:11:11.945-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-6] d.shopcore.dm.checkout.CheckoutService   : checkout 88702206-e1ac-4bd7-879c-1f51b01d3d89 failed after payment; refunding and releasing stock
+2026-12-24T23:11:11.951-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-5] d.shopcore.dm.checkout.CheckoutService   : checkout 12a5c146-01c8-4540-b4e9-0ad7404b3721 failed after payment; refunding and releasing stock
+2026-12-24T23:11:12.374-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-3] d.shopcore.dm.checkout.CheckoutService   : checkout 0bb52481-20c0-4549-a2e8-7145f3db62c2 failed after payment; refunding and releasing stock
+2026-12-24T23:11:12.377-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-7] d.shopcore.dm.checkout.CheckoutService   : checkout d18970f5-78a9-4bb7-a6b8-31a0ad1f9119 failed after payment; refunding and releasing stock
+2026-12-24T23:11:12.378-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-1] d.shopcore.dm.checkout.CheckoutService   : checkout cfcab922-38b1-4f16-bba9-02511f4f2ddf failed after payment; refunding and releasing stock
+2026-12-24T23:11:12.411-06:00  WARN 38932 --- [dm-checkout] [.1-9108-exec-10] d.shopcore.dm.checkout.CheckoutService   : checkout 94d697c5-09d5-4172-8a0e-c3606390d22f failed after payment; refunding and releasing stock
+2026-12-24T23:11:12.716-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-9] d.shopcore.dm.checkout.CheckoutService   : checkout fdc19a5b-f70e-4660-b2f3-de78f0313e2d failed after payment; refunding and releasing stock
+2026-12-24T23:11:12.722-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-8] d.shopcore.dm.checkout.CheckoutService   : checkout 79c0d632-46a2-42e0-8f59-26a4ede8cec6 failed after payment; refunding and releasing stock
+2026-12-24T23:11:12.730-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-2] d.shopcore.dm.checkout.CheckoutService   : checkout 7ad79df2-2ddf-4443-813a-7737b3d625b9 failed after payment; refunding and releasing stock
+2026-12-24T23:11:12.802-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-4] d.shopcore.dm.checkout.CheckoutService   : checkout c2cd4fad-3a37-4a93-832b-1ceae6223995 failed after payment; refunding and releasing stock
+2026-12-24T23:12:15.937-06:00  WARN 38932 --- [dm-checkout] [.1-9108-exec-10] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-notification is unavailable
+2026-12-24T23:12:15.937-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-1] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-notification is unavailable
+2026-12-24T23:12:15.938-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-2] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-notification is unavailable
+2026-12-24T23:12:15.938-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-9] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-notification is unavailable
+2026-12-24T23:12:16.268-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-8] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-notification is unavailable
+2026-12-24T23:12:16.268-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-6] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-notification is unavailable
+2026-12-24T23:12:16.409-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-4] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-notification is unavailable
+2026-12-24T23:12:16.412-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-5] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-notification is unavailable
+2026-12-24T23:12:16.644-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-3] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-notification is unavailable
+2026-12-24T23:12:16.644-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-7] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-notification is unavailable
+2026-12-24T23:12:16.785-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-2] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-notification is unavailable
+2026-12-24T23:12:16.789-06:00  WARN 38932 --- [dm-checkout] [.1-9108-exec-10] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-notification is unavailable
+2026-12-24T23:12:17.037-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-9] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-notification is unavailable
+2026-12-24T23:12:17.040-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-1] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-notification is unavailable
+2026-12-24T23:12:17.163-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-8] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-notification is unavailable
+2026-12-24T23:12:17.164-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-6] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-notification is unavailable
+2026-12-24T23:12:17.401-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-5] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-notification is unavailable
+2026-12-24T23:12:17.404-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-4] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-notification is unavailable
+2026-12-24T23:12:17.515-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-7] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-notification is unavailable
+2026-12-24T23:12:17.528-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-3] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-notification is unavailable

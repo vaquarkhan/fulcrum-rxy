@@ -1,0 +1,246 @@
+diff --git a/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/checkout/CheckoutController.java b/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/checkout/CheckoutController.java
+index 3bea1ad..af98f73 100644
+--- a/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/checkout/CheckoutController.java
++++ b/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/checkout/CheckoutController.java
+@@ -15,7 +15,8 @@ import org.springframework.web.bind.annotation.RestController;
+ class CheckoutController {
+ 
+     record CheckoutBody(@Min(1) long cartId, Long addressId, @Size(max = 20) String couponCode,
+-                        @NotBlank @Pattern(regexp = "tok_[A-Za-z0-9_]{4,60}") String cardToken) {
++                        @NotBlank @Pattern(regexp = "tok_[A-Za-z0-9_]{4,60}") String cardToken,
++                        @Size(max = 140) String giftMessage) {
+     }
+ 
+     private final CheckoutService service;
+@@ -28,6 +29,6 @@ class CheckoutController {
+     @ResponseStatus(HttpStatus.CREATED)
+     CheckoutService.CheckoutResult checkout(@Valid @RequestBody CheckoutBody body) {
+         return service.checkout(new CheckoutService.CheckoutRequest(body.cartId(), body.addressId(), body.couponCode(),
+-                body.cardToken()));
++                body.cardToken(), body.giftMessage()));
+     }
+ }
+diff --git a/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/checkout/CheckoutService.java b/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/checkout/CheckoutService.java
+index f8a44e4..8fcfca5 100644
+--- a/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/checkout/CheckoutService.java
++++ b/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/checkout/CheckoutService.java
+@@ -33,7 +33,7 @@ import org.springframework.transaction.annotation.Transactional;
+ @Service
+ public class CheckoutService {
+ 
+-    public record CheckoutRequest(long cartId, Long addressId, String couponCode, String cardToken) {
++    public record CheckoutRequest(long cartId, Long addressId, String couponCode, String cardToken, String giftMessage) {
+     }
+ 
+     public record CheckoutResult(long orderId, String orderRef, String status, long subtotalCents, long discountCents,
+@@ -110,6 +110,7 @@ public class CheckoutService {
+             order.addLine(l.getVariantId(), variants.get(l.getVariantId()).sku(), l.getQty(), p.unitCents(),
+                     p.discountCents(), p.taxCents());
+         }
++        order.setGiftMessage(req.giftMessage());
+         order.moveTo(Order.Status.PAID);
+         orders.save(order);
+         fulfilment.allocate(orderRef, ship.getRegion(), shipping.carrierCode(), allocated);
+diff --git a/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/ordering/Order.java b/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/ordering/Order.java
+index f98f887..d209951 100644
+--- a/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/ordering/Order.java
++++ b/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/ordering/Order.java
+@@ -94,6 +94,10 @@ public class Order {
+     @Column(length = 20)
+     private String couponCode;
+ 
++    /** F01: printed on the packing slip. */
++    @Column(length = 140)
++    private String giftMessage;
++
+     @Embedded
+     private ShipTo shipTo;
+ 
+@@ -141,6 +145,14 @@ public class Order {
+         return NEXT.get(status).contains(Status.CANCELLED);
+     }
+ 
++    public void setGiftMessage(String message) {
++        this.giftMessage = message == null || message.isBlank() ? null : message.strip();
++    }
++
++    public String getGiftMessage() {
++        return giftMessage;
++    }
++
+     public Long getId() {
+         return id;
+     }
+diff --git a/02-distributed-monolith/checkout-svc/src/main/java/dev/shopcore/dm/checkout/CheckoutApplication.java b/02-distributed-monolith/checkout-svc/src/main/java/dev/shopcore/dm/checkout/CheckoutApplication.java
+index 49f1c3a..9d8aeb5 100644
+--- a/02-distributed-monolith/checkout-svc/src/main/java/dev/shopcore/dm/checkout/CheckoutApplication.java
++++ b/02-distributed-monolith/checkout-svc/src/main/java/dev/shopcore/dm/checkout/CheckoutApplication.java
+@@ -28,7 +28,8 @@ public class CheckoutApplication {
+ class CheckoutController {
+ 
+     record CheckoutBody(@Min(1) long cartId, Long addressId, @Size(max = 20) String couponCode,
+-                        @NotBlank @Pattern(regexp = "tok_[A-Za-z0-9_]{4,60}") String cardToken) {
++                        @NotBlank @Pattern(regexp = "tok_[A-Za-z0-9_]{4,60}") String cardToken,
++                        @Size(max = 140) String giftMessage) {
+     }
+ 
+     private final CheckoutService service;
+@@ -40,6 +41,6 @@ class CheckoutController {
+     @PostMapping("/checkout")
+     @ResponseStatus(HttpStatus.CREATED)
+     Dtos.CheckoutResult checkout(@Valid @RequestBody CheckoutBody body) {
+-        return service.checkout(new Dtos.CheckoutRequest(body.cartId(), body.addressId(), body.couponCode(), body.cardToken()));
++        return service.checkout(new Dtos.CheckoutRequest(body.cartId(), body.addressId(), body.couponCode(), body.cardToken(), body.giftMessage()));
+     }
+ }
+diff --git a/02-distributed-monolith/checkout-svc/src/main/java/dev/shopcore/dm/checkout/CheckoutService.java b/02-distributed-monolith/checkout-svc/src/main/java/dev/shopcore/dm/checkout/CheckoutService.java
+index a6acc9d..020bfd6 100644
+--- a/02-distributed-monolith/checkout-svc/src/main/java/dev/shopcore/dm/checkout/CheckoutService.java
++++ b/02-distributed-monolith/checkout-svc/src/main/java/dev/shopcore/dm/checkout/CheckoutService.java
+@@ -122,7 +122,7 @@ class CheckoutService {
+         Dtos.OrderCreated order;
+         try {
+             order = remote.post("dm-order", "/orders", new Dtos.CreateOrderRequest(orderRef, customer.id(), ship, subtotal,
+-                    discount, tax, shipping.cents(), cartDiscount.couponCode(), lines), Dtos.OrderCreated.class);
++                    discount, tax, shipping.cents(), cartDiscount.couponCode(), lines, req.giftMessage()), Dtos.OrderCreated.class);
+             remote.post("dm-shipping", "/shipments/allocate",
+                     new Dtos.AllocateRequest(orderRef, ship.region(), shipping.carrierCode(), allocatedLines), List.class);
+             remote.postNoBody("dm-order", "/orders/{ref}/advance", new Dtos.AdvanceRequest("ALLOCATED"), orderRef);
+diff --git a/02-distributed-monolith/order-svc/src/main/java/dev/shopcore/dm/order/OrderApplication.java b/02-distributed-monolith/order-svc/src/main/java/dev/shopcore/dm/order/OrderApplication.java
+index 41a3307..3cfd295 100644
+--- a/02-distributed-monolith/order-svc/src/main/java/dev/shopcore/dm/order/OrderApplication.java
++++ b/02-distributed-monolith/order-svc/src/main/java/dev/shopcore/dm/order/OrderApplication.java
+@@ -42,6 +42,7 @@ class OrderService {
+         Order o = new Order(req.orderRef(), req.customerId(), new Order.ShipTo(a.line1(), a.city(), a.region(), a.postalCode()),
+                 req.subtotalCents(), req.discountCents(), req.taxCents(), req.shippingCents(), req.couponCode());
+         req.lines().forEach(l -> o.addLine(l.variantId(), l.sku(), l.qty(), l.unitCents(), l.discountCents(), l.taxCents()));
++        o.setGiftMessage(req.giftMessage());
+         o.moveTo(Order.Status.PAID);
+         orders.save(o);
+         return new Dtos.OrderCreated(o.getId(), o.getOrderRef(), o.getStatus().name(), o.getTotalCents());
+diff --git a/02-distributed-monolith/platform-common/src/main/java/dev/shopcore/platform/ordering/Order.java b/02-distributed-monolith/platform-common/src/main/java/dev/shopcore/platform/ordering/Order.java
+index d409a34..1af15a6 100644
+--- a/02-distributed-monolith/platform-common/src/main/java/dev/shopcore/platform/ordering/Order.java
++++ b/02-distributed-monolith/platform-common/src/main/java/dev/shopcore/platform/ordering/Order.java
+@@ -94,6 +94,10 @@ public class Order {
+     @Column(length = 20)
+     private String couponCode;
+ 
++    /** F01: printed on the packing slip. */
++    @Column(length = 140)
++    private String giftMessage;
++
+     @Embedded
+     private ShipTo shipTo;
+ 
+@@ -141,6 +145,14 @@ public class Order {
+         return NEXT.get(status).contains(Status.CANCELLED);
+     }
+ 
++    public void setGiftMessage(String message) {
++        this.giftMessage = message == null || message.isBlank() ? null : message.strip();
++    }
++
++    public String getGiftMessage() {
++        return giftMessage;
++    }
++
+     public Long getId() {
+         return id;
+     }
+diff --git a/02-distributed-monolith/platform-common/src/main/java/dev/shopcore/platform/shared/Dtos.java b/02-distributed-monolith/platform-common/src/main/java/dev/shopcore/platform/shared/Dtos.java
+index 13da886..2c9e5b8 100644
+--- a/02-distributed-monolith/platform-common/src/main/java/dev/shopcore/platform/shared/Dtos.java
++++ b/02-distributed-monolith/platform-common/src/main/java/dev/shopcore/platform/shared/Dtos.java
+@@ -96,7 +96,7 @@ public final class Dtos {
+ 
+     public record CreateOrderRequest(String orderRef, long customerId, ShippingAddress shipTo, long subtotalCents,
+                                      long discountCents, long taxCents, long shippingCents, String couponCode,
+-                                     List<OrderLineData> lines) {
++                                     List<OrderLineData> lines, String giftMessage) {
+     }
+ 
+     public record OrderCreated(long orderId, String orderRef, String status, long totalCents) {
+@@ -110,7 +110,7 @@ public final class Dtos {
+     }
+ 
+     // checkout (entry point)
+-    public record CheckoutRequest(long cartId, Long addressId, String couponCode, String cardToken) {
++    public record CheckoutRequest(long cartId, Long addressId, String couponCode, String cardToken, String giftMessage) {
+     }
+ 
+     public record CheckoutResult(long orderId, String orderRef, String status, long subtotalCents, long discountCents,
+diff --git a/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/api/OrderingController.java b/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/api/OrderingController.java
+index 87bcff9..c87e1ca 100644
+--- a/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/api/OrderingController.java
++++ b/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/api/OrderingController.java
+@@ -38,7 +38,8 @@ class OrderingController {
+     }
+ 
+     record CheckoutBody(@Min(1) long cartId, Long addressId, @Size(max = 20) String couponCode,
+-                        @NotBlank @Pattern(regexp = "tok_[A-Za-z0-9_]{4,60}") String cardToken) {
++                        @NotBlank @Pattern(regexp = "tok_[A-Za-z0-9_]{4,60}") String cardToken,
++                        @Size(max = 140) String giftMessage) {
+     }
+ 
+     record LineView(long id, long variantId, int qty) {
+@@ -91,7 +92,7 @@ class OrderingController {
+     @ResponseStatus(HttpStatus.CREATED)
+     CheckoutService.CheckoutResult checkout(@Valid @RequestBody CheckoutBody body) {
+         return checkout.checkout(new CheckoutService.CheckoutRequest(body.cartId(), body.addressId(), body.couponCode(),
+-                body.cardToken()));
++                body.cardToken(), body.giftMessage()));
+     }
+ 
+     static Map<String, Object> view(Order o) {
+diff --git a/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/app/CheckoutService.java b/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/app/CheckoutService.java
+index 67d72e5..15b03b5 100644
+--- a/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/app/CheckoutService.java
++++ b/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/app/CheckoutService.java
+@@ -30,7 +30,7 @@ import org.springframework.transaction.support.TransactionTemplate;
+ public class CheckoutService {
+     private static final Logger log = LoggerFactory.getLogger(CheckoutService.class);
+ 
+-    public record CheckoutRequest(long cartId, Long addressId, String couponCode, String cardToken) {
++    public record CheckoutRequest(long cartId, Long addressId, String couponCode, String cardToken, String giftMessage) {
+     }
+ 
+     public record CheckoutResult(long orderId, String orderRef, String status, long subtotalCents, long discountCents,
+@@ -153,6 +153,7 @@ public class CheckoutService {
+                 o.addLine(l.getVariantId(), variants.get(l.getVariantId()).getSku(), l.getQty(), p.path("unitCents").asLong(),
+                         p.path("discountCents").asLong(), p.path("taxCents").asLong());
+             }
++            o.setGiftMessage(req.giftMessage());
+             o.moveTo(Order.Status.PAID);
+             orders.save(o);
+             carts.close(cart.getId());
+diff --git a/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/domain/Order.java b/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/domain/Order.java
+index 27ab8d3..5fe25a7 100644
+--- a/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/domain/Order.java
++++ b/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/domain/Order.java
+@@ -94,6 +94,10 @@ public class Order {
+     @Column(length = 20)
+     private String couponCode;
+ 
++    /** F01: printed on the packing slip. */
++    @Column(length = 140)
++    private String giftMessage;
++
+     @Embedded
+     private ShipTo shipTo;
+ 
+@@ -141,6 +145,14 @@ public class Order {
+         return NEXT.get(status).contains(Status.CANCELLED);
+     }
+ 
++    public void setGiftMessage(String message) {
++        this.giftMessage = message == null || message.isBlank() ? null : message.strip();
++    }
++
++    public String getGiftMessage() {
++        return giftMessage;
++    }
++
+     public Long getId() {
+         return id;
+     }

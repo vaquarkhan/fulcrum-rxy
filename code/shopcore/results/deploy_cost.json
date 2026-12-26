@@ -1,0 +1,489 @@
+{
+ "assumptions": {
+  "checkouts_per_month": 10000000,
+  "peak_per_s": 50.0,
+  "target_util": 0.6,
+  "replicas": 2,
+  "jvm_overhead_mb": 256,
+  "jvm_heap_limit_mb": 384,
+  "fn_memory_mb": 1024,
+  "hop": 0
+ },
+ "prices": {
+  "vm_usd_per_vcpu_hour": {
+   "value": 0.0425,
+   "basis": "general-purpose on-demand VM, price per vCPU-hour, memory included",
+   "source": "https://aws.amazon.com/ec2/pricing/on-demand/",
+   "status": "illustrative, confirm for your region and family"
+  },
+  "container_usd_per_vcpu_hour": {
+   "value": 0.04048,
+   "basis": "serverless container (Fargate-style), Linux x86, per vCPU-hour",
+   "source": "https://aws.amazon.com/fargate/pricing/",
+   "status": "illustrative list price, confirm on the pricing page"
+  },
+  "container_usd_per_gb_hour": {
+   "value": 0.004445,
+   "basis": "serverless container memory, per GB-hour",
+   "source": "https://aws.amazon.com/fargate/pricing/",
+   "status": "illustrative list price, confirm on the pricing page"
+  },
+  "function_usd_per_gb_second": {
+   "value": 1.66667e-05,
+   "basis": "function compute (Lambda-style), x86, first tier, per GB-second",
+   "source": "https://aws.amazon.com/lambda/pricing/",
+   "status": "checked on the pricing page"
+  },
+  "function_usd_per_million_requests": {
+   "value": 0.2,
+   "basis": "function requests, per million",
+   "source": "https://aws.amazon.com/lambda/pricing/",
+   "status": "checked on the pricing page"
+  }
+ },
+ "builds": {
+  "monolith": {
+   "processes": 1,
+   "profile": [
+    {
+     "name": "monolith",
+     "cpu_ms": 40.9296875,
+     "heap_mb": 81.93123626708984,
+     "invocations": 5.0,
+     "handler_ms": 84.5030862,
+     "own_ms": 84.5030862
+    }
+   ],
+   "single_server": {
+    "vcpu_per_vm": 4,
+    "vms": 2,
+    "usd_month": 248.20000000000002,
+    "cpu_ms_per_journey": 40.9296875
+   },
+   "containers": {
+    "tasks": [
+     {
+      "name": "monolith",
+      "vcpu": 4.0,
+      "gb": 8.0,
+      "usd_month": 288.3208
+     }
+    ],
+    "task_count": 2,
+    "usd_month": 288.3208,
+    "vcpu_total": 8.0,
+    "gb_total": 16.0
+   },
+   "serverless": {
+    "invocations_per_journey": 5.0,
+    "billed_ms_per_journey": 84.5030862,
+    "own_ms_per_journey": 84.5030862,
+    "billed_waiting_share": 0.0,
+    "functions": 1,
+    "billed_waiting_ms_per_journey": 0.0,
+    "usd_per_million_journeys": 2.4083875867695403,
+    "usd_month": 24.0838758676954
+   }
+  },
+  "distributed-monolith": {
+   "processes": 14,
+   "profile": [
+    {
+     "name": "dm-checkout",
+     "cpu_ms": 64.9765625,
+     "heap_mb": 107.11958312988281,
+     "invocations": 1.0,
+     "handler_ms": 1145.8001915500001,
+     "own_ms": 28.66972135
+    },
+    {
+     "name": "dm-cart",
+     "cpu_ms": 48.015625,
+     "heap_mb": 55.06623840332031,
+     "invocations": 6.0,
+     "handler_ms": 59.875339399999994,
+     "own_ms": 32.2122243
+    },
+    {
+     "name": "dm-database",
+     "cpu_ms": 45.3359375,
+     "heap_mb": 64.64019012451172,
+     "invocations": 0.0,
+     "handler_ms": 0.0,
+     "own_ms": 0.0
+    },
+    {
+     "name": "dm-inventory",
+     "cpu_ms": 32.6484375,
+     "heap_mb": 50.10260009765625,
+     "invocations": 3.0,
+     "handler_ms": 202.562539,
+     "own_ms": 202.562539
+    },
+    {
+     "name": "dm-customer",
+     "cpu_ms": 27.015625,
+     "heap_mb": 55.363258361816406,
+     "invocations": 5.0,
+     "handler_ms": 76.4538981,
+     "own_ms": 76.4538981
+    },
+    {
+     "name": "dm-catalog",
+     "cpu_ms": 25.2421875,
+     "heap_mb": 83.49992370605469,
+     "invocations": 6.0,
+     "handler_ms": 21.84178705,
+     "own_ms": 21.84178705
+    },
+    {
+     "name": "dm-promotion",
+     "cpu_ms": 24.015625,
+     "heap_mb": 62.06560516357422,
+     "invocations": 4.194,
+     "handler_ms": 258.6166899,
+     "own_ms": 258.6166899
+    },
+    {
+     "name": "dm-tax",
+     "cpu_ms": 21.34375,
+     "heap_mb": 70.39259338378906,
+     "invocations": 3.0,
+     "handler_ms": 11.643825249999999,
+     "own_ms": 11.643825249999999
+    },
+    {
+     "name": "dm-order",
+     "cpu_ms": 19.4140625,
+     "heap_mb": 57.645668029785156,
+     "invocations": 2.0,
+     "handler_ms": 128.4559481,
+     "own_ms": 128.4559481
+    },
+    {
+     "name": "dm-shipping",
+     "cpu_ms": 17.2890625,
+     "heap_mb": 60.09013366699219,
+     "invocations": 2.0,
+     "handler_ms": 128.25379519999998,
+     "own_ms": 128.25379519999998
+    },
+    {
+     "name": "dm-price",
+     "cpu_ms": 16.921875,
+     "heap_mb": 79.28842163085938,
+     "invocations": 3.0,
+     "handler_ms": 9.63792925,
+     "own_ms": 9.63792925
+    },
+    {
+     "name": "dm-notification",
+     "cpu_ms": 15.3515625,
+     "heap_mb": 77.24661254882812,
+     "invocations": 1.0,
+     "handler_ms": 71.961094,
+     "own_ms": 63.78722765
+    },
+    {
+     "name": "dm-payment",
+     "cpu_ms": 15.140625,
+     "heap_mb": 47.09966278076172,
+     "invocations": 1.0,
+     "handler_ms": 106.05742905000001,
+     "own_ms": 63.68823815
+    },
+    {
+     "name": "dm-fraud",
+     "cpu_ms": 7.1953125,
+     "heap_mb": 58.065162658691406,
+     "invocations": 1.0,
+     "handler_ms": 35.76207825,
+     "own_ms": 35.76207825
+    }
+   ],
+   "single_server": {
+    "vcpu_per_vm": 32,
+    "vms": 2,
+    "usd_month": 1985.6000000000001,
+    "cpu_ms_per_journey": 379.90625
+   },
+   "containers": {
+    "tasks": [
+     {
+      "name": "dm-checkout",
+      "vcpu": 8.0,
+      "gb": 16.0,
+      "usd_month": 576.6416
+     },
+     {
+      "name": "dm-cart",
+      "vcpu": 8.0,
+      "gb": 16.0,
+      "usd_month": 576.6416
+     },
+     {
+      "name": "dm-database",
+      "vcpu": 4.0,
+      "gb": 8.0,
+      "usd_month": 288.3208
+     },
+     {
+      "name": "dm-inventory",
+      "vcpu": 4.0,
+      "gb": 8.0,
+      "usd_month": 288.3208
+     },
+     {
+      "name": "dm-customer",
+      "vcpu": 4.0,
+      "gb": 8.0,
+      "usd_month": 288.3208
+     },
+     {
+      "name": "dm-catalog",
+      "vcpu": 4.0,
+      "gb": 8.0,
+      "usd_month": 288.3208
+     },
+     {
+      "name": "dm-promotion",
+      "vcpu": 4.0,
+      "gb": 8.0,
+      "usd_month": 288.3208
+     },
+     {
+      "name": "dm-tax",
+      "vcpu": 2.0,
+      "gb": 4.0,
+      "usd_month": 144.1604
+     },
+     {
+      "name": "dm-order",
+      "vcpu": 2.0,
+      "gb": 4.0,
+      "usd_month": 144.1604
+     },
+     {
+      "name": "dm-shipping",
+      "vcpu": 2.0,
+      "gb": 4.0,
+      "usd_month": 144.1604
+     },
+     {
+      "name": "dm-price",
+      "vcpu": 2.0,
+      "gb": 4.0,
+      "usd_month": 144.1604
+     },
+     {
+      "name": "dm-notification",
+      "vcpu": 2.0,
+      "gb": 4.0,
+      "usd_month": 144.1604
+     },
+     {
+      "name": "dm-payment",
+      "vcpu": 2.0,
+      "gb": 4.0,
+      "usd_month": 144.1604
+     },
+     {
+      "name": "dm-fraud",
+      "vcpu": 1.0,
+      "gb": 2.0,
+      "usd_month": 72.0802
+     }
+    ],
+    "task_count": 28,
+    "usd_month": 3531.9298000000013,
+    "vcpu_total": 98.0,
+    "gb_total": 196.0
+   },
+   "serverless": {
+    "invocations_per_journey": 38.194,
+    "billed_ms_per_journey": 2256.9225441000003,
+    "own_ms_per_journey": 1061.58590155,
+    "billed_waiting_share": 0.5296312209184246,
+    "functions": 14,
+    "billed_waiting_ms_per_journey": 1195.3366425500003,
+    "usd_per_million_journeys": 45.25425096575148,
+    "usd_month": 452.5425096575148
+   }
+  },
+  "microservices": {
+   "processes": 8,
+   "profile": [
+    {
+     "name": "ms-ordering",
+     "cpu_ms": 47.1640625,
+     "heap_mb": 90.0186538696289,
+     "invocations": 5.0,
+     "handler_ms": 268.61986544999996,
+     "own_ms": 22.285784500000002
+    },
+    {
+     "name": "ms-inventory",
+     "cpu_ms": 19.34375,
+     "heap_mb": 41.41325378417969,
+     "invocations": 1.0,
+     "handler_ms": 74.42471025,
+     "own_ms": 74.42471025
+    },
+    {
+     "name": "ms-pricing",
+     "cpu_ms": 15.40625,
+     "heap_mb": 37.285377502441406,
+     "invocations": 1.074,
+     "handler_ms": 78.93514354999999,
+     "own_ms": 78.93514354999999
+    },
+    {
+     "name": "ms-payment",
+     "cpu_ms": 9.8359375,
+     "heap_mb": 40.449371337890625,
+     "invocations": 1.0,
+     "handler_ms": 72.51989425,
+     "own_ms": 72.51989425
+    },
+    {
+     "name": "ms-notification",
+     "cpu_ms": 4.46875,
+     "heap_mb": 54.847320556640625,
+     "invocations": 0.0735,
+     "handler_ms": 3.9974937500000003,
+     "own_ms": 3.9974937500000003
+    },
+    {
+     "name": "ms-fulfilment",
+     "cpu_ms": 3.8203125,
+     "heap_mb": 57.87468719482422,
+     "invocations": 0.0735,
+     "handler_ms": 4.65459335,
+     "own_ms": 4.65459335
+    },
+    {
+     "name": "ms-customer",
+     "cpu_ms": 3.078125,
+     "heap_mb": 56.979087829589844,
+     "invocations": 0.073,
+     "handler_ms": 3.67950115,
+     "own_ms": 3.67950115
+    },
+    {
+     "name": "ms-catalog",
+     "cpu_ms": 0.7421875,
+     "heap_mb": 74.13844299316406,
+     "invocations": 0.0,
+     "handler_ms": 0.0,
+     "own_ms": 0.0
+    }
+   ],
+   "single_server": {
+    "vcpu_per_vm": 9,
+    "vms": 2,
+    "usd_month": 558.45,
+    "cpu_ms_per_journey": 103.859375
+   },
+   "containers": {
+    "tasks": [
+     {
+      "name": "ms-ordering",
+      "vcpu": 4.0,
+      "gb": 8.0,
+      "usd_month": 288.3208
+     },
+     {
+      "name": "ms-inventory",
+      "vcpu": 2.0,
+      "gb": 4.0,
+      "usd_month": 144.1604
+     },
+     {
+      "name": "ms-pricing",
+      "vcpu": 2.0,
+      "gb": 4.0,
+      "usd_month": 144.1604
+     },
+     {
+      "name": "ms-payment",
+      "vcpu": 1.0,
+      "gb": 2.0,
+      "usd_month": 72.0802
+     },
+     {
+      "name": "ms-notification",
+      "vcpu": 0.5,
+      "gb": 1.0,
+      "usd_month": 36.0401
+     },
+     {
+      "name": "ms-fulfilment",
+      "vcpu": 0.5,
+      "gb": 1.0,
+      "usd_month": 36.0401
+     },
+     {
+      "name": "ms-customer",
+      "vcpu": 0.5,
+      "gb": 1.0,
+      "usd_month": 36.0401
+     },
+     {
+      "name": "ms-catalog",
+      "vcpu": 0.25,
+      "gb": 1.0,
+      "usd_month": 21.2649
+     }
+    ],
+    "task_count": 16,
+    "usd_month": 778.1070000000002,
+    "vcpu_total": 21.5,
+    "gb_total": 44.0
+   },
+   "serverless": {
+    "invocations_per_journey": 8.294,
+    "billed_ms_per_journey": 506.83120174999993,
+    "own_ms_per_journey": 260.4971208,
+    "billed_waiting_share": 0.48602785325656983,
+    "functions": 8,
+    "billed_waiting_ms_per_journey": 246.33408094999993,
+    "usd_per_million_journeys": 10.106003590206724,
+    "usd_month": 101.06003590206724
+   }
+  }
+ },
+ "summary": {
+  "monolith": {
+   "single_server": 248.20000000000002,
+   "containers": 288.3208,
+   "serverless": 24.0838758676954
+  },
+  "distributed-monolith": {
+   "single_server": 1985.6000000000001,
+   "containers": 3531.9298000000013,
+   "serverless": 452.5425096575148
+  },
+  "microservices": {
+   "single_server": 558.45,
+   "containers": 778.1070000000002,
+   "serverless": 101.06003590206724
+  }
+ },
+ "ratios": {
+  "single_server": {
+   "dm_over_ms": 3.5555555555555554,
+   "dm_over_mono": 8.0,
+   "ms_over_mono": 2.25
+  },
+  "containers": {
+   "dm_over_ms": 4.539131250586359,
+   "dm_over_mono": 12.250000000000004,
+   "ms_over_mono": 2.6987543042333404
+  },
+  "serverless": {
+   "dm_over_ms": 4.477957143178274,
+   "dm_over_mono": 18.790269147024084,
+   "ms_over_mono": 4.196169937813989
+  }
+ }
+}

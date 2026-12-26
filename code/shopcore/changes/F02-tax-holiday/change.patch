@@ -1,0 +1,132 @@
+diff --git a/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/pricing/PricingModel.java b/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/pricing/PricingModel.java
+index 600580d..1165f98 100644
+--- a/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/pricing/PricingModel.java
++++ b/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/pricing/PricingModel.java
+@@ -206,6 +206,9 @@ public final class PricingModel {
+         @Column(nullable = false, length = 10)
+         private String taxClass;
+         private int ratePermille;
++        /** F02: a tax holiday; the rate is 0 between these instants. */
++        private Instant holidayFrom;
++        private Instant holidayTo;
+ 
+         protected TaxRule() {
+         }
+@@ -216,6 +219,16 @@ public final class PricingModel {
+             this.ratePermille = ratePermille;
+         }
+ 
++        public int rateAt(Instant now) {
++            boolean holiday = holidayFrom != null && holidayTo != null && !now.isBefore(holidayFrom) && now.isBefore(holidayTo);
++            return holiday ? 0 : ratePermille;
++        }
++
++        public void scheduleHoliday(Instant from, Instant to) {
++            holidayFrom = from;
++            holidayTo = to;
++        }
++
+         public String getRegion() {
+             return region;
+         }
+diff --git a/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/pricing/PricingService.java b/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/pricing/PricingService.java
+index 8b1e2cb..1145c3b 100644
+--- a/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/pricing/PricingService.java
++++ b/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/pricing/PricingService.java
+@@ -54,7 +54,7 @@ public class PricingService {
+                 .collect(Collectors.toMap(PricingModel.PriceEntry::getVariantId, PricingModel.PriceEntry::getListPriceCents));
+         List<PricingModel.Promotion> live = promotions.findByActiveTrue().stream().filter(p -> p.liveAt(now)).toList();
+         Map<String, Integer> taxByClass = taxRules.findByRegion(req.region()).stream()
+-                .collect(Collectors.toMap(PricingModel.TaxRule::getTaxClass, PricingModel.TaxRule::getRatePermille));
++                .collect(Collectors.toMap(PricingModel.TaxRule::getTaxClass, r -> r.rateAt(now)));
+         List<String> applied = new ArrayList<>();
+ 
+         // 1. list price and line-level promotions
+diff --git a/02-distributed-monolith/platform-common/src/main/java/dev/shopcore/platform/pricing/PricingModel.java b/02-distributed-monolith/platform-common/src/main/java/dev/shopcore/platform/pricing/PricingModel.java
+index 8375274..30a7f49 100644
+--- a/02-distributed-monolith/platform-common/src/main/java/dev/shopcore/platform/pricing/PricingModel.java
++++ b/02-distributed-monolith/platform-common/src/main/java/dev/shopcore/platform/pricing/PricingModel.java
+@@ -206,6 +206,9 @@ public final class PricingModel {
+         @Column(nullable = false, length = 10)
+         private String taxClass;
+         private int ratePermille;
++        /** F02: a tax holiday; the rate is 0 between these instants. */
++        private Instant holidayFrom;
++        private Instant holidayTo;
+ 
+         protected TaxRule() {
+         }
+@@ -216,6 +219,16 @@ public final class PricingModel {
+             this.ratePermille = ratePermille;
+         }
+ 
++        public int rateAt(Instant now) {
++            boolean holiday = holidayFrom != null && holidayTo != null && !now.isBefore(holidayFrom) && now.isBefore(holidayTo);
++            return holiday ? 0 : ratePermille;
++        }
++
++        public void scheduleHoliday(Instant from, Instant to) {
++            holidayFrom = from;
++            holidayTo = to;
++        }
++
+         public String getRegion() {
+             return region;
+         }
+diff --git a/02-distributed-monolith/tax-svc/src/main/java/dev/shopcore/dm/tax/TaxApplication.java b/02-distributed-monolith/tax-svc/src/main/java/dev/shopcore/dm/tax/TaxApplication.java
+index 2718889..9a490b1 100644
+--- a/02-distributed-monolith/tax-svc/src/main/java/dev/shopcore/dm/tax/TaxApplication.java
++++ b/02-distributed-monolith/tax-svc/src/main/java/dev/shopcore/dm/tax/TaxApplication.java
+@@ -34,7 +34,7 @@ class TaxController {
+     Dtos.TaxRate rate(@PathVariable String region, @PathVariable String taxClass) {
+         int permille = rules.findByRegion(region.toUpperCase()).stream()
+                 .filter(r -> r.getTaxClass().equals(taxClass))
+-                .mapToInt(PricingModel.TaxRule::getRatePermille).findFirst().orElse(0);
++                .mapToInt(r -> r.rateAt(java.time.Instant.now())).findFirst().orElse(0);
+         return new Dtos.TaxRate(region.toUpperCase(), taxClass, permille);
+     }
+ }
+diff --git a/03-microservices/pricing-svc/src/main/java/dev/shopcore/ms/pricing/app/PricingService.java b/03-microservices/pricing-svc/src/main/java/dev/shopcore/ms/pricing/app/PricingService.java
+index 66975b0..2fbc5c1 100644
+--- a/03-microservices/pricing-svc/src/main/java/dev/shopcore/ms/pricing/app/PricingService.java
++++ b/03-microservices/pricing-svc/src/main/java/dev/shopcore/ms/pricing/app/PricingService.java
+@@ -55,7 +55,7 @@ public class PricingService {
+                 .collect(Collectors.toMap(PricingModel.PriceEntry::getVariantId, PricingModel.PriceEntry::getListPriceCents));
+         List<PricingModel.Promotion> live = promotions.findByActiveTrue().stream().filter(p -> p.liveAt(now)).toList();
+         Map<String, Integer> taxByClass = taxRules.findByRegion(req.region()).stream()
+-                .collect(Collectors.toMap(PricingModel.TaxRule::getTaxClass, PricingModel.TaxRule::getRatePermille));
++                .collect(Collectors.toMap(PricingModel.TaxRule::getTaxClass, r -> r.rateAt(now)));
+         List<String> applied = new ArrayList<>();
+ 
+         // 1. list price and line-level promotions
+diff --git a/03-microservices/pricing-svc/src/main/java/dev/shopcore/ms/pricing/domain/PricingModel.java b/03-microservices/pricing-svc/src/main/java/dev/shopcore/ms/pricing/domain/PricingModel.java
+index 6009ed3..6c9290d 100644
+--- a/03-microservices/pricing-svc/src/main/java/dev/shopcore/ms/pricing/domain/PricingModel.java
++++ b/03-microservices/pricing-svc/src/main/java/dev/shopcore/ms/pricing/domain/PricingModel.java
+@@ -206,6 +206,9 @@ public final class PricingModel {
+         @Column(nullable = false, length = 10)
+         private String taxClass;
+         private int ratePermille;
++        /** F02: a tax holiday; the rate is 0 between these instants. */
++        private Instant holidayFrom;
++        private Instant holidayTo;
+ 
+         protected TaxRule() {
+         }
+@@ -216,6 +219,16 @@ public final class PricingModel {
+             this.ratePermille = ratePermille;
+         }
+ 
++        public int rateAt(Instant now) {
++            boolean holiday = holidayFrom != null && holidayTo != null && !now.isBefore(holidayFrom) && now.isBefore(holidayTo);
++            return holiday ? 0 : ratePermille;
++        }
++
++        public void scheduleHoliday(Instant from, Instant to) {
++            holidayFrom = from;
++            holidayTo = to;
++        }
++
+         public String getRegion() {
+             return region;
+         }

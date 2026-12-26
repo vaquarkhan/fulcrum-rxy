@@ -1,0 +1,3 @@
+"""Each boundary's deployment score against the bands, coloured by build."""
+"<text x='24' y='54' font-size='13' fill='#5b6472'>deployment score (E + S + 1 - L) / 3 with the default bands</text>",
+"<text x='24' y='54' font-size='13' fill='#5b6472'>same seven features in every build; a shared-library change redeploys every service that uses it</text>",

@@ -1,0 +1,23 @@
+publishes and consumes, its packages, and why it is classified the way it is.
+def read_java(module):
+for dp, _, files in os.walk(os.path.join(ROOT, module, "src", "main", "java")):
+with open(os.path.join(dp, fn), encoding="utf-8") as f:
+out.append((os.path.relpath(os.path.join(dp, fn), os.path.join(ROOT, module)), f.read()))
+def props(module):
+p = os.path.join(ROOT, module, "src", "main", "resources", "application.properties")
+def pom_name(module):
+s = open(os.path.join(ROOT, module, "pom.xml"), encoding="utf-8").read()
+def main():
+for d in sorted(os.listdir(os.path.join(ROOT, build))):
+if not os.path.isdir(os.path.join(ROOT, module, "src")):
+text = "\n".join(t for _, t in files)
+packages = sorted({os.path.dirname(r).replace("src\\main\\java\\", "").replace("src/main/java/", "")
+if ln.strip() and not ln.strip().startswith(("//", "*", "/*", "import ", "package ")))
+L += ["## HTTP endpoints\n", ", ".join(sorted(set(endpoints))) + "\n"]
+L += ["## Synchronous calls it makes\n", ", ".join(f"`{c}`" for c in calls) + "\n"]
+L += ["## Events it consumes\n", ", ".join(f"`{c}`" for c in consumes) + "\n"]
+L += [f"## Shared-library types it uses ({len(shared)})\n", ", ".join(f"`{s}`" for s in shared) + "\n"]
+L += ["## Packages\n"] + [f"- `{p}`" for p in packages] + [""]
+L += ["## Build and run\n", "```powershell", f"cd {build}", "mvn package", f"java -jar {d}/target/{app}.jar", "```", "",
+with open(os.path.join(ROOT, module, "README.md"), "w", encoding="utf-8", newline="\n") as f:
+f.write("\n".join(L))

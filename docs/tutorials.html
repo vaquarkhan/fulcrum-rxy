@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fulcrum tutorials</title>
+<meta name="description" content="Tutorials for Fulcrum and the RVx Index: score a boundary, run the ShopCore proof, and read the research deck.">
+<style>
+  :root{--blue:#33518a;--blue2:#4364a8;--green:#2f6b2f;--bg:#f5f7fb;--card:#fff;--ink:#1c2333;--muted:#5b6472;--line:#e2e8f2}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;flex-wrap:wrap;gap:8px;padding:8px 22px}
+  .brand{font-weight:800;font-size:18px;color:var(--blue)} .brand span{color:var(--ink)}
+  .navlinks{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+  .navlinks a{font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap}
+  .navlinks a:hover{color:var(--blue);text-decoration:none}
+  .navlinks .cta{background:var(--blue);color:#fff;padding:8px 14px;border-radius:8px}
+  header{background:linear-gradient(135deg,#2b4576 0%,#33518a 55%,#3f68b0 100%);color:#fff;padding:48px 0 40px}
+  header h1{margin:0 0 8px;font-size:36px} header p{margin:0;max-width:720px;opacity:.92}
+  section{padding:40px 0}
+  .grid{display:grid;gap:18px;grid-template-columns:repeat(2,1fr)}
+  @media(max-width:860px){.grid{grid-template-columns:1fr} header h1{font-size:28px}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card h2{margin:0 0 8px;font-size:20px;color:var(--blue)}
+  .card p{margin:0 0 14px;color:var(--muted)}
+  .card a.btn{display:inline-block;background:var(--blue);color:#fff;padding:8px 14px;border-radius:8px;font-weight:700}
+  ol.steps{margin:0;padding-left:22px} ol.steps li{margin:8px 0}
+  footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px;background:#fff}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <div class="brand">Fulcrum <span> -  RVx</span></div>
+  <div class="navlinks">
+    <a href="index.html">Home</a>
+    <a href="tutorials.html">Tutorials</a>
+    <a href="deck.html">Deck</a>
+    <a href="shopcore/">ShopCore</a>
+    <a href="lab.html">Lab</a>
+    <a href="https://github.com/vaquarkhan/fulcrum-rxy" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a class="cta" href="calculator.html">Open calculator</a>
+  </div>
+</div></nav>
+
+<header><div class="wrap">
+  <h1>Tutorials</h1>
+  <p>Start with the idea, score a boundary, then follow the ShopCore proof: one shop built three ways and measured with the same three signals.</p>
+</div></header>
+
+<section><div class="wrap">
+  <div class="grid">
+    <div class="card">
+      <h2>1. Score a boundary</h2>
+      <p>Move E, S and L, or paste your own services. The calculator uses the same math as the paper and names the weakest signal.</p>
+      <a class="btn" href="calculator.html">Open the calculator</a>
+    </div>
+    <div class="card">
+      <h2>2. Watch a bad cut fail</h2>
+      <p>The immersive lab walks a shopper checkout through a monolith, a distributed monolith, and microservices.</p>
+      <a class="btn" href="lab.html">Enter the lab</a>
+    </div>
+    <div class="card">
+      <h2>3. ShopCore tutorial</h2>
+      <p>The full write-up: the research, the three builds, every calculation from the run, and what the numbers mean.</p>
+      <a class="btn" href="shopcore/tutorial.html">Read the ShopCore tutorial</a>
+    </div>
+    <div class="card">
+      <h2>4. Run the proof</h2>
+      <p>Build the three services, rerun the harness, and regenerate the results. About 45 minutes on a laptop with Java 21, Maven and Python.</p>
+      <a class="btn" href="https://github.com/vaquarkhan/fulcrum-rxy/blob/main/code/shopcore/README.md" target="_blank" rel="noopener noreferrer">Open the ShopCore README</a>
+    </div>
+    <div class="card">
+      <h2>5. AI agents, LLMs and MCP</h2>
+      <p>RVx-A on four MCP tool surfaces: bounded, sprawl, noisy, and adaptive. Structural terms are measured here.</p>
+      <a class="btn" href="shopcore/ai-agents.html">Read the AI tutorial</a>
+    </div>
+    <div class="card">
+      <h2>6. Run it on AWS</h2>
+      <p>Terraform for one short-lived runner. Use YOUR CLI profile, YOUR 12-digit account id, and YOUR region. Never commit those values.</p>
+      <a class="btn" href="shopcore/aws.html">AWS guide</a>
+    </div>
+    <div class="card">
+      <h2>7. Research deck</h2>
+      <p>The PDF deck from the <code>deck</code> folder: the research, the math, the proof, and the benefits.</p>
+      <a class="btn" href="deck.html">Open the deck</a>
+    </div>
+    <div class="card">
+      <h2>8. Practitioner checklist</h2>
+      <p>A one-page rule for cutting microservices without building a distributed monolith.</p>
+      <a class="btn" href="https://github.com/vaquarkhan/fulcrum-rxy/blob/main/PRACTITIONER-GUIDANCE.md" target="_blank" rel="noopener noreferrer">Open the one-pager</a>
+    </div>
+  </div>
+
+  <h2 style="margin-top:36px">A short path through the work</h2>
+  <ol class="steps">
+    <li>Read the paper on <a href="https://zenodo.org/records/23284522" target="_blank" rel="noopener noreferrer">Zenodo</a>.</li>
+    <li>Score one of your own boundaries in the <a href="calculator.html">calculator</a>.</li>
+    <li>Watch the same checkout in the <a href="lab.html">lab</a>.</li>
+    <li>Follow the measured ShopCore write-up in the <a href="shopcore/tutorial.html">tutorial</a>.</li>
+    <li>Share the <a href="deck.html">PDF deck</a> with a team that needs the argument on slides.</li>
+  </ol>
+</div></section>
+
+<footer><div class="wrap">
+  <b>Copyright &copy; 2026 Viquar Khan.</b> All rights reserved.
+  ORCID <a href="https://orcid.org/0009-0008-3592-4162" target="_blank" rel="noopener noreferrer">0009-0008-3592-4162</a>.
+</div></footer>
+</body>
+</html>

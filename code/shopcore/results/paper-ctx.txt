@@ -1,0 +1,510 @@
+===== line 3
+
+=== PAGE 1 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index1
+Fulcrum: Quantitative, Governed Granularity for Microservice
+Boundaries with the R Vx Index
+The Khan Microservice Granularity Pattern: a sociotechnical, closed-loop framework that
+measures whether a service boundary adds value or is a distributed monolith, and governs it
+under a safety gate
+Viquar Khan
+Final review edition, August 21, 2026
+Independent Researcher. ORCID: 0009-0008-3592-4162. Corresponding author: vaquar.khan@gmail.com.
+Code and reproduction: https://github.com/vaquarkhan/fulcrum-rvx.
+Manuscript: FINAL, hardened research edition (proof-of-rigor build). Status: FINAL for review.
+Pattern edition: v2.0 (2026).
+Copyright 2026 Viquar Khan. This document and its figures are the original work of the author. You
+may reference and cite this work with attribution. The names Fulcrum and The Khan Microservice
+===== line 4
+=== PAGE 1 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index1
+Fulcrum: Quantitative, Governed Granularity for Microservice
+Boundaries with the R Vx Index
+The Khan Microservice Granularity Pattern: a sociotechnical, closed-loop framework that
+measures whether a service boundary adds value or is a distributed monolith, and governs it
+under a safety gate
+Viquar Khan
+Final review edition, August 21, 2026
+Independent Researcher. ORCID: 0009-0008-3592-4162. Corresponding author: vaquar.khan@gmail.com.
+Code and reproduction: https://github.com/vaquarkhan/fulcrum-rvx.
+Manuscript: FINAL, hardened research edition (proof-of-rigor build). Status: FINAL for review.
+Pattern edition: v2.0 (2026).
+Copyright 2026 Viquar Khan. This document and its figures are the original work of the author. You
+may reference and cite this work with attribution. The names Fulcrum and The Khan Microservice
+Granularity Pattern identify this methodology by the author.
+===== line 39
+Distinctness versus errors), and a fused composite is the most robust scorer across domains.
+=== PAGE 2 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index2
+On that estate the additive form was more robust than the multiplicative RVx; the paper
+attributes this to a floor-bound Semantic Distinctness measurement and treats additive as
+a confidence-aware fallback, not a change of default (Section 12.11). The simulation and
+real-benchmark results are different regimes, reconciled there.
+• Pre-validation on organic production.The large-scale study on real, labeled, varied,
+organically grown production systems that would move RVx to fully validated is designed in
+full (Section 12) but not yet run; the deployed-benchmark validation above is distinct from
+and does not substitute for it. Simulation, benchmark, and measurability results establish
+mechanism, construct validity, and robustness, not organic-production predictive validity.
+Every worked numeric example is illustrative, and no organic-production correlation result is
+claimed.
+This layered status is the single most important framing in the paper. A reader who takes away
+only one thing should take away that the framework’s mechanism and its evaluation design are the
+===== line 55
+contribution, and that the confirmatory evidence is future work with a written protocol anyone can
+execute.
+Abstract
+Microservice architectures promise independent deployability, fault isolation, and team autonomy,
+yet a large fraction of migrations produce the opposite: a distributed monolith that carries the
+operational cost of distribution without its benefits. The root cause is that service boundaries are
+chosen using qualitative heuristics, such as one service per database table or the informal notion that
+a service should be small enough to rewrite in two weeks. These heuristics ignore the runtime cost of
+a boundary, the degree to which two services actually change and execute together, and the cognitive
+capacity of the team that must own the result. The consequence is inconsistent granularity across
+teams, latency amplification, cascading failures, escalating cloud spend, and declining developer
+velocity.
+This paper introduces the RVx Index, a composite, bounded, and context-calibrated score that
+quantifies whether a proposed or existing service boundary adds business value or merely introduces
+distributed complexity. RVx fuses three signals that are normally analyzed in isolation: Kinetic
+Efficiency, a runtime measure of useful computation relative to total transaction time; Semantic
+===== line 84
+changes such as transaction-topology migration for human execution. We extend the framework
+=== PAGE 3 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index3
+to distributed transactions with a Saga Complexity Score that selects between choreography and
+orchestration, and we define KM3, an organizational maturity model that applies RVx at portfolio
+scale.
+Because a metric used as a governance target invites gaming and misuse, we treat the adversary
+as a first-class concern: we give a threat model for a governance metric, an adversarial analysis
+that enumerates concrete gaming attacks and their mitigations with labels G1 to G14, and a set of
+normative conformance requirements (N1 to N23) and profiles that make “a conformant Fulcrum
+deployment” a checkable claim rather than a slogan. Finally, we specify a reproducible empirical
+protocol, including a labeled dataset design, baselines drawn from established coupling and cohesion
+metrics, and outcome measures such as tail latency, cloud cost, deployment frequency, and incident
+rate, so that the central claim, that RVx separates healthy boundaries from distributed monoliths
+and correlates with business outcomes, can be tested and reproduced.
+As a proposed and empirically motivated extension, we then show that the same three-signal
+===== line 128
+rather than defer it. A reader pressed for time can extract the core in four passes.
+=== PAGE 4 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index4
+1. The problem and why single-layer analysis misses it: Sections 3 and 4.
+2. The metric and its formal properties: Sections 5 and 6.
+3. How it is measured and governed: Sections 7 and 8.
+4. Whether to believe any of it: Sections 12 (evaluation), 14 (adversarial analysis), 16 (threats),
+and 17 (objections).
+The minimal claim.Stripped to its smallest defensible core, the paper claims exactly this:
+three signals that are individually established (a runtime overhead signal, a history-derived co-
+change signal, and a complexity-to-capacity signal) can be fused into a single bounded, diagnostic,
+per-boundary score whose weakest component names a specific remediation, and that score can
+be embedded in a closed governance loop. Everything larger than this, that RVx predicts cost
+and incidents, that its thresholds fall at particular values, that the multiplicative form beats the
+alternatives, is a hypothesis with a written test, not a result. If the reader accepts only the minimal
+claim and rejects every empirical hypothesis until the study is run, the paper has still made its
+===== line 183
+Fig 6
+=== PAGE 5 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index5
+# Claim Tier Evidence Where
+C3 The best
+composition
+depends on the
+true quality
+structure
+(weakest-link,
+product, or
+additive)
+Demonstrated
+(controlled)
+Ablation across three
+ground-truth models
+===== line 264
+Sec 5.8
+=== PAGE 6 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index6
+# Claim Tier Evidence Where
+C10 The composite is
+the most robust
+scorer across
+domain profiles
+(best worst-case)
+Demonstrated
+(simulation, 40
+seeds)
+Exp 3: worst-case AUC
+0.749 +- 0.013 vs 0.660 +-
+0.014 for E-only over 40
+seeds (about 6 SD), on a
+===== line 341
+Sec 18.5, 12.1
+=== PAGE 7 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index7
+# Claim Tier Evidence Where
+C14 All three RVx
+signals are
+construct-valid on
+a real AWS
+deployment, and a
+fused composite is
+the most robust
+scorer across
+domains
+Demonstrated
+(real AWS, 5
+replications)
+===== line 397
+published separately as REVIEW_LOG.md and is not reproduced in the manuscript.
+=== PAGE 8 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index8
+1. Introduction
+The migration from monolithic applications to microservices is one of the defining architectural
+movements of the last decade. The stated goals are consistent across organizations: independent
+deployability so teams ship without coordinating a single release train, fault isolation so a failure in
+one capability does not take down the whole system, and scalability so hot paths scale independently
+of cold ones. When the decomposition is done well, these benefits are real and compounding.
+The difficulty is that the central design decision, where to draw the boundary between one service
+and the next, is still made with intuition. Practitioners rely on heuristics that are memorable but
+not measurable. The result is what this paper calls the Granularity Paradox: the same practices that
+are supposed to reduce complexity frequently increase it, because boundaries drawn in the wrong
+place convert in-process method calls into network calls without removing the coupling that made
+those calls necessary. The system now serializes, transmits, deserializes, retries, and compensates
+for interactions that used to be a function call, and it does so across a boundary that still cannot
+===== line 441
+pricing and inventory share a promotions contract. The on-call rotation now pages for a failure
+=== PAGE 9 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index9
+mode that did not exist in the monolith: a slow inventory response exhausts the pricing service’s
+thread pool and cascades, the classic resilience failure that circuit breakers and bulkheads exist to
+contain [35]. Nobody decided to build a distributed monolith. The boundary looked reasonable on
+a whiteboard, and there was no instrument at the moment of the decision that would have said, in
+a number the team could act on, that this particular cut converts a function call into a network call
+without removing the coupling. Fulcrum is the instrument that would have flagged the cut before it
+shipped and, on the running system, would rank it against every other boundary so the team fixes
+the one that hurts most first.
+1.3 Contributions
+This paper makes the following contributions.
+1. We formalize the Granularity Paradox and articulate why purely structural or purely runtime
+analyses are insufficient to detect it (Sections 3 and 4). We state the underlying principle as a
+named, citable law, Khan’s Law of Service Granularity: a boundary is only as valuable as its
+===== line 487
+This separation is deliberate: the framework can be adopted and evaluated independently of any
+=== PAGE 10 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index10
+single data set, and the evaluation protocol is written so that results are reproducible.
+The core contribution is narrow on purpose: the RVx Index (Section 5), its properties (Section 6),
+its measurement (Section 7), and the Fulcrum governance loop (Section 8). Everything else, the
+Saga Complexity Score (Section 9), the KM3 maturity model (Section 10), the domain discovery,
+dependency, and migration applications (Sections 11.1 to 11.3), and the agentic and Model Context
+Protocol extension (Sections 11.4 to 11.7), is presented as an extension that reuses the same signals.
+These extensions are included to show the breadth of the approach, but they are not required to
+adopt or evaluate the core metric, and each could be validated separately. A reader who wants
+only the core result can stop after Section 8 and the evaluation protocol in Section 12. The agentic
+extension in particular is proposed, not validated, and inherits the pre-validation status of the core.
+What RVx deliberately does not measure. RVx governs one architectural characteristic, boundary
+granularity, and is not a comprehensive microservice quality gate. It does not directly measure
+resilience posture (circuit breakers, bulkheads, timeout budgets), consumer-driven contract coverage,
+===== line 531
+classical software engineering, change-coupling and version-history analysis, organizational design,
+=== PAGE 11 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index11
+automated decomposition research, and composite code-health scoring in industry practice. Each
+contributes part of the answer, and RVx is designed to unify the parts that matter for a boundary
+decision.
+2.1 Coupling and cohesion metrics
+The oldest and most rigorous line of work quantifies dependencies between modules. Afferent
+coupling counts the modules that depend on a unit, efferent coupling counts the modules a unit
+depends on, and instability is expressed as the ratio of efferent to total coupling [4]. Lack of cohesion
+of methods measures whether a class is really one thing or several [5], and cyclomatic complexity
+measures the number of independent paths through a unit [6]. These metrics are valuable and RVx
+borrows their spirit, but they are static and structural. They describe the shape of the dependency
+graph, not the runtime cost of crossing a boundary and not the social cost of maintaining it. A
+boundary can look clean structurally and still be ruinous at runtime if every request crosses it
+synchronously many times.
+===== line 575
+them into a single averaged number discards exactly the disagreement that flags a problem. RVx
+=== PAGE 12 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index12
+differs in scope: these metrics score the organization around the services, whereas RVx fuses the
+organizational signal with a runtime and an evolutionary signal at the boundary itself, and closes
+the loop to a governed decision.
+2.4 Automated decomposition research
+A fourth line of work automates the discovery of boundaries. Approaches include AI-assisted
+decomposition [12], structural clustering of classes into candidate services [31], and learning-based
+methods using graph neural networks over call graphs [13]. Granted patents cover structural
+clustering, usage-based clustering, and thread-stack bottleneck detection at runtime [14]. Systematic
+surveys map the breadth of these static, dynamic, and hybrid service-identification approaches
+[44, 46], and boundary-level coupling metrics have been proposed that are directly comparable to
+the structural input RVx reuses [45]. Comparative studies evaluate these frameworks on shared
+benchmarks with a consistent metric pipeline, using established decomposition-quality measures
+such as Structural Modularity, Interface Number, Inter-partition Communication, and Non-Extreme
+===== line 621
+from traces and a team-capacity signal that DV8 does not use. The honest comparison is therefore
+=== PAGE 13 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index13
+not that RVx is better, but that RVx targets a different unit with an extra data plane while
+owing DV8 the empirical debt of a production validation study; a reader who wants a validated
+architecture-debt instrument today should use DV8, and RVx is a complementary, boundary-level,
+and as-yet-unvalidated addition.
+2.6 Distributed transactions
+Boundaries determine how transactions span services. The saga pattern [15] replaces the two-phase
+commit, which does not scale and creates single points of failure [17], with a sequence of local
+transactions and compensations. The design choice within sagas is between choreography, where
+services react to events, and orchestration, where a central coordinator drives the workflow [16, 66].
+This choreography-versus-orchestration framing and its tradeoffs are catalogued in Richardson’s
+microservice patterns work [66], where the guidance, as elsewhere, is qualitative. Section 9 contributes
+a quantitative Saga Complexity Score that turns the choice into a repeatable decision.
+2.7 Where RVx sits
+===== line 692
+Table 1. Where RVx sits relative to prior work.
+=== PAGE 14 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index14
+2.8 Why the composition is not obvious
+The primitives RVx uses are individually well known, so the contribution must be defended as a
+composition rather than as a new signal. Three points make the composition non-obvious. First, the
+three signals live in different data planes (traces, version control, and source plus an organizational
+capacity model) that are almost never joined at the unit of a service boundary; the engineering
+to align them on one key is itself part of the contribution. Second, the composition matters: a
+plain unweighted average can let one healthy dimension mask a catastrophic one, which is the
+failure mode that produces distributed monoliths that look fine on average, so the multiplicative
+weakest-link form of Section 6 is the default because it resists that masking. We are careful not
+to overstate this: when all three signals are trustworthy the weakest-link form is preferred, but
+the real-AWS benchmark of Section 12.11 found an additive combination more robust where one
+signal was floor-bound, so the composition form is settled empirically and the additive form is the
+confidence-aware fallback rather than a wrong answer. Third, closing the loop from a boundary
+===== line 738
+architecture [58], which defines automated, continuously evaluated checks that guard chosen ar-
+=== PAGE 15 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index15
+chitectural characteristics as a system changes, and the granularity tradeoff analysis of later work
+that frames service sizing as a balance of disintegration and integration drivers [60]. RVx is best
+understood as a concrete, quantitative fitness function for the single characteristic of boundary
+granularity: where evolutionary architecture provides the governance pattern (define a fitness
+function, run it in the pipeline, act on breaches), RVx supplies the specific bounded, calibrated,
+per-boundary function and the weakest-link decomposition that the pattern otherwise leaves to the
+team to invent. The Fulcrum loop of Section 8 is then the deployment of that fitness function under
+a safety gate. This positioning is a strength rather than a dilution of novelty: RVx instantiates a
+recognized governance pattern with a metric that the pattern’s own literature does not provide.
+A closely related and very recent governance proposal mines repository data to detect boundary
+violations and rising service dependencies and then drives change through gamification, using points,
+badges, leaderboards, and improvement quests to motivate teams to reduce organizational coupling
+[64]. This shares Fulcrum’s sense-and-act structure and its use of repository signals, but differs
+===== line 768
+(Kinetic Efficiency), S (Semantic Distinctness), and L (Cognitive Load), each normalized to the unit
+interval. Worked numeric examples are illustrative and labeled as such wherever they appear.
+3. The Granularity Paradox
+The Granularity Paradox is the observation that decomposition, undertaken to reduce complexity,
+frequently increases it. This section explains the mechanism and why it is hard to detect with a
+single class of analysis. The paradox is the negative face of the principle this paper is built on, which
+we state here plainly and name so it can be cited (and restate, for reference, in Appendix E.0):
+Khan’s Law of Service Granularity.A separately deployed service boundary is
+worth its distributed cost only when it is efficient, evolutionarily independent, and
+cognitively ownable at the same time. Because these three combine as a weakest link
+and not as an average, distribution multiplies value where all three hold and multiplies
+cost, producing a distributed monolith, wherever any one of them fails. In short: a
+boundary is only as valuable as its weakest dimension.
+=== PAGE 16 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index16
+A precise caveat keeps the law honest about how the score enforces it. The RVx form collapses
+===== line 773
+single class of analysis. The paradox is the negative face of the principle this paper is built on, which
+we state here plainly and name so it can be cited (and restate, for reference, in Appendix E.0):
+Khan’s Law of Service Granularity.A separately deployed service boundary is
+worth its distributed cost only when it is efficient, evolutionarily independent, and
+cognitively ownable at the same time. Because these three combine as a weakest link
+and not as an average, distribution multiplies value where all three hold and multiplies
+cost, producing a distributed monolith, wherever any one of them fails. In short: a
+boundary is only as valuable as its weakest dimension.
+=== PAGE 16 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index16
+A precise caveat keeps the law honest about how the score enforces it. The RVx form collapses
+to the distributed-monolith band when the weakest dimension is Kinetic Efficiency or Semantic
+Distinctness, but not when it is Cognitive Load: because L is a bounded denominator penalty rather
+than a numerator factor, a boundary that is efficient and distinct yet owned by an overwhelmed team
+floors in the at-risk band rather than collapsing (Proposition 3, remark). This is a deliberate choice
+that places the heaviest consequence on the two measured, hard-to-game signals rather than on the
+===== line 780
+boundary is only as valuable as its weakest dimension.
+=== PAGE 16 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index16
+A precise caveat keeps the law honest about how the score enforces it. The RVx form collapses
+to the distributed-monolith band when the weakest dimension is Kinetic Efficiency or Semantic
+Distinctness, but not when it is Cognitive Load: because L is a bounded denominator penalty rather
+than a numerator factor, a boundary that is efficient and distinct yet owned by an overwhelmed team
+floors in the at-risk band rather than collapsing (Proposition 3, remark). This is a deliberate choice
+that places the heaviest consequence on the two measured, hard-to-game signals rather than on the
+softer organizational proxy, and the law’s collapse clause is enforced for cognitive load operationally,
+by the high-load gate in the Decide stage (Section 8.1), rather than by the score itself. The slogan
+therefore holds as an operational guarantee across all three dimensions, and as a property of the
+score for two of them.
+Everything that follows, the three signals (Section 5), the multiplicative weakest-link form and its
+proof (Sections 5.3, 6), the governance loop (Section 8), and the evaluation protocol that would
+confirm or refute the law (Section 12), is the working-out of this one sentence. Appendix E.0 states
+===== line 811
+extremes [41, 42, 43], and RVx is designed to detect and diagnose exactly these named failures
+=== PAGE 17 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index17
+rather than to rediscover them by anecdote. Autonomy is lost because the services still change
+together, so every feature touches several repositories and several deployment pipelines.
+3.2 Why single-layer analysis misses it
+A purely structural analysis can pass this design. The dependency graph may look acyclic and the
+cohesion metrics may look acceptable, because structure does not capture how often the edges are
+traversed at runtime or how often the services change together. A purely runtime analysis can also
+mislead: a boundary may show low latency under light load yet still be a maintenance trap because
+the two services always change together. A purely organizational analysis can approve a boundary
+that matches team structure while ignoring that the boundary triples tail latency. The paradox
+lives in the interaction of the three layers, which is precisely why a single score must fuse all three.
+3.3 A minimal formal statement of the paradox
+To make the paradox precise rather than anecdotal, consider a single business transaction that
+requires k units of domain work. In the monolith, the transaction cost is approximately the sum of
+===== line 854
+a target (Section 4.4).
+=== PAGE 18 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index18
+4. The Boundary Model and the Governance Threat Model
+4.1 The unit of analysis
+Definition (boundary).Throughout this paper a boundary is the unit that RVx scores. It is the
+triple b = (s, N(s), I(s)), where s is the service under analysis, N(s) is the set of neighboring services
+on the other side of the cut, and I(s) is the interface between them, that is, the set of interactions
+(synchronous calls, events, and shared contracts) that cross the cut. RVx is always computed for a
+specific boundary b, never for a service in isolation, because boundary quality is a property of the
+cut, not of the service alone.
+This distinction matters for interpretation. Two services can each be individually reasonable and
+still form a bad boundary between them, and the same service can sit on a healthy boundary with
+one neighbor and an unhealthy one with another. RVx therefore scores edges, not nodes, and a
+service with several neighbors has several RVx scores, one per cut.
+4.2 What the metric consumes and produces
+===== line 896
+the decision the score drives (gate pass or fail, actuation or not), and the integrity of the audit trail
+=== PAGE 19 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index19
+that explains past decisions.
+Actors.- Ascored teamthat may be incentivized to make its boundaries look healthy, for example
+because RVx gates funding, headcount, or performance review. This actor is not malicious in intent
+but is rationally responsive to incentives, which is enough. - Awell-meaning optimizerthat tunes
+the boundary to the metric rather than to reality, degrading real quality while improving the score.
+- Amisconfigured or captured pipelinein which the scored team can influence the measurement
+inputs (choose the workload, edit the file-to-service map, set its own capacity). - Anauthoritythat
+over-trusts the number, treating an uncalibrated or low-confidence score as a hard verdict and doing
+real organizational damage with it.
+Attacker capabilities.The scored team controls its own source code and commit behavior directly,
+can influence which workload is traced if the pipeline lets it, and may be able to propose the
+file-to-service mapping. It does not control the tracing backend’s timing, the append-only history, or
+the external capacity source, unless the deployment is misconfigured, in which case the corresponding
+===== line 939
+all three dimensions to score well, because a boundary that is efficient but not independent, or
+=== PAGE 20 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index20
+independent but unmaintainable, is not a good boundary.
+5.2 Components
+We define three normalized components, each in the unit interval, computed for a given candidate
+boundary that separates a service under analysis from the rest of the system.
+Kinetic Efficiency, denoted E.Let t_useful be the time spent performing the service’s own
+domain computation for a representative transaction, and let t_total be the end-to-end time for that
+transaction including network transmission, serialization, deserialization, and waiting on remote
+dependencies. Then
+E = t_useful / t_total, 0 <= E <= 1
+E approaches 1 when the boundary imposes little overhead and approaches 0 when the transaction
+is dominated by the tax of crossing the boundary. E is measured from distributed traces over a
+representative workload.
+Semantic Distinctness, denoted S.Let co_change be the fraction of change sets (commits or
+===== line 944
+We define three normalized components, each in the unit interval, computed for a given candidate
+boundary that separates a service under analysis from the rest of the system.
+Kinetic Efficiency, denoted E.Let t_useful be the time spent performing the service’s own
+domain computation for a representative transaction, and let t_total be the end-to-end time for that
+transaction including network transmission, serialization, deserialization, and waiting on remote
+dependencies. Then
+E = t_useful / t_total, 0 <= E <= 1
+E approaches 1 when the boundary imposes little overhead and approaches 0 when the transaction
+is dominated by the tax of crossing the boundary. E is measured from distributed traces over a
+representative workload.
+Semantic Distinctness, denoted S.Let co_change be the fraction of change sets (commits or
+pull requests) that modify both the service and at least one other service across the boundary, over
+a trailing window. Then
+S = 1 - co_change, 0 <= S <= 1
+S approaches 1 when the service evolves independently and approaches 0 when it always changes
+together with its neighbors, which is the signature of hidden coupling. S is measured from version
+===== line 952
+is dominated by the tax of crossing the boundary. E is measured from distributed traces over a
+representative workload.
+Semantic Distinctness, denoted S.Let co_change be the fraction of change sets (commits or
+pull requests) that modify both the service and at least one other service across the boundary, over
+a trailing window. Then
+S = 1 - co_change, 0 <= S <= 1
+S approaches 1 when the service evolves independently and approaches 0 when it always changes
+together with its neighbors, which is the signature of hidden coupling. S is measured from version
+history.
+Cognitive Load, denoted L.Let complexity be a normalized aggregate of static measures for the
+service, such as cyclomatic complexity, module count, and public surface area, and let capacity be
+the maintaining team’s normalized capacity. Then
+L = clamp( complexity / capacity , 0, 1 )
+L approaches 1 when the boundary demands more than the team can carry and approaches 0
+when it is comfortably maintainable. L operationalizes Conway’s Law by making team capacity a
+first-class term. L is measured from static analysis and a team-capacity input.
+===== line 959
+together with its neighbors, which is the signature of hidden coupling. S is measured from version
+history.
+Cognitive Load, denoted L.Let complexity be a normalized aggregate of static measures for the
+service, such as cyclomatic complexity, module count, and public surface area, and let capacity be
+the maintaining team’s normalized capacity. Then
+L = clamp( complexity / capacity , 0, 1 )
+L approaches 1 when the boundary demands more than the team can carry and approaches 0
+when it is comfortably maintainable. L operationalizes Conway’s Law by making team capacity a
+first-class term. L is measured from static analysis and a team-capacity input.
+5.3 The composite score
+The three components combine multiplicatively in the numerator, so that a near-zero on efficiency
+or distinctness pulls the whole score down, and cognitive load sits in the denominator, so that rising
+maintenance burden reduces the score. Two exponents weight efficiency and load, and a stability
+constant prevents division by zero for highly decoupled services.
+RVx_raw = ( E^beta * S ) / ( L^alpha + epsilon )
+The multiplicative form is a deliberate design choice rather than a convenience. A good boundary
+===== line 966
+when it is comfortably maintainable. L operationalizes Conway’s Law by making team capacity a
+first-class term. L is measured from static analysis and a team-capacity input.
+5.3 The composite score
+The three components combine multiplicatively in the numerator, so that a near-zero on efficiency
+or distinctness pulls the whole score down, and cognitive load sits in the denominator, so that rising
+maintenance burden reduces the score. Two exponents weight efficiency and load, and a stability
+constant prevents division by zero for highly decoupled services.
+RVx_raw = ( E^beta * S ) / ( L^alpha + epsilon )
+The multiplicative form is a deliberate design choice rather than a convenience. A good boundary
+must be acceptable on all three dimensions at once, so a catastrophic value on any single dimension
+should dominate the result. An additive form would mask this by averaging a disastrous dimension
+against two healthy ones, which is precisely the error that produces distributed monoliths that look
+fine on average. The exponents beta and alpha let a domain profile express how strongly efficiency
+and cognitive load matter relative to distinctness, and the additive-versus-multiplicative choice is
+=== PAGE 21 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index21
+===== line 979
+and cognitive load matter relative to distinctness, and the additive-versus-multiplicative choice is
+=== PAGE 21 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index21
+itself tested in the ablation described in Section 12, so the functional form is falsifiable rather than
+assumed.
+The exponents are only meaningful once the normalization of each component is fixed, because
+raising a normalized value to a power means different things under different normalization curves. We
+therefore pin the normalization per profile and define the exponents relative to it. Each ratio-shaped
+raw signal is mapped to the unit interval by the bounded transform x_norm = raw / (raw + k),
+where the half-saturation constant k is recorded once per profile, or by a percentile transform against
+the profile benchmark where a distribution is available. E and S as defined above are already ratios
+in the unit interval and use the identity map by default; L is the clamped complexity-to-capacity
+ratio of Section 7.3, and a profile may instead apply the bounded transform with its own k to
+the underlying complexity aggregate before clamping. The consequence is that beta and alpha
+are defined only with respect to this fixed normalization and are always reported together with it.
+Changing the normalization is a recalibration recorded in the profile, not a silent reinterpretation,
+===== line 1025
+efficiency weight beta and the load weight alpha are expressed. Fixing gamma is a normalization of
+=== PAGE 22 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index22
+the exponent space, not a claim that distinctness matters less; a profile that wishes to emphasize
+distinctness does so by setting beta and alpha below one, which is equivalent. There is also a
+substantive reason distinctness is the natural reference: S equals one minus a co-change fraction is
+already a linear, probability-like quantity on the unit interval whose unit increment has a consistent
+meaning across systems, whereas E and L are ratios that compress nonlinearly and whose scale is
+profile-dependent, so their exponents do useful work in compensating for that compression while an
+exponent on S would not.
+The second is the placement of cognitive load in the denominator. A pure weakest-link reading
+argues that all three terms belong in the numerator, for example
+RVx_raw = E^beta * S^gamma * (1 - L)^alpha
+which drives the score to zero when load saturates (L approaches one) and treats a low load neutrally
+rather than as a reward. The denominator form we use expresses a different and deliberate intuition,
+that load is a divisor of delivered value, but it has a known weakness the numerator form does not:

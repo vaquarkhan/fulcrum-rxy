@@ -1,0 +1,272 @@
+{
+  "arch": "microservices",
+  "run": 1,
+  "hop_delay_micros": 0,
+  "startup_s": 108.4,
+  "load": {
+    "journeys": 200,
+    "ok": 200,
+    "failed": 0,
+    "status_counts": {
+      "201": 200
+    },
+    "wall_s": 3.457,
+    "checkouts_per_s": 57.8,
+    "checkout_p50_ms": 109.286,
+    "checkout_p95_ms": 178.127,
+    "checkout_p99_ms": 200.162,
+    "checkout_mean_ms": 113.928,
+    "journey_p50_ms": 131.389,
+    "journey_p95_ms": 203.672
+  },
+  "metrics": {
+    "ms-customer": {
+      "service": "ms-customer",
+      "inbound": {
+        "ms-ordering": {
+          "count": 86,
+          "nanos": 880525400,
+          "failures": 0,
+          "selfNanos": 880525400
+        }
+      },
+      "outbound": {},
+      "cpuNanos": 1703125000,
+      "heapUsedBytes": 41130504
+    },
+    "ms-catalog": {
+      "service": "ms-catalog",
+      "inbound": {},
+      "outbound": {},
+      "cpuNanos": 234375000,
+      "heapUsedBytes": 64372192
+    },
+    "ms-pricing": {
+      "service": "ms-pricing",
+      "inbound": {
+        "ms-ordering": {
+          "count": 287,
+          "nanos": 5116508700,
+          "failures": 0,
+          "selfNanos": 5116508700
+        }
+      },
+      "outbound": {},
+      "cpuNanos": 4031250000,
+      "heapUsedBytes": 46550424
+    },
+    "ms-inventory": {
+      "service": "ms-inventory",
+      "inbound": {
+        "ms-ordering": {
+          "count": 200,
+          "nanos": 5248975200,
+          "failures": 0,
+          "selfNanos": 5248975200
+        }
+      },
+      "outbound": {},
+      "cpuNanos": 5765625000,
+      "heapUsedBytes": 37822456
+    },
+    "ms-payment": {
+      "service": "ms-payment",
+      "inbound": {
+        "ms-ordering": {
+          "count": 200,
+          "nanos": 4374375600,
+          "failures": 0,
+          "selfNanos": 4374375600
+        }
+      },
+      "outbound": {},
+      "cpuNanos": 2015625000,
+      "heapUsedBytes": 42486000
+    },
+    "ms-fulfilment": {
+      "service": "ms-fulfilment",
+      "inbound": {
+        "ms-ordering": {
+          "count": 88,
+          "nanos": 1295634900,
+          "failures": 0,
+          "selfNanos": 1295634900
+        }
+      },
+      "outbound": {},
+      "cpuNanos": 1984375000,
+      "heapUsedBytes": 44954272
+    },
+    "ms-notification": {
+      "service": "ms-notification",
+      "inbound": {
+        "ms-ordering": {
+          "count": 87,
+          "nanos": 876103900,
+          "failures": 0,
+          "selfNanos": 876103900
+        }
+      },
+      "outbound": {},
+      "cpuNanos": 2031250000,
+      "heapUsedBytes": 67576912
+    },
+    "ms-ordering": {
+      "service": "ms-ordering",
+      "inbound": {
+        "external": {
+          "count": 1000,
+          "nanos": 25104128500,
+          "failures": 0,
+          "selfNanos": 6257503600
+        }
+      },
+      "outbound": {
+        "ms-pricing#delivery": {
+          "count": 88,
+          "nanos": 1047612400,
+          "failures": 0,
+          "async": true
+        },
+        "ms-fulfilment": {
+          "count": 200,
+          "nanos": 14537800,
+          "failures": 0,
+          "async": true
+        },
+        "ms-notification": {
+          "count": 200,
+          "nanos": 9515200,
+          "failures": 0,
+          "async": true
+        },
+        "ms-customer": {
+          "count": 200,
+          "nanos": 88913700,
+          "failures": 0,
+          "async": true
+        },
+        "ms-customer#delivery": {
+          "count": 87,
+          "nanos": 1250402100,
+          "failures": 0,
+          "async": true
+        },
+        "ms-notification#delivery": {
+          "count": 88,
+          "nanos": 1254080500,
+          "failures": 0,
+          "async": true
+        },
+        "ms-fulfilment#delivery": {
+          "count": 88,
+          "nanos": 1804291900,
+          "failures": 0,
+          "async": true
+        },
+        "ms-payment": {
+          "count": 200,
+          "nanos": 5990980000,
+          "failures": 0,
+          "async": false
+        },
+        "ms-inventory": {
+          "count": 200,
+          "nanos": 6939566200,
+          "failures": 0,
+          "async": false
+        },
+        "ms-pricing": {
+          "count": 400,
+          "nanos": 5944676500,
+          "failures": 0,
+          "async": true
+        }
+      },
+      "cpuNanos": 17937500000,
+      "heapUsedBytes": 55045936
+    }
+  },
+  "drills": {
+    "ms-customer": {
+      "journeys": 20,
+      "failed": 0,
+      "failed_share": 0.0
+    },
+    "ms-catalog": {
+      "journeys": 20,
+      "failed": 0,
+      "failed_share": 0.0
+    },
+    "ms-pricing": {
+      "journeys": 20,
+      "failed": 20,
+      "failed_share": 1.0
+    },
+    "ms-inventory": {
+      "journeys": 20,
+      "failed": 20,
+      "failed_share": 1.0
+    },
+    "ms-payment": {
+      "journeys": 20,
+      "failed": 20,
+      "failed_share": 1.0
+    },
+    "ms-fulfilment": {
+      "journeys": 20,
+      "failed": 0,
+      "failed_share": 0.0
+    },
+    "ms-notification": {
+      "journeys": 20,
+      "failed": 0,
+      "failed_share": 0.0
+    }
+  },
+  "services": [
+    {
+      "name": "ms-customer",
+      "jar": "03-microservices/customer-svc/target/ms-customer.jar",
+      "port": 9201
+    },
+    {
+      "name": "ms-catalog",
+      "jar": "03-microservices/catalog-svc/target/ms-catalog.jar",
+      "port": 9202
+    },
+    {
+      "name": "ms-pricing",
+      "jar": "03-microservices/pricing-svc/target/ms-pricing.jar",
+      "port": 9203
+    },
+    {
+      "name": "ms-inventory",
+      "jar": "03-microservices/inventory-svc/target/ms-inventory.jar",
+      "port": 9204
+    },
+    {
+      "name": "ms-payment",
+      "jar": "03-microservices/payment-svc/target/ms-payment.jar",
+      "port": 9206
+    },
+    {
+      "name": "ms-fulfilment",
+      "jar": "03-microservices/fulfilment-svc/target/ms-fulfilment.jar",
+      "port": 9207
+    },
+    {
+      "name": "ms-notification",
+      "jar": "03-microservices/notification-svc/target/ms-notification.jar",
+      "port": 9208
+    },
+    {
+      "name": "ms-ordering",
+      "jar": "03-microservices/ordering-svc/target/ms-ordering.jar",
+      "port": 9205
+    }
+  ],
+  "entry": "ms-ordering",
+  "infra": [],
+  "recorded_at": "2026-12-24T23:18:02"
+}

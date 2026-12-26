@@ -1,0 +1,3 @@
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 71.69 s -- in dev.shopcore.monolith.CheckoutFlowTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+BUILD_EXIT=0

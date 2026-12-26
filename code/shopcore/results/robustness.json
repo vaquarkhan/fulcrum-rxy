@@ -1,0 +1,153 @@
+{
+ "as_built": {
+  "score_auc": 0.9809523809523809,
+  "rvx_auc": 0.8285714285714286
+ },
+ "no_shared_types_in_L": {
+  "score_auc": 0.9238095238095239,
+  "rvx_auc": 0.8285714285714286
+ },
+ "direct_edits_only_S": {
+  "score_auc": 0.7428571428571429,
+  "rvx_auc": 0.7238095238095238
+ },
+ "both_removed": {
+  "score_auc": 0.6761904761904762,
+  "rvx_auc": 0.6285714285714286
+ },
+ "auc_ci": {
+  "score": {
+   "lo": 0.9142857142857143,
+   "hi": 1.0
+  },
+  "rvx": {
+   "lo": 0.6,
+   "hi": 1.0
+  }
+ },
+ "sync_only_E_auc": 0.7333333333333333,
+ "pairs": {
+  "total": 105,
+  "ordered": 103
+ },
+ "n": {
+  "dm": 15,
+  "ms": 7
+ },
+ "hop": {
+  "requested_ms": 1.0,
+  "fast_call_median_added_ms": 9.1398,
+  "fast_call_min_added_ms": 8.4301,
+  "fast_call_max_added_ms": 10.944600000000001,
+  "per_cut": [
+   {
+    "cut": "dm-cart -> dm-catalog",
+    "base_ms": 7.0083,
+    "hop_ms": 15.4713,
+    "delta_ms": 8.463
+   },
+   {
+    "cut": "dm-cart -> dm-customer",
+    "base_ms": 6.6382,
+    "hop_ms": 15.5234,
+    "delta_ms": 8.885200000000001
+   },
+   {
+    "cut": "dm-checkout -> dm-cart",
+    "base_ms": 7.3528,
+    "hop_ms": 17.2034,
+    "delta_ms": 9.850599999999998
+   },
+   {
+    "cut": "dm-checkout -> dm-catalog",
+    "base_ms": 6.7926,
+    "hop_ms": 15.9324,
+    "delta_ms": 9.1398
+   },
+   {
+    "cut": "dm-checkout -> dm-customer",
+    "base_ms": 27.1817,
+    "hop_ms": 32.4689,
+    "delta_ms": 5.287199999999999
+   },
+   {
+    "cut": "dm-checkout -> dm-inventory",
+    "base_ms": 72.3208,
+    "hop_ms": 66.6588,
+    "delta_ms": -5.662000000000006
+   },
+   {
+    "cut": "dm-checkout -> dm-notification",
+    "base_ms": 77.3283,
+    "hop_ms": 78.8492,
+    "delta_ms": 1.5208999999999975
+   },
+   {
+    "cut": "dm-checkout -> dm-order",
+    "base_ms": 69.1864,
+    "hop_ms": 64.5144,
+    "delta_ms": -4.672000000000011
+   },
+   {
+    "cut": "dm-checkout -> dm-payment",
+    "base_ms": 112.2534,
+    "hop_ms": 114.612,
+    "delta_ms": 2.3585999999999956
+   },
+   {
+    "cut": "dm-checkout -> dm-price",
+    "base_ms": 6.4714,
+    "hop_ms": 17.416,
+    "delta_ms": 10.944600000000001
+   },
+   {
+    "cut": "dm-checkout -> dm-promotion",
+    "base_ms": 66.0605,
+    "hop_ms": 61.3408,
+    "delta_ms": -4.719700000000003
+   },
+   {
+    "cut": "dm-checkout -> dm-shipping",
+    "base_ms": 69.0062,
+    "hop_ms": 62.6901,
+    "delta_ms": -6.316100000000006
+   },
+   {
+    "cut": "dm-checkout -> dm-tax",
+    "base_ms": 7.0336,
+    "hop_ms": 16.7382,
+    "delta_ms": 9.7046
+   },
+   {
+    "cut": "dm-notification -> dm-customer",
+    "base_ms": 8.1739,
+    "hop_ms": 16.604,
+    "delta_ms": 8.4301
+   },
+   {
+    "cut": "dm-payment -> dm-fraud",
+    "base_ms": 42.3692,
+    "hop_ms": 47.1436,
+    "delta_ms": 4.7744
+   },
+   {
+    "cut": "ms-ordering -> ms-inventory",
+    "base_ms": 83.5377,
+    "hop_ms": 88.4059,
+    "delta_ms": 4.868200000000002
+   },
+   {
+    "cut": "ms-ordering -> ms-payment",
+    "base_ms": 80.4385,
+    "hop_ms": 81.9828,
+    "delta_ms": 1.5442999999999927
+   },
+   {
+    "cut": "ms-ordering -> ms-pricing",
+    "base_ms": 82.3578,
+    "hop_ms": 84.3343,
+    "delta_ms": 1.9765000000000015
+   }
+  ]
+ }
+}

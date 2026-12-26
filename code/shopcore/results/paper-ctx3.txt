@@ -1,0 +1,125 @@
+===== line 1802
+Complexity Score (SCS) that turns it into a repeatable decision.
+9.1 Definition
+SCS combines three normalized signals: transaction complexity C, business risk R, and the number
+of cross-service interactions i. Complexity and risk are normalized to the unit interval per profile,
+and the raw interaction count is bounded by the same half-saturation transform used elsewhere in
+the paper:
+I = i / (i + kappa), 0 <= I < 1
+SCS = C * R * I, 0 <= SCS < 1
+=== PAGE 41 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index41
+with kappa defaulting to 5. The multiplicative form is chosen for the same reason as in RVx: a
+workflow is only simple enough for choreography if it is simple on all three axes at once, and any
+single axis being severe should dominate. Bounding i through I keeps SCS comparable across
+workflows with very different interaction counts, so a threshold on SCS means the same thing for a
+three-step and a thirty-step saga.
+The saturation transform has a deliberate consequence and a matching limitation. Because I
+approaches 1 quickly (at i = 5 it is 0.5, at i = 50 it is about 0.91), SCS stops distinguishing
+among workflows once the interaction count is well past kappa: a fifty-step and a five-hundred-step
+choreography both read as fully saturated on the interaction axis. This is intentional, since both
+are already far past the point where choreography is defensible and the decision is the same, but
+it means SCS is not a measure of how complex a very large saga is, only of whether a saga has
+crossed into orchestration territory. Where an organization needs to rank large sagas against each
+other rather than gate them, kappa must be raised so the half-saturation point sits inside the range
+that needs to be resolved; kappa is a profile parameter for exactly this reason and, like the RVx
+===== line 1861
+topology, and the remediation, merging or making the interaction asynchronous under orchestration
+with compensation, addresses both at once.
+10. KM3: The Khan Microservice Maturity Model
+RVx scores a boundary. KM3 applies RVx and its siblings at portfolio scale so that leadership can
+govern granularity as a property of the whole estate rather than as a per-team accident. It assesses
+an organization across three dimensions.
+• Organizational alignment.How well team structure and boundaries are co-designed, using
+Conway’s-Law adherence and the distribution of Cognitive Load across teams. A portfolio
+in which a few teams carry saturated L while others are idle is misaligned regardless of any
+single boundary’s score.
+• Granularity health.The distribution of RVx across all boundaries, weighted by traffic,
+which locates the costly distributed monoliths and tracks whether the estate is improving or
+drifting over time.
+• Data integrity at boundaries.The risk of silent data loss or inconsistency where transac-
+tions cross boundaries, and where verified-write governance (the subject of the companion
+PVDM work [32]) is required, in the federated data-mesh setting where domain teams own
+their data products [47], composing with failure-isolation infrastructure such as cell-based
+architecture [18] that limits the blast radius of a boundary that does fail. This dimension
+connects granularity governance to content-integrity governance: a boundary that is well sized
+but crosses a publication or transaction seam without verification is still a liability.
+10.1 The five levels
+KM3 is a five-level model, and we scope each level’s actuation deliberately so that the model does
+not overpromise autonomous remediation.
+1.Ad hoc.Boundaries are chosen by intuition; no measurement exists.
+===== line 1889
+traffic, and trends are tracked against outcomes.
+5. Self-correcting (scoped).The safety-gated controller performs configuration-level remedia-
+tion autonomously and prepares structural proposals for human execution. Level 5 actuation
+is explicitly limited to the configuration-level scope of Section 8.3; it does not mean the system
+rewrites its own boundaries without humans.
+The maturity is genuine only if each level’s preconditions are met, so an organization cannot
+claim Level 3 without a calibrated profile or Level 5 without the safety gate, the canary, and the
+incident-freeze rule. This keeps KM3 an assessment rather than a marketing ladder.
+=== PAGE 43 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index43
+11. Applications: Discovery, Dependencies, and Migration
+The same three signals that score an existing boundary also inform three adjacent decisions. These
+are extensions: they reuse the signals but are validated separately from the core metric, and a
+reader may skip them without losing the core result.
+11.1 Planning a monolith split
+Before a monolith is split, the team estimates the RVx components for candidate boundaries.
+This complements incremental migration guidance such as the strangler fig approach [27] and
+monolith-decomposition practice [37]: Semantic Distinctness and Cognitive Load are estimable from
+the monolith’s own history and code today, and Kinetic Efficiency is estimated from a design-time
+model of the expected call pattern and labeled provisional (Section 7.5). The team splits along
+seams that are estimated to score well and keeps together the parts that would become a distributed
+monolith if separated. This inverts the usual failure mode, in which a monolith is split along module
+convenience and the distributed monolith is discovered only in production.
+11.2 Dependency and coupling maps
+===== line 1893
+rewrites its own boundaries without humans.
+The maturity is genuine only if each level’s preconditions are met, so an organization cannot
+claim Level 3 without a calibrated profile or Level 5 without the safety gate, the canary, and the
+incident-freeze rule. This keeps KM3 an assessment rather than a marketing ladder.
+=== PAGE 43 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index43
+11. Applications: Discovery, Dependencies, and Migration
+The same three signals that score an existing boundary also inform three adjacent decisions. These
+are extensions: they reuse the signals but are validated separately from the core metric, and a
+reader may skip them without losing the core result.
+11.1 Planning a monolith split
+Before a monolith is split, the team estimates the RVx components for candidate boundaries.
+This complements incremental migration guidance such as the strangler fig approach [27] and
+monolith-decomposition practice [37]: Semantic Distinctness and Cognitive Load are estimable from
+the monolith’s own history and code today, and Kinetic Efficiency is estimated from a design-time
+model of the expected call pattern and labeled provisional (Section 7.5). The team splits along
+seams that are estimated to score well and keeps together the parts that would become a distributed
+monolith if separated. This inverts the usual failure mode, in which a monolith is split along module
+convenience and the distributed monolith is discovered only in production.
+11.2 Dependency and coupling maps
+The Semantic Distinctness pipeline already computes a co-change graph across the estate, which is
+a dependency map grounded in how the system actually evolves rather than in static imports. This
+map is useful on its own for finding hidden coupling, and community-detection methods such as the
+Louvain algorithm [28] over the co-change graph can propose candidate boundaries that the RVx
+===== line 1991
+folder. This is a controlled mechanism demonstration that reproduces the documented effect, not a
+live LLM evaluation.
+11.5 RVx-A: the three signals reinterpreted for agentic boundaries (proposed)
+We define an agentic variant, RVx-A, that keeps the functional form of Section 5.3 and reinterprets
+each signal for an MCP server or a tool group rather than a microservice.
+• Token-and-Latency Efficiency (E_a)replaces Kinetic Efficiency. To keep it a clean
+ratio in the unit interval like E (which is useful-time over total-time), both numerator and
+denominator are expressed in a single common cost unit fixed per profile, either tokens or a
+normalized cost that combines tokens and latency at a stated exchange rate. E_a is then the
+cost of the useful tool work that advanced the goal over the total interaction cost, where the
+total includes the tool-schema tokens resident in the context window, the reasoning round-trips
+the tool call forces, the result tokens, and any retries. A tool boundary that forces many
+round-trips or bloats the prompt with rarely-used schemas is low-E_a, the direct analog of
+a chatty microservice boundary, and it is measurable from the same distributed traces plus
+the token accounting the model provider already reports. Fixing the common cost unit is
+mandatory for the same reason the normalization is fixed for E: an E_a quoted without its
+cost unit is uninterpretable.
+=== PAGE 46 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index46
+• Tool Distinctness (S_a)replaces Semantic Distinctness. It is one minus the fraction of
+the time a tool is co-invoked with, or semantically redundant against, another tool across
+the boundary. Tools that are always called together in a plan, or whose names and schemas
+overlap, are not distinct and are merge candidates, which is precisely the redundancy that
+tool-merging work targets [53]. It is measured from agent trajectories (which tools co-occur in

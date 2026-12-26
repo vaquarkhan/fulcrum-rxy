@@ -1,0 +1,1181 @@
+{
+  "run": 1,
+  "hop_delay_micros": 1000,
+  "vcpu_hour_usd": 0.0425,
+  "outcomes": {
+    "monolith": {
+      "label": "Monolith",
+      "processes": 1,
+      "p50_ms": 51.18,
+      "p95_ms": 175.725,
+      "p99_ms": 235.378,
+      "journey_p95_ms": 273.481,
+      "throughput_rps": 121.5,
+      "failed": 0,
+      "journeys": 1000,
+      "cpu_ms_per_checkout": 50.516,
+      "usd_per_million_checkouts": 0.6,
+      "heap_mb": 52.1,
+      "remote_calls_per_checkout": 0.0,
+      "events_per_checkout": 0.0,
+      "sync_links": 0,
+      "event_links": 0,
+      "dmc_wasted_ms_per_checkout": 0.0,
+      "blast_radius": 0.0,
+      "drills": {}
+    },
+    "distributed-monolith": {
+      "label": "Distributed monolith",
+      "processes": 14,
+      "p50_ms": 1193.166,
+      "p95_ms": 1660.283,
+      "p99_ms": 1922.249,
+      "journey_p95_ms": 1780.198,
+      "throughput_rps": 12.0,
+      "failed": 0,
+      "journeys": 1000,
+      "cpu_ms_per_checkout": 442.688,
+      "usd_per_million_checkouts": 5.23,
+      "heap_mb": 965.0,
+      "remote_calls_per_checkout": 33.2,
+      "events_per_checkout": 0.0,
+      "sync_links": 15,
+      "event_links": 0,
+      "dmc_wasted_ms_per_checkout": 452.865,
+      "blast_radius": 0.917,
+      "drills": {
+        "dm-database": {
+          "journeys": 20,
+          "failed": 20,
+          "failed_share": 1.0
+        },
+        "dm-customer": {
+          "journeys": 20,
+          "failed": 20,
+          "failed_share": 1.0
+        },
+        "dm-catalog": {
+          "journeys": 20,
+          "failed": 20,
+          "failed_share": 1.0
+        },
+        "dm-price": {
+          "journeys": 20,
+          "failed": 20,
+          "failed_share": 1.0
+        },
+        "dm-promotion": {
+          "journeys": 20,
+          "failed": 20,
+          "failed_share": 1.0
+        },
+        "dm-tax": {
+          "journeys": 20,
+          "failed": 20,
+          "failed_share": 1.0
+        },
+        "dm-inventory": {
+          "journeys": 20,
+          "failed": 20,
+          "failed_share": 1.0
+        },
+        "dm-order": {
+          "journeys": 20,
+          "failed": 20,
+          "failed_share": 1.0
+        },
+        "dm-payment": {
+          "journeys": 20,
+          "failed": 20,
+          "failed_share": 1.0
+        },
+        "dm-fraud": {
+          "journeys": 20,
+          "failed": 20,
+          "failed_share": 1.0
+        },
+        "dm-shipping": {
+          "journeys": 20,
+          "failed": 20,
+          "failed_share": 1.0
+        },
+        "dm-notification": {
+          "journeys": 20,
+          "failed": 0,
+          "failed_share": 0.0
+        }
+      }
+    },
+    "microservices": {
+      "label": "Microservices",
+      "processes": 8,
+      "p50_ms": 254.118,
+      "p95_ms": 506.27,
+      "p99_ms": 676.498,
+      "journey_p95_ms": 547.558,
+      "throughput_rps": 51.9,
+      "failed": 0,
+      "journeys": 1000,
+      "cpu_ms_per_checkout": 132.0,
+      "usd_per_million_checkouts": 1.56,
+      "heap_mb": 417.5,
+      "remote_calls_per_checkout": 3.0,
+      "events_per_checkout": 4.0,
+      "sync_links": 3,
+      "event_links": 4,
+      "dmc_wasted_ms_per_checkout": 69.353,
+      "blast_radius": 0.429,
+      "drills": {
+        "ms-customer": {
+          "journeys": 20,
+          "failed": 0,
+          "failed_share": 0.0
+        },
+        "ms-catalog": {
+          "journeys": 20,
+          "failed": 0,
+          "failed_share": 0.0
+        },
+        "ms-pricing": {
+          "journeys": 20,
+          "failed": 20,
+          "failed_share": 1.0
+        },
+        "ms-inventory": {
+          "journeys": 20,
+          "failed": 20,
+          "failed_share": 1.0
+        },
+        "ms-payment": {
+          "journeys": 20,
+          "failed": 20,
+          "failed_share": 1.0
+        },
+        "ms-fulfilment": {
+          "journeys": 20,
+          "failed": 0,
+          "failed_share": 0.0
+        },
+        "ms-notification": {
+          "journeys": 20,
+          "failed": 0,
+          "failed_share": 0.0
+        }
+      }
+    }
+  },
+  "cuts": [
+    {
+      "arch": "distributed-monolith",
+      "label": 0,
+      "cut": "dm-cart -> dm-catalog",
+      "callee_module": "02-distributed-monolith/catalog-svc",
+      "async": false,
+      "calls_per_checkout": 3.0,
+      "caller_blocked_ms_per_call": 15.4713,
+      "callee_self_ms_per_call": 3.6601,
+      "callee_handling_ms_per_call": 3.6601,
+      "E": 0.2366,
+      "S": 0.0,
+      "S_touched": 3,
+      "S_co": 3,
+      "L": 0.35,
+      "surface": {
+        "shared_domain_types": [
+          "catalog.CatalogRepositories",
+          "catalog.Product",
+          "catalog.Variant",
+          "common.Errors",
+          "shared.Dtos"
+        ],
+        "sync_out": [],
+        "sync_in": [
+          "dm-cart",
+          "dm-checkout"
+        ],
+        "event_links": []
+      },
+      "loc": 35,
+      "score": 0.2955,
+      "band": "distributed-monolith",
+      "rvx": 0.0,
+      "weakest": "S"
+    },
+    {
+      "arch": "distributed-monolith",
+      "label": 0,
+      "cut": "dm-cart -> dm-customer",
+      "callee_module": "02-distributed-monolith/customer-svc",
+      "async": false,
+      "calls_per_checkout": 1.0,
+      "caller_blocked_ms_per_call": 15.5234,
+      "callee_self_ms_per_call": 3.5222,
+      "callee_handling_ms_per_call": 3.5222,
+      "E": 0.2269,
+      "S": 0.0,
+      "S_touched": 3,
+      "S_co": 3,
+      "L": 0.4,
+      "surface": {
+        "shared_domain_types": [
+          "common.Errors",
+          "customer.Address",
+          "customer.Customer",
+          "customer.CustomerRepositories",
+          "shared.Dtos"
+        ],
+        "sync_out": [],
+        "sync_in": [
+          "dm-cart",
+          "dm-checkout",
+          "dm-notification"
+        ],
+        "event_links": []
+      },
+      "loc": 72,
+      "score": 0.2756,
+      "band": "distributed-monolith",
+      "rvx": 0.0,
+      "weakest": "S"
+    },
+    {
+      "arch": "distributed-monolith",
+      "label": 0,
+      "cut": "dm-checkout -> dm-cart",
+      "callee_module": "02-distributed-monolith/cart-svc",
+      "async": false,
+      "calls_per_checkout": 2.0,
+      "caller_blocked_ms_per_call": 17.2034,
+      "callee_self_ms_per_call": 3.7918,
+      "callee_handling_ms_per_call": 3.7918,
+      "E": 0.2204,
+      "S": 0.0,
+      "S_touched": 3,
+      "S_co": 3,
+      "L": 0.35,
+      "surface": {
+        "shared_domain_types": [
+          "cart.Cart",
+          "common.Errors",
+          "shared.Dtos",
+          "shared.SharedRepositories"
+        ],
+        "sync_out": [
+          "dm-catalog",
+          "dm-customer"
+        ],
+        "sync_in": [
+          "dm-checkout"
+        ],
+        "event_links": []
+      },
+      "loc": 50,
+      "score": 0.2901,
+      "band": "distributed-monolith",
+      "rvx": 0.0,
+      "weakest": "S"
+    },
+    {
+      "arch": "distributed-monolith",
+      "label": 0,
+      "cut": "dm-checkout -> dm-catalog",
+      "callee_module": "02-distributed-monolith/catalog-svc",
+      "async": false,
+      "calls_per_checkout": 3.0,
+      "caller_blocked_ms_per_call": 15.9324,
+      "callee_self_ms_per_call": 3.6926,
+      "callee_handling_ms_per_call": 3.6926,
+      "E": 0.2318,
+      "S": 0.0,
+      "S_touched": 3,
+      "S_co": 3,
+      "L": 0.35,
+      "surface": {
+        "shared_domain_types": [
+          "catalog.CatalogRepositories",
+          "catalog.Product",
+          "catalog.Variant",
+          "common.Errors",
+          "shared.Dtos"
+        ],
+        "sync_out": [],
+        "sync_in": [
+          "dm-cart",
+          "dm-checkout"
+        ],
+        "event_links": []
+      },
+      "loc": 35,
+      "score": 0.2939,
+      "band": "distributed-monolith",
+      "rvx": 0.0,
+      "weakest": "S"
+    },
+    {
+      "arch": "distributed-monolith",
+      "label": 0,
+      "cut": "dm-checkout -> dm-customer",
+      "callee_module": "02-distributed-monolith/customer-svc",
+      "async": false,
+      "calls_per_checkout": 3.0,
+      "caller_blocked_ms_per_call": 32.4689,
+      "callee_self_ms_per_call": 19.0363,
+      "callee_handling_ms_per_call": 19.0363,
+      "E": 0.5863,
+      "S": 0.0,
+      "S_touched": 3,
+      "S_co": 3,
+      "L": 0.4,
+      "surface": {
+        "shared_domain_types": [
+          "common.Errors",
+          "customer.Address",
+          "customer.Customer",
+          "customer.CustomerRepositories",
+          "shared.Dtos"
+        ],
+        "sync_out": [],
+        "sync_in": [
+          "dm-cart",
+          "dm-checkout",
+          "dm-notification"
+        ],
+        "event_links": []
+      },
+      "loc": 72,
+      "score": 0.3954,
+      "band": "distributed-monolith",
+      "rvx": 0.0,
+      "weakest": "S"
+    },
+    {
+      "arch": "distributed-monolith",
+      "label": 0,
+      "cut": "dm-checkout -> dm-inventory",
+      "callee_module": "02-distributed-monolith/inventory-svc",
+      "async": false,
+      "calls_per_checkout": 3.0,
+      "caller_blocked_ms_per_call": 66.6588,
+      "callee_self_ms_per_call": 52.4364,
+      "callee_handling_ms_per_call": 52.4364,
+      "E": 0.7866,
+      "S": 0.25,
+      "S_touched": 4,
+      "S_co": 3,
+      "L": 0.25,
+      "surface": {
+        "shared_domain_types": [
+          "common.Errors",
+          "inventory.InventoryModel",
+          "inventory.InventoryRepositories",
+          "shared.Dtos"
+        ],
+        "sync_out": [],
+        "sync_in": [
+          "dm-checkout"
+        ],
+        "event_links": []
+      },
+      "loc": 97,
+      "score": 0.5955,
+      "band": "at-risk",
+      "rvx": 0.3036,
+      "weakest": "S"
+    },
+    {
+      "arch": "distributed-monolith",
+      "label": 0,
+      "cut": "dm-checkout -> dm-notification",
+      "callee_module": "02-distributed-monolith/notification-svc",
+      "async": false,
+      "calls_per_checkout": 1.0,
+      "caller_blocked_ms_per_call": 78.8492,
+      "callee_self_ms_per_call": 47.673,
+      "callee_handling_ms_per_call": 64.277,
+      "E": 0.6046,
+      "S": 0.0,
+      "S_touched": 3,
+      "S_co": 3,
+      "L": 0.2,
+      "surface": {
+        "shared_domain_types": [
+          "shared.Dtos",
+          "shared.SharedRepositories"
+        ],
+        "sync_out": [
+          "dm-customer"
+        ],
+        "sync_in": [
+          "dm-checkout"
+        ],
+        "event_links": []
+      },
+      "loc": 36,
+      "score": 0.4682,
+      "band": "at-risk",
+      "rvx": 0.0,
+      "weakest": "S"
+    },
+    {
+      "arch": "distributed-monolith",
+      "label": 0,
+      "cut": "dm-checkout -> dm-order",
+      "callee_module": "02-distributed-monolith/order-svc",
+      "async": false,
+      "calls_per_checkout": 2.0,
+      "caller_blocked_ms_per_call": 64.5144,
+      "callee_self_ms_per_call": 49.9481,
+      "callee_handling_ms_per_call": 49.9481,
+      "E": 0.7742,
+      "S": 0.25,
+      "S_touched": 4,
+      "S_co": 3,
+      "L": 0.25,
+      "surface": {
+        "shared_domain_types": [
+          "common.Errors",
+          "ordering.Order",
+          "shared.Dtos",
+          "shared.SharedRepositories"
+        ],
+        "sync_out": [],
+        "sync_in": [
+          "dm-checkout"
+        ],
+        "event_links": []
+      },
+      "loc": 96,
+      "score": 0.5914,
+      "band": "at-risk",
+      "rvx": 0.2996,
+      "weakest": "S"
+    },
+    {
+      "arch": "distributed-monolith",
+      "label": 0,
+      "cut": "dm-checkout -> dm-payment",
+      "callee_module": "02-distributed-monolith/payment-svc",
+      "async": false,
+      "calls_per_checkout": 1.0,
+      "caller_blocked_ms_per_call": 114.612,
+      "callee_self_ms_per_call": 48.6155,
+      "callee_handling_ms_per_call": 95.7591,
+      "E": 0.4242,
+      "S": 0.0,
+      "S_touched": 3,
+      "S_co": 3,
+      "L": 0.3,
+      "surface": {
+        "shared_domain_types": [
+          "common.Errors",
+          "payment.Payment",
+          "shared.Dtos",
+          "shared.SharedRepositories"
+        ],
+        "sync_out": [
+          "dm-fraud"
+        ],
+        "sync_in": [
+          "dm-checkout"
+        ],
+        "event_links": []
+      },
+      "loc": 51,
+      "score": 0.3747,
+      "band": "distributed-monolith",
+      "rvx": 0.0,
+      "weakest": "S"
+    },
+    {
+      "arch": "distributed-monolith",
+      "label": 0,
+      "cut": "dm-checkout -> dm-price",
+      "callee_module": "02-distributed-monolith/price-svc",
+      "async": false,
+      "calls_per_checkout": 3.0,
+      "caller_blocked_ms_per_call": 17.416,
+      "callee_self_ms_per_call": 3.5984,
+      "callee_handling_ms_per_call": 3.5984,
+      "E": 0.2066,
+      "S": 0.0,
+      "S_touched": 3,
+      "S_co": 3,
+      "L": 0.2,
+      "surface": {
+        "shared_domain_types": [
+          "common.Errors",
+          "pricing.PricingRepositories",
+          "shared.Dtos"
+        ],
+        "sync_out": [],
+        "sync_in": [
+          "dm-checkout"
+        ],
+        "event_links": []
+      },
+      "loc": 21,
+      "score": 0.3355,
+      "band": "distributed-monolith",
+      "rvx": 0.0,
+      "weakest": "S"
+    },
+    {
+      "arch": "distributed-monolith",
+      "label": 0,
+      "cut": "dm-checkout -> dm-promotion",
+      "callee_module": "02-distributed-monolith/promotion-svc",
+      "async": false,
+      "calls_per_checkout": 4.2,
+      "caller_blocked_ms_per_call": 61.3408,
+      "callee_self_ms_per_call": 46.9409,
+      "callee_handling_ms_per_call": 46.9409,
+      "E": 0.7652,
+      "S": 0.0,
+      "S_touched": 3,
+      "S_co": 3,
+      "L": 0.25,
+      "surface": {
+        "shared_domain_types": [
+          "common.Errors",
+          "pricing.PricingModel",
+          "pricing.PricingRepositories",
+          "shared.Dtos"
+        ],
+        "sync_out": [],
+        "sync_in": [
+          "dm-checkout"
+        ],
+        "event_links": []
+      },
+      "loc": 78,
+      "score": 0.5051,
+      "band": "at-risk",
+      "rvx": 0.0,
+      "weakest": "S"
+    },
+    {
+      "arch": "distributed-monolith",
+      "label": 0,
+      "cut": "dm-checkout -> dm-shipping",
+      "callee_module": "02-distributed-monolith/shipping-svc",
+      "async": false,
+      "calls_per_checkout": 2.0,
+      "caller_blocked_ms_per_call": 62.6901,
+      "callee_self_ms_per_call": 48.0148,
+      "callee_handling_ms_per_call": 48.0148,
+      "E": 0.7659,
+      "S": 0.0,
+      "S_touched": 3,
+      "S_co": 3,
+      "L": 0.3,
+      "surface": {
+        "shared_domain_types": [
+          "common.Errors",
+          "fulfilment.FulfilmentModel",
+          "ordering.Order",
+          "shared.Dtos",
+          "shared.SharedRepositories"
+        ],
+        "sync_out": [],
+        "sync_in": [
+          "dm-checkout"
+        ],
+        "event_links": []
+      },
+      "loc": 111,
+      "score": 0.4886,
+      "band": "at-risk",
+      "rvx": 0.0,
+      "weakest": "S"
+    },
+    {
+      "arch": "distributed-monolith",
+      "label": 0,
+      "cut": "dm-checkout -> dm-tax",
+      "callee_module": "02-distributed-monolith/tax-svc",
+      "async": false,
+      "calls_per_checkout": 3.0,
+      "caller_blocked_ms_per_call": 16.7382,
+      "callee_self_ms_per_call": 4.3205,
+      "callee_handling_ms_per_call": 4.3205,
+      "E": 0.2581,
+      "S": 0.0,
+      "S_touched": 3,
+      "S_co": 3,
+      "L": 0.2,
+      "surface": {
+        "shared_domain_types": [
+          "pricing.PricingModel",
+          "pricing.PricingRepositories",
+          "shared.Dtos"
+        ],
+        "sync_out": [],
+        "sync_in": [
+          "dm-checkout"
+        ],
+        "event_links": []
+      },
+      "loc": 22,
+      "score": 0.3527,
+      "band": "distributed-monolith",
+      "rvx": 0.0,
+      "weakest": "S"
+    },
+    {
+      "arch": "distributed-monolith",
+      "label": 0,
+      "cut": "dm-notification -> dm-customer",
+      "callee_module": "02-distributed-monolith/customer-svc",
+      "async": false,
+      "calls_per_checkout": 1.0,
+      "caller_blocked_ms_per_call": 16.604,
+      "callee_self_ms_per_call": 3.4027,
+      "callee_handling_ms_per_call": 3.4027,
+      "E": 0.2049,
+      "S": 0.0,
+      "S_touched": 3,
+      "S_co": 3,
+      "L": 0.4,
+      "surface": {
+        "shared_domain_types": [
+          "common.Errors",
+          "customer.Address",
+          "customer.Customer",
+          "customer.CustomerRepositories",
+          "shared.Dtos"
+        ],
+        "sync_out": [],
+        "sync_in": [
+          "dm-cart",
+          "dm-checkout",
+          "dm-notification"
+        ],
+        "event_links": []
+      },
+      "loc": 72,
+      "score": 0.2683,
+      "band": "distributed-monolith",
+      "rvx": 0.0,
+      "weakest": "S"
+    },
+    {
+      "arch": "distributed-monolith",
+      "label": 0,
+      "cut": "dm-payment -> dm-fraud",
+      "callee_module": "02-distributed-monolith/fraud-svc",
+      "async": false,
+      "calls_per_checkout": 1.0,
+      "caller_blocked_ms_per_call": 47.1436,
+      "callee_self_ms_per_call": 32.4441,
+      "callee_handling_ms_per_call": 32.4441,
+      "E": 0.6882,
+      "S": 0.25,
+      "S_touched": 4,
+      "S_co": 3,
+      "L": 0.25,
+      "surface": {
+        "shared_domain_types": [
+          "customer.Customer",
+          "customer.CustomerRepositories",
+          "shared.Dtos",
+          "shared.SharedRepositories"
+        ],
+        "sync_out": [],
+        "sync_in": [
+          "dm-payment"
+        ],
+        "event_links": []
+      },
+      "loc": 37,
+      "score": 0.5627,
+      "band": "at-risk",
+      "rvx": 0.2708,
+      "weakest": "S"
+    },
+    {
+      "arch": "microservices",
+      "label": 1,
+      "cut": "ms-ordering -> ms-customer (event)",
+      "callee_module": "03-microservices/customer-svc",
+      "async": true,
+      "calls_per_checkout": 1.0,
+      "caller_blocked_ms_per_call": 0.4371,
+      "callee_self_ms_per_call": 39.8174,
+      "callee_handling_ms_per_call": 39.8174,
+      "E": 1.0,
+      "S": null,
+      "S_touched": 0,
+      "S_co": 0,
+      "L": 0.025,
+      "surface": {
+        "shared_domain_types": [],
+        "sync_out": [],
+        "sync_in": [],
+        "event_links": [
+          "ms-ordering"
+        ]
+      },
+      "loc": 326,
+      "score": 0.9917,
+      "band": "optimal",
+      "rvx": 0.8678,
+      "weakest": "L"
+    },
+    {
+      "arch": "microservices",
+      "label": 1,
+      "cut": "ms-ordering -> ms-fulfilment (event)",
+      "callee_module": "03-microservices/fulfilment-svc",
+      "async": true,
+      "calls_per_checkout": 1.0,
+      "caller_blocked_ms_per_call": 0.0701,
+      "callee_self_ms_per_call": 51.5898,
+      "callee_handling_ms_per_call": 51.5898,
+      "E": 1.0,
+      "S": 0.0,
+      "S_touched": 1,
+      "S_co": 1,
+      "L": 0.025,
+      "surface": {
+        "shared_domain_types": [],
+        "sync_out": [],
+        "sync_in": [],
+        "event_links": [
+          "ms-ordering"
+        ]
+      },
+      "loc": 306,
+      "score": 0.6583,
+      "band": "at-risk",
+      "rvx": 0.0,
+      "weakest": "S"
+    },
+    {
+      "arch": "microservices",
+      "label": 1,
+      "cut": "ms-ordering -> ms-inventory",
+      "callee_module": "03-microservices/inventory-svc",
+      "async": false,
+      "calls_per_checkout": 1.0,
+      "caller_blocked_ms_per_call": 88.4059,
+      "callee_self_ms_per_call": 64.4791,
+      "callee_handling_ms_per_call": 64.4791,
+      "E": 0.7294,
+      "S": 1.0,
+      "S_touched": 1,
+      "S_co": 0,
+      "L": 0.05,
+      "surface": {
+        "shared_domain_types": [],
+        "sync_out": [],
+        "sync_in": [
+          "ms-ordering"
+        ],
+        "event_links": []
+      },
+      "loc": 373,
+      "score": 0.8931,
+      "band": "optimal",
+      "rvx": 0.7819,
+      "weakest": "E"
+    },
+    {
+      "arch": "microservices",
+      "label": 1,
+      "cut": "ms-ordering -> ms-notification (event)",
+      "callee_module": "03-microservices/notification-svc",
+      "async": true,
+      "calls_per_checkout": 1.0,
+      "caller_blocked_ms_per_call": 0.1012,
+      "callee_self_ms_per_call": 41.5058,
+      "callee_handling_ms_per_call": 41.5058,
+      "E": 1.0,
+      "S": null,
+      "S_touched": 0,
+      "S_co": 0,
+      "L": 0.025,
+      "surface": {
+        "shared_domain_types": [],
+        "sync_out": [],
+        "sync_in": [],
+        "event_links": [
+          "ms-ordering"
+        ]
+      },
+      "loc": 202,
+      "score": 0.9917,
+      "band": "optimal",
+      "rvx": 0.8678,
+      "weakest": "L"
+    },
+    {
+      "arch": "microservices",
+      "label": 1,
+      "cut": "ms-ordering -> ms-payment",
+      "callee_module": "03-microservices/payment-svc",
+      "async": false,
+      "calls_per_checkout": 1.0,
+      "caller_blocked_ms_per_call": 81.9828,
+      "callee_self_ms_per_call": 59.1962,
+      "callee_handling_ms_per_call": 59.1962,
+      "E": 0.7221,
+      "S": 0.0,
+      "S_touched": 1,
+      "S_co": 1,
+      "L": 0.05,
+      "surface": {
+        "shared_domain_types": [],
+        "sync_out": [],
+        "sync_in": [
+          "ms-ordering"
+        ],
+        "event_links": []
+      },
+      "loc": 225,
+      "score": 0.5574,
+      "band": "at-risk",
+      "rvx": 0.0,
+      "weakest": "S"
+    },
+    {
+      "arch": "microservices",
+      "label": 1,
+      "cut": "ms-ordering -> ms-pricing",
+      "callee_module": "03-microservices/pricing-svc",
+      "async": false,
+      "calls_per_checkout": 1.0,
+      "caller_blocked_ms_per_call": 84.3343,
+      "callee_self_ms_per_call": 61.6943,
+      "callee_handling_ms_per_call": 61.6943,
+      "E": 0.7315,
+      "S": 1.0,
+      "S_touched": 1,
+      "S_co": 0,
+      "L": 0.075,
+      "surface": {
+        "shared_domain_types": [],
+        "sync_out": [],
+        "sync_in": [
+          "ms-ordering"
+        ],
+        "event_links": [
+          "ms-ordering"
+        ]
+      },
+      "loc": 448,
+      "score": 0.8855,
+      "band": "optimal",
+      "rvx": 0.7526,
+      "weakest": "E"
+    },
+    {
+      "arch": "microservices",
+      "label": 1,
+      "cut": "ms-ordering -> ms-pricing (event)",
+      "callee_module": "03-microservices/pricing-svc",
+      "async": true,
+      "calls_per_checkout": 1.0,
+      "caller_blocked_ms_per_call": 0.1204,
+      "callee_self_ms_per_call": 42.5923,
+      "callee_handling_ms_per_call": 42.5923,
+      "E": 1.0,
+      "S": 1.0,
+      "S_touched": 1,
+      "S_co": 0,
+      "L": 0.075,
+      "surface": {
+        "shared_domain_types": [],
+        "sync_out": [],
+        "sync_in": [
+          "ms-ordering"
+        ],
+        "event_links": [
+          "ms-ordering"
+        ]
+      },
+      "loc": 448,
+      "score": 0.975,
+      "band": "optimal",
+      "rvx": 0.8157,
+      "weakest": "L"
+    }
+  ],
+  "changesets": [
+    {
+      "name": "F01-gift-message",
+      "files": [
+        "01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/checkout/CheckoutController.java",
+        "01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/checkout/CheckoutService.java",
+        "01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/ordering/Order.java",
+        "02-distributed-monolith/checkout-svc/src/main/java/dev/shopcore/dm/checkout/CheckoutApplication.java",
+        "02-distributed-monolith/checkout-svc/src/main/java/dev/shopcore/dm/checkout/CheckoutService.java",
+        "02-distributed-monolith/order-svc/src/main/java/dev/shopcore/dm/order/OrderApplication.java",
+        "02-distributed-monolith/platform-common/src/main/java/dev/shopcore/platform/ordering/Order.java",
+        "02-distributed-monolith/platform-common/src/main/java/dev/shopcore/platform/shared/Dtos.java",
+        "03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/api/OrderingController.java",
+        "03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/app/CheckoutService.java",
+        "03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/domain/Order.java"
+      ],
+      "modules_changed": [
+        "01-monolith/shopcore-monolith",
+        "02-distributed-monolith/checkout-svc",
+        "02-distributed-monolith/order-svc",
+        "02-distributed-monolith/platform-common",
+        "03-microservices/ordering-svc"
+      ],
+      "modules": [
+        "01-monolith/shopcore-monolith",
+        "02-distributed-monolith/cart-svc",
+        "02-distributed-monolith/catalog-svc",
+        "02-distributed-monolith/checkout-svc",
+        "02-distributed-monolith/customer-svc",
+        "02-distributed-monolith/database",
+        "02-distributed-monolith/fraud-svc",
+        "02-distributed-monolith/inventory-svc",
+        "02-distributed-monolith/notification-svc",
+        "02-distributed-monolith/order-svc",
+        "02-distributed-monolith/payment-svc",
+        "02-distributed-monolith/price-svc",
+        "02-distributed-monolith/promotion-svc",
+        "02-distributed-monolith/shipping-svc",
+        "02-distributed-monolith/tax-svc",
+        "03-microservices/ordering-svc"
+      ]
+    },
+    {
+      "name": "F02-tax-holiday",
+      "files": [
+        "01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/pricing/PricingModel.java",
+        "01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/pricing/PricingService.java",
+        "02-distributed-monolith/platform-common/src/main/java/dev/shopcore/platform/pricing/PricingModel.java",
+        "02-distributed-monolith/tax-svc/src/main/java/dev/shopcore/dm/tax/TaxApplication.java",
+        "03-microservices/pricing-svc/src/main/java/dev/shopcore/ms/pricing/app/PricingService.java",
+        "03-microservices/pricing-svc/src/main/java/dev/shopcore/ms/pricing/domain/PricingModel.java"
+      ],
+      "modules_changed": [
+        "01-monolith/shopcore-monolith",
+        "02-distributed-monolith/platform-common",
+        "02-distributed-monolith/tax-svc",
+        "03-microservices/pricing-svc"
+      ],
+      "modules": [
+        "01-monolith/shopcore-monolith",
+        "02-distributed-monolith/cart-svc",
+        "02-distributed-monolith/catalog-svc",
+        "02-distributed-monolith/checkout-svc",
+        "02-distributed-monolith/customer-svc",
+        "02-distributed-monolith/database",
+        "02-distributed-monolith/fraud-svc",
+        "02-distributed-monolith/inventory-svc",
+        "02-distributed-monolith/notification-svc",
+        "02-distributed-monolith/order-svc",
+        "02-distributed-monolith/payment-svc",
+        "02-distributed-monolith/price-svc",
+        "02-distributed-monolith/promotion-svc",
+        "02-distributed-monolith/shipping-svc",
+        "02-distributed-monolith/tax-svc",
+        "03-microservices/pricing-svc"
+      ]
+    },
+    {
+      "name": "F03-fuel-surcharge",
+      "files": [
+        "01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/fulfilment/FulfilmentModel.java",
+        "02-distributed-monolith/platform-common/src/main/java/dev/shopcore/platform/fulfilment/FulfilmentModel.java",
+        "03-microservices/fulfilment-svc/src/main/java/dev/shopcore/ms/fulfilment/app/FulfilmentService.java",
+        "03-microservices/fulfilment-svc/src/main/java/dev/shopcore/ms/fulfilment/domain/FulfilmentModel.java",
+        "03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/app/ReplicaService.java",
+        "03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/domain/Replicas.java"
+      ],
+      "modules_changed": [
+        "01-monolith/shopcore-monolith",
+        "02-distributed-monolith/platform-common",
+        "03-microservices/fulfilment-svc",
+        "03-microservices/ordering-svc"
+      ],
+      "modules": [
+        "01-monolith/shopcore-monolith",
+        "02-distributed-monolith/cart-svc",
+        "02-distributed-monolith/catalog-svc",
+        "02-distributed-monolith/checkout-svc",
+        "02-distributed-monolith/customer-svc",
+        "02-distributed-monolith/database",
+        "02-distributed-monolith/fraud-svc",
+        "02-distributed-monolith/inventory-svc",
+        "02-distributed-monolith/notification-svc",
+        "02-distributed-monolith/order-svc",
+        "02-distributed-monolith/payment-svc",
+        "02-distributed-monolith/price-svc",
+        "02-distributed-monolith/promotion-svc",
+        "02-distributed-monolith/shipping-svc",
+        "02-distributed-monolith/tax-svc",
+        "03-microservices/fulfilment-svc",
+        "03-microservices/ordering-svc"
+      ]
+    },
+    {
+      "name": "F04-gold-free-shipping",
+      "files": [
+        "01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/checkout/CheckoutService.java",
+        "02-distributed-monolith/checkout-svc/src/main/java/dev/shopcore/dm/checkout/CheckoutService.java",
+        "03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/app/CheckoutService.java",
+        "03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/domain/Replicas.java"
+      ],
+      "modules_changed": [
+        "01-monolith/shopcore-monolith",
+        "02-distributed-monolith/checkout-svc",
+        "03-microservices/ordering-svc"
+      ],
+      "modules": [
+        "01-monolith/shopcore-monolith",
+        "02-distributed-monolith/checkout-svc",
+        "03-microservices/ordering-svc"
+      ]
+    },
+    {
+      "name": "F05-high-value-review",
+      "files": [
+        "01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/payment/PaymentService.java",
+        "02-distributed-monolith/fraud-svc/src/main/java/dev/shopcore/dm/fraud/FraudApplication.java",
+        "03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/app/CheckoutService.java",
+        "03-microservices/payment-svc/src/main/java/dev/shopcore/ms/payment/api/PaymentController.java",
+        "03-microservices/payment-svc/src/main/java/dev/shopcore/ms/payment/app/PaymentService.java"
+      ],
+      "modules_changed": [
+        "01-monolith/shopcore-monolith",
+        "02-distributed-monolith/fraud-svc",
+        "03-microservices/ordering-svc",
+        "03-microservices/payment-svc"
+      ],
+      "modules": [
+        "01-monolith/shopcore-monolith",
+        "02-distributed-monolith/fraud-svc",
+        "03-microservices/ordering-svc",
+        "03-microservices/payment-svc"
+      ]
+    },
+    {
+      "name": "F06-regional-hold-time",
+      "files": [
+        "01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/inventory/InventoryService.java",
+        "02-distributed-monolith/inventory-svc/src/main/java/dev/shopcore/dm/inventory/InventoryApplication.java",
+        "03-microservices/inventory-svc/src/main/java/dev/shopcore/ms/inventory/app/InventoryService.java"
+      ],
+      "modules_changed": [
+        "01-monolith/shopcore-monolith",
+        "02-distributed-monolith/inventory-svc",
+        "03-microservices/inventory-svc"
+      ],
+      "modules": [
+        "01-monolith/shopcore-monolith",
+        "02-distributed-monolith/inventory-svc",
+        "03-microservices/inventory-svc"
+      ]
+    },
+    {
+      "name": "F07-order-tracking",
+      "files": [
+        "01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/ordering/OrderController.java",
+        "02-distributed-monolith/order-svc/src/main/java/dev/shopcore/dm/order/OrderApplication.java",
+        "03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/api/OrderingController.java",
+        "03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/app/OrderService.java",
+        "03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/domain/Order.java",
+        "03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/events/OrderingEventHandlers.java"
+      ],
+      "modules_changed": [
+        "01-monolith/shopcore-monolith",
+        "02-distributed-monolith/order-svc",
+        "03-microservices/ordering-svc"
+      ],
+      "modules": [
+        "01-monolith/shopcore-monolith",
+        "02-distributed-monolith/order-svc",
+        "03-microservices/ordering-svc"
+      ]
+    }
+  ],
+  "s_available": true,
+  "auc": {
+    "deployment score": 0.9714285714285714,
+    "RVx (diagnostic)": 0.8285714285714286,
+    "E only": 0.8857142857142857,
+    "S only": 0.8285714285714286,
+    "1-L only": 1.0,
+    "baseline: -calls per checkout": 0.8333333333333334
+  },
+  "checks": [
+    {
+      "id": "H1",
+      "claim": "deployment score ranks every microservices boundary above every distributed-monolith boundary (AUC = 1.0)",
+      "value": 0.9714285714285714,
+      "pass": false
+    },
+    {
+      "id": "H2",
+      "claim": "diagnostic RVx does the same (AUC = 1.0)",
+      "value": 0.8285714285714286,
+      "pass": false
+    },
+    {
+      "id": "H3",
+      "claim": "no distributed-monolith boundary is banded optimal; no microservices boundary is banded distributed-monolith",
+      "value": {
+        "dm_bands": [
+          "at-risk",
+          "distributed-monolith"
+        ],
+        "ms_bands": [
+          "at-risk",
+          "optimal"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "H4",
+      "claim": "the distributed monolith is worse than the microservices on p95, CPU per checkout, blast radius and wasted wait",
+      "value": {
+        "p95_ms": [
+          1660.283,
+          506.27
+        ],
+        "cpu_ms_per_checkout": [
+          442.688,
+          132.0
+        ],
+        "blast_radius": [
+          0.917,
+          0.429
+        ],
+        "dmc_wasted_ms_per_checkout": [
+          452.865,
+          69.353
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "H5",
+      "claim": "the deployment score separates the groups at least as well as counting calls per checkout",
+      "value": [
+        0.9714285714285714,
+        0.8333333333333334
+      ],
+      "pass": true
+    }
+  ],
+  "derived": {
+    "p95_dm_over_ms": 3.28,
+    "p95_dm_over_mono": 9.45,
+    "p95_ms_over_mono": 2.88,
+    "cpu_dm_over_ms": 3.35,
+    "cpu_dm_over_mono": 8.76,
+    "tput_ms_over_dm": 4.33,
+    "tput_mono_over_dm": 10.12,
+    "cost_saving_ms_vs_dm_pct": 70.2,
+    "dm_cuts": 15,
+    "ms_cuts": 7,
+    "dm_score_max": 0.5955,
+    "ms_score_min": 0.5574
+  }
+}

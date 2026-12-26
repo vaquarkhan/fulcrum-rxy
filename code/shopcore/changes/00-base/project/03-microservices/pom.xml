@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>dev.shopcore</groupId>
+    <artifactId>shopcore-parent</artifactId>
+    <version>1.0.0</version>
+    <relativePath>../pom.xml</relativePath>
+  </parent>
+  <artifactId>build-03-microservices</artifactId>
+  <packaging>pom</packaging>
+  <name>Build 03: ShopCore microservices, 8 bounded contexts (run "mvn package" in this folder)</name>
+  <modules>
+    <module>../00-probe</module>
+    <module>messaging</module>
+    <module>customer-svc</module>
+    <module>catalog-svc</module>
+    <module>pricing-svc</module>
+    <module>inventory-svc</module>
+    <module>ordering-svc</module>
+    <module>payment-svc</module>
+    <module>fulfilment-svc</module>
+    <module>notification-svc</module>
+  </modules>
+</project>

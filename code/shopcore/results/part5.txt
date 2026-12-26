@@ -1,0 +1,102 @@
+﻿## Part 5. Every Khan-family contribution, tested on ShopCore
+
+The paper's Appendix E names fifteen contributions. Below, each one gets its claim, the formula, the
+numbers from this run substituted into it, where those numbers come from, and a verdict. The verdicts
+are computed by `harness/khan_family.py`:
+
+- **tested-held**: checked on the measured data, and it held.
+- **tested-failed**: checked, and it did not hold.
+- **applied**: the method was run on this system; there is no pass or fail claim to test.
+- **not-tested**: outside this experiment, with the reason.
+
+| ID | Contribution | Paper | Verdict |
+|---|---|---|---|
+| Law | Khan's Law of Service Granularity | Sec 3 | tested-held |
+| D1 | The Granularity Paradox | Sec 3 | tested-held |
+| D2 | The RVx Index | Sec 5 | tested-held |
+| D3 | Soft weakest-link scoring, Propositions 1 to 7 | Sec 6 | tested-held |
+| D4 | Operational definition of a microservice | Sec 5.8 | tested-held |
+| D5 | The Fulcrum loop | Sec 8 | applied |
+| D6 | Saga Complexity Score | Sec 9 | applied |
+| D7 | KM3 maturity model | Sec 10 | applied |
+| D8 | Distributed-Monolith Cost | Sec 18.5 | tested-held |
+| D9 | Khan Microservice Granularity Pattern | App E.1 | applied |
+| D10 | RVx-A | Sec 11.5 | not-tested |
+| D11 | Model-tool mirroring hypothesis | Sec 11.5 | not-tested |
+| D12 | Verified Agentic Action | Sec 11.6 | not-tested |
+| D13 | Adaptive Tool Surfacing | Sec 11.7 | not-tested |
+| Corollary | Khan's Mirroring Corollary | Sec 11.5 | not-tested |
+
+### Law: Khan's Law of Service Granularity (tested-held)
+
+**Claim.** A boundary is only as valuable as its weakest dimension.
+
+**Test.** Take a measured healthy boundary, ms-ordering → ms-inventory (E = 0.891,
+S = 1.000, L = 0.050,
+from `results/summary.json`, `cuts[]`), and break exactly one signal, keeping the other two as measured.
+
+- As measured: score = (0.891 + 1.000 + 1 − 0.050) / 3 = **0.947**, optimal; RVx 0.820.
+- E → 0.10: score = (0.100 + 1.000 + 1 − 0.050) / 3 = **0.683**, no longer optimal; RVx 0.248.
+- S → 0: score = (0.891 + 0 + 1 − 0.050) / 3 = **0.614**; RVx = 0.891^1.2 × 0 / (0.050^0.8 + 0.1) = **0.000**.
+- L → 1: score = (0.891 + 1.000 + 1 − 1) / 3 = **0.630**; RVx 0.442.
+
+Breaking any single dimension removed the boundary from the optimal band, and in the distributed
+monolith the weakest signal of all 15 boundaries is S (15 of
+15): good E did not save them. RVx shows the paper's stated asymmetry. E or S failing
+collapses it; L failing lowers it to the at-risk band without collapsing it (Proposition 3 remark).
+
+### D1: The Granularity Paradox (tested-held)
+
+**Claim (Sec 3.3).** Cost ≈ k + m × o: a split crossed *m* times per transaction with per-crossing
+overhead *o* adds m × o, and if the coupling stays, no independence is bought.
+
+**Numbers.** *m* = sync calls per checkout (`outcomes.<build>.remote_calls_per_checkout`); m × o =
+wasted wait per checkout (`outcomes.<build>.dmc_wasted_ms_per_checkout`); o = (m × o) / m.
+
+- Distributed monolith: m = 33.19, o = 187.4 / 33.19 = 5.64 ms, so m × o = **187.4 ms** per checkout.
+- Microservices: m = 3.0, o = 8.10 ms, so m × o = **24.3 ms**.
+- Median checkout: monolith 31 ms, distributed monolith 1093 ms, microservices 241 ms.
+- Independence bought: none. S = 0 on 12 of 15 distributed-monolith boundaries, and a shared-model feature redeployed 14 deployables.
+
+The distributed monolith paid 187 ms of crossing overhead per checkout against 24 ms, and kept the coupling. That is the
+paradox, measured.
+
+### D2: The RVx Index (tested-held, with a caveat)
+
+**Claim.** One bounded composite separates healthy boundaries from distributed monoliths.
+
+**Numbers** (`summary.json`, `auc`): deployment score AUC **0.981**, RVx
+0.829, E alone 0.886, S alone 0.829, and the
+trivial baseline "fewer calls is better" 0.833. The composite beat the baseline and
+every single signal except structural L (see 4.3). The stricter pre-registered claim, perfect
+separation (H1 and H2), failed; section 4.4 shows the two boundaries responsible.
+
+### D3: Soft weakest-link scoring and Propositions 1 to 7 (tested-held)
+
+Checked numerically on all **22** measured boundaries, with β = 1.2, α = 0.8, ε = 0.1:
+
+| Proposition | Check on the measured boundaries | Result |
+|---|---|---|
+| 1 Boundedness | every RVx in [0, 10/11 = 0.909); highest measured 0.868 | PASS |
+| 2 Monotonicity | raise E or S by 0.01, or lower L by 0.01, on each boundary: RVx rose in 16 of 16 cases | 16 / 16 |
+| 3 Weakest-link collapse | all 14 boundaries with S = 0 have RVx = 0, whatever their E and L | PASS |
+| 4 Exponent identifiability | doubling every exponent kept the order of 230 of 231 pairs; exact only when ε is negligible, as the paper says | near-exact |
+| 5 Ceiling from ε | perfect E and S at the lowest measured L (0.025) give 0.868; the L → 0 limit is the cap itself, 0.909 | held |
+| 6 Normalizer invariance | ranking with x/(1+x) equals ranking with 1 − e^(−x) | PASS |
+| 7 Degradation | team capacity is constant here, so L is structural and reported as such | applies |
+
+(Monotonicity skips boundaries already at E = 1 or S = 1, and those with E or S = 0, where RVx is 0 by
+Proposition 3.)
+
+### D4: Operational definition of a microservice (tested-held)
+
+**Claim.** A boundary earns the name microservice when its value clearly exceeds the distributed
+complexity it adds; otherwise it is a distributed-monolith fragment in function.
+
+**Numbers** (`cuts[].band`): build 02 has 13 separately deployed services
+and 15 boundaries: **5** in the distributed-monolith band,
+**0** optimal. Build 03 has 8 services and
+7 boundaries: **0** fragments, **5** optimal.
+By the paper's definition, build 02 has many deployables and no microservices.
+
+

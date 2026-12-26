@@ -1,0 +1,20 @@
+[INFO] skip non existing resourceDirectory C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\01-monolith\shopcore-monolith\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ shopcore-monolith ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 21] to target\test-classes
+[INFO] /C:/Users/vaquar/Downloads/kafka-trunk/fulcrum/01-monolith/shopcore-monolith/src/test/java/dev/shopcore/monolith/CheckoutFlowTest.java: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\01-monolith\shopcore-monolith\src\test\java\dev\shopcore\monolith\CheckoutFlowTest.java uses unchecked or unsafe operations.
+[INFO] /C:/Users/vaquar/Downloads/kafka-trunk/fulcrum/01-monolith/shopcore-monolith/src/test/java/dev/shopcore/monolith/CheckoutFlowTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ shopcore-monolith ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+Picked up JAVA_TOOL_OPTIONS: -Dlog4j2.formatMsgNoLookups=true
+[INFO] Running dev.shopcore.monolith.CheckoutFlowTest
+21:50:48.986 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [dev.shopcore.monolith.CheckoutFlowTest]: CheckoutFlowTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+21:50:50.888 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration dev.shopcore.monolith.ShopCoreApplication for test class dev.shopcore.monolith.CheckoutFlowTest
+2026-12-24T21:50:57.005-06:00  INFO 50484 --- [monolith] [           main] dev.shopcore.monolith.CheckoutFlowTest   : Starting CheckoutFlowTest using Java 21.0.12.1 with PID 50484 (started by vaquar in C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\01-monolith\shopcore-monolith)
+2026-12-24T21:50:57.009-06:00  INFO 50484 --- [monolith] [           main] dev.shopcore.monolith.CheckoutFlowTest   : No active profile set, falling back to 1 default profile: "default"

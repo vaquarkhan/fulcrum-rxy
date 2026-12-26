@@ -1,0 +1,57 @@
+--- F01-gift-message
+wrote changesets\F01-gift-message.patch touching 11 file(s):
+--- F02-tax-holiday
+wrote changesets\F02-tax-holiday.patch touching 6 file(s):
+--- F03-fuel-surcharge
+wrote changesets\F03-fuel-surcharge.patch touching 6 file(s):
+--- F04-gold-free-shipping
+wrote changesets\F04-gold-free-shipping.patch touching 4 file(s):
+--- F05-high-value-review
+wrote changesets\F05-high-value-review.patch touching 5 file(s):
+--- F06-regional-hold-time
+wrote changesets\F06-regional-hold-time.patch touching 3 file(s):
+--- F07-order-tracking
+wrote changesets\F07-order-tracking.patch touching 6 file(s):
+FAIL tree differs after replay:
+materialized 'base' (0 change set(s) applied) -> C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\00-base\project
+materialized 'F01-gift-message' (1 change set(s) applied) -> C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F01-gift-message\project
+materialized 'F02-tax-holiday' (2 change set(s) applied) -> C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F02-tax-holiday\project
+materialized 'F03-fuel-surcharge' (3 change set(s) applied) -> C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F03-fuel-surcharge\project
+materialized 'F04-gold-free-shipping' (4 change set(s) applied) -> C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F04-gold-free-shipping\project
+materialized 'F05-high-value-review' (5 change set(s) applied) -> C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F05-high-value-review\project
+materialized 'F06-regional-hold-time' (6 change set(s) applied) -> C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F06-regional-hold-time\project
+materialized 'F07-order-tracking' (7 change set(s) applied) -> C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project
+differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\01-monolith\shopcore-monolith\src\main\java\dev\shopcore\monolith\pricing\PricingModel.java
+differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\01-monolith\shopcore-monolith\src\main\java\dev\shopcore\monolith\pricing\PricingService.java
+differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\01-monolith\shopcore-monolith\src\main\java\dev\shopcore\monolith\payment\PaymentService.java
+differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\01-monolith\shopcore-monolith\src\main\java\dev\shopcore\monolith\ordering\Order.java
+differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\01-monolith\shopcore-monolith\src\main\java\dev\shopcore\monolith\ordering\OrderController.java
+differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\01-monolith\shopcore-monolith\src\main\java\dev\shopcore\monolith\inventory\InventoryService.java
+differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\01-monolith\shopcore-monolith\src\main\java\dev\shopcore\monolith\fulfilment\FulfilmentModel.java
+differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\01-monolith\shopcore-monolith\src\main\java\dev\shopcore\monolith\checkout\CheckoutController.java
+differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\01-monolith\shopcore-monolith\src\main\java\dev\shopcore\monolith\checkout\CheckoutService.java
+differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\02-distributed-monolith\tax-svc\src\main\java\dev\shopcore\dm\tax\TaxApplication.java
+differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\02-distributed-monolith\platform-common\src\main\java\dev\shopcore\platform\shared\Dtos.java
+differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\02-distributed-monolith\platform-common\src\main\java\dev\shopcore\platform\pricing\PricingModel.java
+differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\02-distributed-monolith\platform-common\src\main\java\dev\shopcore\platform\ordering\Order.java
+differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\02-distributed-monolith\platform-common\src\main\java\dev\shopcore\platform\fulfilment\FulfilmentModel.java
+differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\02-distributed-monolith\order-svc\src\main\java\dev\shopcore\dm\order\OrderApplication.java
+differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\02-distributed-monolith\inventory-svc\src\main\java\dev\shopcore\dm\inventory\InventoryApplication.java
+differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\02-distributed-monolith\fraud-svc\src\main\java\dev\shopcore\dm\fraud\FraudApplication.java
+differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\02-distributed-monolith\checkout-svc\src\main\java\dev\shopcore\dm\checkout\CheckoutApplication.java
+differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\02-distributed-monolith\checkout-svc\src\main\java\dev\shopcore\dm\checkout\CheckoutService.java
+differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\03-microservices\pricing-svc\src\main\java\dev\shopcore\ms\pricing\domain\PricingModel.java
+differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\03-microservices\pricing-svc\src\main\java\dev\shopcore\ms\pricing\app\PricingService.java
+differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\03-microservices\payment-svc\src\main\java\dev\shopcore\ms\payment\app\PaymentService.java
+differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\03-microservices\payment-svc\src\main\java\dev\shopcore\ms\payment\api\PaymentController.java
+differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\03-microservices\ordering-svc\src\main\java\dev\shopcore\ms\ordering\events\OrderingEventHandlers.java
+differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\03-microservices\ordering-svc\src\main\java\dev\shopcore\ms\ordering\domain\Order.java
+differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\03-microservices\ordering-svc\src\main\java\dev\shopcore\ms\ordering\domain\Replicas.java
+differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\03-microservices\ordering-svc\src\main\java\dev\shopcore\ms\ordering\app\CheckoutService.java
+differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\03-microservices\ordering-svc\src\main\java\dev\shopcore\ms\ordering\app\OrderService.java
+differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\03-microservices\ordering-svc\src\main\java\dev\shopcore\ms\ordering\app\ReplicaService.java
+differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\03-microservices\ordering-svc\src\main\java\dev\shopcore\ms\ordering\api\OrderingController.java
+differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\03-microservices\inventory-svc\src\main\java\dev\shopcore\ms\inventory\app\InventoryService.java
+differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\03-microservices\fulfilment-svc\src\main\java\dev\shopcore\ms\fulfilment\domain\FulfilmentModel.java
+differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\03-microservices\fulfilment-svc\src\main\java\dev\shopcore\ms\fulfilment\app\FulfilmentService.java
+ALL_DONE

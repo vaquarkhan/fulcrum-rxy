@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1280 720" width="1280" height="720"
+     font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Build 03: the microservices checkout</title>
+  <desc>ms-ordering waits for three batched calls: one price quote, one stock reservation and one payment authorization. It writes the order and an OrderPlaced event in one local transaction; the outbox delivers it to customer, pricing, fulfilment and notification, which may be down without failing a checkout.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M1 1 L7 4 L1 7" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .title { font-size: 20px; font-weight: 600; fill: #E2E8F0; }
+      .eyebrow { font-size: 10px; letter-spacing: 0.08em; fill: #94A3B8; }
+      .name { font-size: 12px; font-weight: 600; fill: #E2E8F0; text-anchor: middle; }
+      .sub, .elabel { font-size: 10px; fill: #94A3B8; text-anchor: middle; }
+      .group { font-size: 12px; font-weight: 600; fill: #E2E8F0; }
+      .legend { font-size: 10px; fill: #94A3B8; }
+      .edge { fill: none; stroke: #CBD5E1; stroke-width: 1.2; marker-end: url(#arrow); }
+      .noarrow { marker-end: none; }
+      .async { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect width="1280" height="720" fill="#0F172A"/>
+  <text class="title" x="40" y="44">Build 03, microservices: three batched calls, everything else is an event</text>
+  <text class="eyebrow" x="40" y="64">EACH SERVICE OWNS ITS DATA; THE ORDER AND ITS EVENT COMMIT TOGETHER (TRANSACTIONAL OUTBOX)</text>
+  <rect x="40" y="168" width="96" height="48" fill="#0E3329" stroke="#34D399" stroke-width="1.5"/>
+  <text class="name" x="88" y="190">Shopper</text>
+  <text class="sub" x="88" y="204">POST /checkout</text>
+  <path class="edge" d="M140 192 H228"/>
+  <rect x="232" y="160" width="176" height="64" fill="#0E3329" stroke="#34D399" stroke-width="1.5"/>
+  <text class="name" x="320" y="190">ms-ordering</text>
+  <text class="sub" x="320" y="204">cart, checkout, orders</text>
+  <path class="edge noarrow" d="M408 192 H456"/>
+  <path class="edge noarrow" d="M456 128 V240"/>
+  <path class="edge" d="M456 128 H556"/>
+  <rect x="459" y="112" width="52" height="16" fill="#0F172A"/>
+  <text class="elabel" x="485" y="124">1 quote</text>
+  <rect x="560" y="104" width="200" height="48" fill="#0E3329" stroke="#34D399" stroke-width="1.5"/>
+  <text class="name" x="660" y="126">ms-pricing</text>
+  <text class="sub" x="660" y="140" fill="#FCA5A5">if down: 100% checkouts fail</text>
+  <path class="edge" d="M456 184 H556"/>
+  <rect x="459" y="168" width="64" height="16" fill="#0F172A"/>
+  <text class="elabel" x="491" y="180">1 reserve</text>
+  <rect x="560" y="160" width="200" height="48" fill="#0E3329" stroke="#34D399" stroke-width="1.5"/>
+  <text class="name" x="660" y="182">ms-inventory</text>
+  <text class="sub" x="660" y="196" fill="#FCA5A5">if down: 100% checkouts fail</text>
+  <path class="edge" d="M456 240 H556"/>
+  <rect x="459" y="224" width="76" height="16" fill="#0F172A"/>
+  <text class="elabel" x="497" y="236">1 authorize</text>
+  <rect x="560" y="216" width="200" height="48" fill="#0E3329" stroke="#34D399" stroke-width="1.5"/>
+  <text class="name" x="660" y="238">ms-payment</text>
+  <text class="sub" x="660" y="252" fill="#FCA5A5">if down: 100% checkouts fail</text>
+  <text class="legend" x="780" y="116">Batched: the whole cart in one request.</text>
+  <text class="legend" x="780" y="132">A slow or failed call fails the checkout</text>
+  <text class="legend" x="780" y="148">fast, and stock is released by an event.</text>
+  <rect x="232" y="296" width="176" height="48" fill="#0E3329" stroke="#34D399" stroke-width="1.5"/>
+  <text class="name" x="320" y="318">own H2: orders + outbox</text>
+  <text class="sub" x="320" y="332">replicas: customer, variant, rates</text>
+  <path class="edge" d="M320 228 V292"/>
+  <rect x="294" y="252" width="52" height="16" fill="#0F172A"/>
+  <text class="elabel" x="320" y="264">same tx</text>
+  <path class="edge async noarrow" d="M320 348 V420"/>
+  <path class="edge async noarrow" d="M320 420 H456"/>
+  <path class="edge async noarrow" d="M456 420 V588"/>
+  <path class="edge async" d="M456 420 H556"/>
+  <rect x="560" y="396" width="240" height="48" fill="#0E3329" stroke="#34D399" stroke-width="1.5"/>
+  <text class="name" x="680" y="418">ms-customer</text>
+  <text class="sub" x="680" y="432" fill="#86EFAC">loyalty points; if down: 0% checkouts fail</text>
+  <path class="edge async" d="M456 476 H556"/>
+  <rect x="560" y="452" width="240" height="48" fill="#0E3329" stroke="#34D399" stroke-width="1.5"/>
+  <text class="name" x="680" y="474">ms-pricing</text>
+  <text class="sub" x="680" y="488">coupon use count; same service as the quote above</text>
+  <path class="edge async" d="M456 532 H556"/>
+  <rect x="560" y="508" width="240" height="48" fill="#0E3329" stroke="#34D399" stroke-width="1.5"/>
+  <text class="name" x="680" y="530">ms-fulfilment</text>
+  <text class="sub" x="680" y="544" fill="#86EFAC">open shipments; if down: 0% checkouts fail</text>
+  <path class="edge async" d="M456 588 H556"/>
+  <rect x="560" y="564" width="240" height="48" fill="#0E3329" stroke="#34D399" stroke-width="1.5"/>
+  <text class="name" x="680" y="586">ms-notification</text>
+  <text class="sub" x="680" y="600" fill="#86EFAC">confirmation email; if down: 0% checkouts fail</text>
+  <rect x="350" y="404" width="76" height="16" fill="#0F172A"/>
+  <text class="elabel" x="388" y="416">OrderPlaced</text>
+  <rect x="880" y="396" width="320" height="120" fill="#0E3329" stroke="#34D399" stroke-width="1.5"/>
+  <text class="name" x="1040" y="428">Read-only replicas in ms-ordering</text>
+  <text class="sub" x="1040" y="448">kept current by events from the owners:</text>
+  <text class="sub" x="1040" y="468">CustomerUpserted, VariantUpserted,</text>
+  <text class="sub" x="1040" y="484">RateCardPublished</text>
+  <path class="edge" d="M40 684 H72"/>
+  <text class="legend" x="80" y="688">synchronous call</text>
+  <path class="edge async" d="M216 684 H248"/>
+  <text class="legend" x="256" y="688">event via outbox, delivered with retries</text>
+  <text class="legend" x="1240" y="688" text-anchor="end">'if down' = failure drill on the measured run</text>
+</svg>

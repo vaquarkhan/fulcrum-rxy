@@ -1,0 +1,151 @@
+diff --git a/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/payment/PaymentService.java b/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/payment/PaymentService.java
+index 3ca2a46..288eccc 100644
+--- a/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/payment/PaymentService.java
++++ b/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/payment/PaymentService.java
+@@ -1,6 +1,8 @@
+ package dev.shopcore.monolith.payment;
+ 
+ import dev.shopcore.monolith.common.Errors;
++import dev.shopcore.monolith.customer.Customer;
++import dev.shopcore.monolith.customer.CustomerService;
+ import java.time.Duration;
+ import java.time.Instant;
+ import java.util.HexFormat;
+@@ -41,10 +43,12 @@ public class PaymentService {
+ 
+     private final Payments payments;
+     private final DeclineLog declineLog;
++    private final CustomerService customers;
+ 
+-    PaymentService(Payments payments, DeclineLog declineLog) {
++    PaymentService(Payments payments, DeclineLog declineLog, CustomerService customers) {
+         this.payments = payments;
+         this.declineLog = declineLog;
++        this.customers = customers;
+     }
+ 
+     @Transactional
+@@ -87,6 +91,9 @@ public class PaymentService {
+         if (cardToken.startsWith("tok_decline")) {
+             return "card-declined";
+         }
++        if (amountCents > 150_000 && customers.get(customerId).getTier() == Customer.Tier.STANDARD) {
++            return "manual-review";   // F05
++        }
+         if (amountCents > MAX_SINGLE_PAYMENT_CENTS) {
+             return "amount-over-limit";
+         }
+diff --git a/02-distributed-monolith/fraud-svc/src/main/java/dev/shopcore/dm/fraud/FraudApplication.java b/02-distributed-monolith/fraud-svc/src/main/java/dev/shopcore/dm/fraud/FraudApplication.java
+index dd60ca0..0e5f6ee 100644
+--- a/02-distributed-monolith/fraud-svc/src/main/java/dev/shopcore/dm/fraud/FraudApplication.java
++++ b/02-distributed-monolith/fraud-svc/src/main/java/dev/shopcore/dm/fraud/FraudApplication.java
+@@ -1,5 +1,7 @@
+ package dev.shopcore.dm.fraud;
+ 
++import dev.shopcore.platform.customer.Customer;
++import dev.shopcore.platform.customer.CustomerRepositories;
+ import dev.shopcore.platform.shared.Dtos;
+ import dev.shopcore.platform.shared.PlatformConfig;
+ import dev.shopcore.platform.shared.SharedRepositories;
+@@ -32,9 +34,11 @@ class FraudController {
+     static final Duration VELOCITY_WINDOW = Duration.ofMinutes(10);
+ 
+     private final SharedRepositories.Payments payments;
++    private final CustomerRepositories.Customers customers;
+ 
+-    FraudController(SharedRepositories.Payments payments) {
++    FraudController(SharedRepositories.Payments payments, CustomerRepositories.Customers customers) {
+         this.payments = payments;
++        this.customers = customers;
+     }
+ 
+     @PostMapping("/fraud/check")
+@@ -43,6 +47,10 @@ class FraudController {
+         if (req.cardToken().startsWith("tok_decline")) {
+             return new Dtos.FraudVerdict(false, "card-declined");
+         }
++        if (req.amountCents() > 150_000 && customers.findById(req.customerId())
++                .map(c -> c.getTier() == Customer.Tier.STANDARD).orElse(true)) {
++            return new Dtos.FraudVerdict(false, "manual-review");   // F05
++        }
+         if (req.amountCents() > MAX_SINGLE_PAYMENT_CENTS) {
+             return new Dtos.FraudVerdict(false, "amount-over-limit");
+         }
+diff --git a/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/app/CheckoutService.java b/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/app/CheckoutService.java
+index bceda28..68969e8 100644
+--- a/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/app/CheckoutService.java
++++ b/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/app/CheckoutService.java
+@@ -50,7 +50,7 @@ public class CheckoutService {
+     record ReserveRequest(String orderRef, String region, List<ReserveLine> lines) {
+     }
+ 
+-    record AuthorizeRequest(String orderRef, long customerId, long amountCents, String cardToken) {
++    record AuthorizeRequest(String orderRef, long customerId, long amountCents, String cardToken, String customerTier) {
+     }
+ 
+     private final CartService carts;
+@@ -130,7 +130,7 @@ public class CheckoutService {
+         JsonNode auth;
+         try {
+             auth = clients.post("ms-payment", "/payments/authorize",
+-                    new AuthorizeRequest(orderRef, customer.getCustomerId(), total, req.cardToken()), JsonNode.class);
++                    new AuthorizeRequest(orderRef, customer.getCustomerId(), total, req.cardToken(), customer.getTier()), JsonNode.class);
+         } catch (RuntimeException e) {
+             release(orderRef);
+             throw e;
+diff --git a/03-microservices/payment-svc/src/main/java/dev/shopcore/ms/payment/api/PaymentController.java b/03-microservices/payment-svc/src/main/java/dev/shopcore/ms/payment/api/PaymentController.java
+index de1fd96..6b963c8 100644
+--- a/03-microservices/payment-svc/src/main/java/dev/shopcore/ms/payment/api/PaymentController.java
++++ b/03-microservices/payment-svc/src/main/java/dev/shopcore/ms/payment/api/PaymentController.java
+@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
+ class PaymentController {
+ 
+     record AuthorizeRequest(@NotBlank String orderRef, @Min(1) long customerId, @Min(1) long amountCents,
+-                            @NotBlank String cardToken) {
++                            @NotBlank String cardToken, String customerTier) {
+     }
+ 
+     private final PaymentService service;
+@@ -28,7 +28,7 @@ class PaymentController {
+     /** The one payment call the checkout waits for; fraud rules run inside this service. */
+     @PostMapping("/payments/authorize")
+     PaymentService.Authorization authorize(@Valid @RequestBody AuthorizeRequest req) {
+-        return service.authorize(req.orderRef(), req.customerId(), req.amountCents(), req.cardToken());
++        return service.authorize(req.orderRef(), req.customerId(), req.amountCents(), req.cardToken(), req.customerTier());
+     }
+ 
+     @GetMapping("/payments/{orderRef}")
+diff --git a/03-microservices/payment-svc/src/main/java/dev/shopcore/ms/payment/app/PaymentService.java b/03-microservices/payment-svc/src/main/java/dev/shopcore/ms/payment/app/PaymentService.java
+index 4569819..cfb772a 100644
+--- a/03-microservices/payment-svc/src/main/java/dev/shopcore/ms/payment/app/PaymentService.java
++++ b/03-microservices/payment-svc/src/main/java/dev/shopcore/ms/payment/app/PaymentService.java
+@@ -49,12 +49,12 @@ public class PaymentService {
+     }
+ 
+     @Transactional
+-    public Authorization authorize(String orderRef, long customerId, long amountCents, String cardToken) {
++    public Authorization authorize(String orderRef, long customerId, long amountCents, String cardToken, String customerTier) {
+         if (cardToken == null || !cardToken.startsWith("tok_") || cardToken.length() < 8) {
+             throw Problems.Problem.rule("bad-card-token", "card token is not valid");
+         }
+         String last4 = cardToken.substring(cardToken.length() - 4);
+-        String reason = fraudCheck(customerId, amountCents, cardToken);
++        String reason = fraudCheck(customerId, amountCents, cardToken, customerTier);
+         if (reason != null) {
+             declineLog.record(orderRef, customerId, amountCents, reason, last4);
+             return new Authorization(orderRef, "DECLINED", null, reason);
+@@ -84,10 +84,13 @@ public class PaymentService {
+     }
+ 
+     /** Returns a decline reason, or null when the payment may proceed. */
+-    private String fraudCheck(long customerId, long amountCents, String cardToken) {
++    private String fraudCheck(long customerId, long amountCents, String cardToken, String customerTier) {
+         if (cardToken.startsWith("tok_decline")) {
+             return "card-declined";
+         }
++        if (amountCents > 150_000 && "STANDARD".equals(customerTier)) {
++            return "manual-review";   // F05
++        }
+         if (amountCents > MAX_SINGLE_PAYMENT_CENTS) {
+             return "amount-over-limit";
+         }

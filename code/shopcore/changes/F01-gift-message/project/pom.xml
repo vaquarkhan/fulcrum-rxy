@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>3.5.9</version>
+    <relativePath/>
+  </parent>
+
+  <groupId>dev.shopcore</groupId>
+  <artifactId>shopcore-parent</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+  <name>ShopCore: one retail order platform built three ways</name>
+  <description>
+    Parent for every build. "mvn package" here builds all of them; each build folder
+    (01-monolith, 02-distributed-monolith, 03-microservices) also builds on its own.
+  </description>
+
+  <properties>
+    <java.version>21</java.version>
+  </properties>
+
+  <!-- Every module exactly once. Each build folder's own pom.xml lists only that build (plus ../00-probe). -->
+  <modules>
+    <module>00-probe</module>
+    <module>01-monolith/shopcore-monolith</module>
+    <module>02-distributed-monolith/platform-common</module>
+    <module>02-distributed-monolith/database</module>
+    <module>02-distributed-monolith/customer-svc</module>
+    <module>02-distributed-monolith/catalog-svc</module>
+    <module>02-distributed-monolith/price-svc</module>
+    <module>02-distributed-monolith/promotion-svc</module>
+    <module>02-distributed-monolith/tax-svc</module>
+    <module>02-distributed-monolith/inventory-svc</module>
+    <module>02-distributed-monolith/cart-svc</module>
+    <module>02-distributed-monolith/checkout-svc</module>
+    <module>02-distributed-monolith/order-svc</module>
+    <module>02-distributed-monolith/payment-svc</module>
+    <module>02-distributed-monolith/fraud-svc</module>
+    <module>02-distributed-monolith/shipping-svc</module>
+    <module>02-distributed-monolith/notification-svc</module>
+    <module>03-microservices/messaging</module>
+    <module>03-microservices/customer-svc</module>
+    <module>03-microservices/catalog-svc</module>
+    <module>03-microservices/pricing-svc</module>
+    <module>03-microservices/inventory-svc</module>
+    <module>03-microservices/ordering-svc</module>
+    <module>03-microservices/payment-svc</module>
+    <module>03-microservices/fulfilment-svc</module>
+    <module>03-microservices/notification-svc</module>
+  </modules>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>dev.shopcore</groupId>
+        <artifactId>probe</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+</project>

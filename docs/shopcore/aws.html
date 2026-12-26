@@ -1,0 +1,125 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Running the ShopCore proof on AWS</title><meta name='description' content='Fulcrum and the RVx Index: a reproducible proof on one shop built three ways.'><style>
+:root{--blue:#33518a;--blue2:#4364a8;--green:#2f6b2f;--amber:#b8860b;--red:#96393a;
+--bg:#f5f7fb;--card:#ffffff;--ink:#1c2333;--muted:#5b6472;--line:#e2e8f2}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+nav{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;padding:12px 20px;flex-wrap:wrap;gap:8px}
+.brand{font-weight:800;color:var(--blue)} .brand span{color:var(--muted);font-weight:600}
+.navlinks{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.navlinks a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.navlinks a.cta{background:var(--blue);color:#fff;padding:7px 14px;border-radius:8px}
+main{max-width:1000px;margin:0 auto;padding:28px 20px 60px}
+article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 34px}
+h1{color:var(--blue);line-height:1.2} h2{color:var(--blue);border-bottom:2px solid var(--line);padding-bottom:6px;margin-top:2.2em}
+h3{color:var(--ink);margin-top:1.6em}
+a{color:var(--blue2)} img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff;margin:10px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th{background:#eef2f8;text-align:left} th,td{border:1px solid var(--line);padding:7px 10px;vertical-align:top}
+code{background:#eef2f8;padding:1px 5px;border-radius:4px;font-size:.92em}
+pre{background:#1c2333;color:#e6e9ef;padding:14px 16px;border-radius:10px;overflow-x:auto} pre code{background:none;color:inherit;padding:0}
+blockquote{border-left:5px solid var(--blue);margin:14px 0;padding:6px 16px;background:#f3f6fb;color:#2b3446}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:20px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{margin-top:0;color:var(--blue)} .card a.btn{display:inline-block;margin-top:8px;background:var(--blue);color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat b{display:block;font-size:28px;color:var(--blue)} .stat span{color:var(--muted);font-size:14px}
+.deckframe{width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:12px;background:#fff}
+footer{max-width:1000px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:13px}
+</style></head><body><nav><div class='wrap'><div class='brand'>Fulcrum <span>- ShopCore proof</span></div><div class='navlinks'><a href="index.html">Overview</a><a href="tutorial.html">Tutorial</a><a href="ai-agents.html">AI agents and MCP</a><a href="aws.html">AWS</a><a href="deck.html">Deck</a><a href="../index.html">Fulcrum home</a><a class='cta' href='../calculator.html'>Open calculator</a></div></div></nav><main><article><h1 id="run-the-proof-on-aws-terraform">Run the proof on AWS (Terraform)</h1>
+<p>One temporary EC2 instance runs all three builds, one after another, on the same hardware. It uploads the raw results to a private S3 bucket and terminates itself. You download the results and run the same analysis as locally.</p>
+<h2 id="layout">Layout</h2>
+<pre><code>aws/
+  make_bundle.py                 zips jars + harness + sources for the runner
+  terraform/
+    modules/
+      proof_bucket/              private, versioned, encrypted, TLS-only bucket with expiry
+      runner/                    least-privilege role, no-inbound security group, IMDSv2 EC2, user data
+    envs/
+      dev/                       wires the modules into the default VPC of a dev account
+        terraform.tfvars.example copy to terraform.tfvars (git-ignored) and fill in
+        backend.hcl.example      optional remote state settings</code></pre>
+<h2 id="security-choices-and-why">Security choices (and why)</h2>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Where</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No credentials, account IDs or state in the repo</td>
+<td><code>envs/dev/variables.tf</code>, <code>.gitignore</code></td>
+<td>your profile and account id come from your machine (<code>terraform.tfvars</code> is ignored)</td>
+</tr>
+<tr>
+<td><code>allowed_account_ids</code></td>
+<td><code>envs/dev/main.tf</code> provider</td>
+<td>Terraform refuses to act on any other account, so a wrong profile can't touch prod</td>
+</tr>
+<tr>
+<td>No inbound rules, no SSH key</td>
+<td><code>modules/runner</code></td>
+<td>nothing can connect to the instance; services bind to 127.0.0.1 on it too</td>
+</tr>
+<tr>
+<td>Instance role reads <code>bundle/*</code>, writes <code>results/*</code> in one bucket</td>
+<td><code>modules/runner</code></td>
+<td>least privilege; no list, no delete, no other bucket</td>
+</tr>
+<tr>
+<td>IMDSv2 only, hop limit 1</td>
+<td><code>modules/runner</code></td>
+<td>blocks SSRF-style credential theft</td>
+</tr>
+<tr>
+<td>Encrypted root volume, deleted on termination</td>
+<td><code>modules/runner</code></td>
+<td>no data left behind</td>
+</tr>
+<tr>
+<td>Bucket: public access blocked, owner-enforced, SSE, versioned, TLS-only policy, 7-day expiry</td>
+<td><code>modules/proof_bucket</code></td>
+<td>private and temporary by default</td>
+</tr>
+<tr>
+<td>Hard stop (<code>max_runtime_minutes</code>) + <code>shutdown</code> behaviour <code>terminate</code></td>
+<td><code>modules/runner</code></td>
+<td>cost cannot run away even if the run hangs</td>
+</tr>
+</tbody>
+</table>
+<h2 id="steps">Steps</h2>
+<pre class="powershell"><code># 1. build locally and make the bundle
+mvn package
+python aws/make_bundle.py                          # -&gt; results/aws/fulcrum-proof.zip
+
+# 2. configure (once)
+cd aws/terraform/envs/dev
+copy terraform.tfvars.example terraform.tfvars     # use YOUR profile, YOUR 12-digit account id, YOUR region, and YOUR instance type
+terraform init
+terraform plan -out run.tfplan
+terraform apply run.tfplan                         # creates bucket, uploads bundle, starts runner
+
+# 3. wait (about 60-90 minutes for 3 repeats), then fetch and analyze
+terraform output -raw fetch_results | Invoke-Expression
+tar -xzf ../../../../results/aws/results.tgz -C ../../../../
+cd ../../../..
+python harness/analyze.py --raw results/aws/raw --out results/aws --run 1
+
+# 4. remove everything
+cd aws/terraform/envs/dev
+terraform destroy</code></pre>
+<p><strong>Cost:</strong> one on-demand instance of the type you choose, for at most <code>max_runtime_minutes</code> (default 150), plus a few MB of S3. Check your region's on-demand price for that type; the hard stop caps the total. Pass that price per vCPU-hour to <code>harness/analyze.py --vcpu-hour-usd</code> so the cost figures match your run.</p>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>Paper: <a href="https://zenodo.org/records/23284522">Fulcrum: Quantitative, Governed Granularity for Microservice Boundaries with the RVx Index</a></li>
+<li>Free book, <em>Microservices Recipes: The Architect's Field Guide</em>: <a href="https://vaquarkhan.github.io/microservices-recipes-a-free-gitbook/">read online</a>, <a href="https://github.com/vaquarkhan/microservices-recipes-a-free-gitbook">source on GitHub</a></li>
+<li>Code, calculator and lab: <a href="https://github.com/vaquarkhan/fulcrum-rxy">fulcrum-rxy</a>, <a href="https://vaquarkhan.github.io/fulcrum-rxy/calculator.html">calculator</a>, <a href="https://vaquarkhan.github.io/fulcrum-rxy/lab.html">lab</a></li>
+</ul>
+<hr />
+<p><em>© 2026 Viquar Khan. All rights reserved. US Copyright registration via the Electronic Copyright Office (ECO), service request 1-15279518201.</em></p>
+</article></main><footer>&copy; 2026 Viquar Khan. All rights reserved. US Copyright registration via the Electronic Copyright Office (ECO), service request 1-15279518201.</footer></body></html>

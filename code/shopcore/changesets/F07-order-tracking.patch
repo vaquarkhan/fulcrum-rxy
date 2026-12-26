@@ -1,0 +1,126 @@
+diff --git a/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/ordering/OrderController.java b/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/ordering/OrderController.java
+index 84977a9..1f86296 100644
+--- a/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/ordering/OrderController.java
++++ b/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/ordering/OrderController.java
+@@ -30,9 +30,19 @@ class OrderController {
+     }
+ 
+     private final OrderService service;
++    private final dev.shopcore.monolith.fulfilment.FulfilmentService fulfilment;
+ 
+-    OrderController(OrderService service) {
++    OrderController(OrderService service, dev.shopcore.monolith.fulfilment.FulfilmentService fulfilment) {
+         this.service = service;
++        this.fulfilment = fulfilment;
++    }
++
++    /** F07: tracking numbers of the order's shipments. */
++    @GetMapping("/orders/{id}/tracking")
++    List<String> tracking(@PathVariable long id) {
++        return fulfilment.forOrder(service.get(id).getOrderRef()).stream()
++                .map(dev.shopcore.monolith.fulfilment.FulfilmentModel.Shipment::getTrackingNo)
++                .filter(java.util.Objects::nonNull).toList();
+     }
+ 
+     @GetMapping("/orders/{id}")
+diff --git a/02-distributed-monolith/order-svc/src/main/java/dev/shopcore/dm/order/OrderApplication.java b/02-distributed-monolith/order-svc/src/main/java/dev/shopcore/dm/order/OrderApplication.java
+index 3cfd295..cf01381 100644
+--- a/02-distributed-monolith/order-svc/src/main/java/dev/shopcore/dm/order/OrderApplication.java
++++ b/02-distributed-monolith/order-svc/src/main/java/dev/shopcore/dm/order/OrderApplication.java
+@@ -94,9 +94,19 @@ class OrderService {
+ @RestController
+ class OrderController {
+     private final OrderService service;
++    private final SharedRepositories.Shipments shipments;
+ 
+-    OrderController(OrderService service) {
++    OrderController(OrderService service, SharedRepositories.Shipments shipments) {
+         this.service = service;
++        this.shipments = shipments;
++    }
++
++    /** F07: tracking numbers, read straight from the shipments table. */
++    @GetMapping("/orders/{id}/tracking")
++    java.util.List<String> tracking(@PathVariable long id) {
++        return shipments.findByOrderRefOrderById(service.get(id).getOrderRef()).stream()
++                .map(dev.shopcore.platform.fulfilment.FulfilmentModel.Shipment::getTrackingNo)
++                .filter(java.util.Objects::nonNull).toList();
+     }
+ 
+     static Map<String, Object> view(Order o) {
+diff --git a/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/api/OrderingController.java b/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/api/OrderingController.java
+index c87e1ca..1b3d17a 100644
+--- a/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/api/OrderingController.java
++++ b/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/api/OrderingController.java
+@@ -110,6 +110,13 @@ class OrderingController {
+         return orders.history(customerId, limit).stream().map(OrderingController::view).toList();
+     }
+ 
++    /** F07: the tracking number kept from ShipmentShipped. */
++    @GetMapping("/orders/{id}/tracking")
++    List<String> tracking(@PathVariable long id) {
++        String t = orders.get(id).getTrackingNo();
++        return t == null ? List.of() : List.of(t);
++    }
++
+     @PostMapping("/orders/{id}/cancel")
+     Map<String, Object> cancel(@PathVariable long id) {
+         return view(orders.cancel(id));
+diff --git a/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/app/OrderService.java b/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/app/OrderService.java
+index 0b987be..062c6ab 100644
+--- a/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/app/OrderService.java
++++ b/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/app/OrderService.java
+@@ -64,8 +64,9 @@ public class OrderService {
+ 
+     /** ShipmentShipped: the order is on its way. */
+     @Transactional
+-    public void markShipped(String orderRef) {
++    public void markShipped(String orderRef, String trackingNo) {
+         orders.findByOrderRef(orderRef).ifPresent(o -> {
++            o.setTrackingNo(trackingNo);
+             if (o.getStatus() == Order.Status.PAID) {
+                 o.moveTo(Order.Status.ALLOCATED);
+             }
+diff --git a/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/domain/Order.java b/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/domain/Order.java
+index 5fe25a7..af9bb2a 100644
+--- a/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/domain/Order.java
++++ b/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/domain/Order.java
+@@ -98,6 +98,10 @@ public class Order {
+     @Column(length = 140)
+     private String giftMessage;
+ 
++    /** F07: from ShipmentShipped. */
++    @Column(length = 24)
++    private String trackingNo;
++
+     @Embedded
+     private ShipTo shipTo;
+ 
+@@ -149,6 +153,14 @@ public class Order {
+         this.giftMessage = message == null || message.isBlank() ? null : message.strip();
+     }
+ 
++    public void setTrackingNo(String trackingNo) {
++        this.trackingNo = trackingNo;
++    }
++
++    public String getTrackingNo() {
++        return trackingNo;
++    }
++
+     public String getGiftMessage() {
+         return giftMessage;
+     }
+diff --git a/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/events/OrderingEventHandlers.java b/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/events/OrderingEventHandlers.java
+index baec6cd..eb115bc 100644
+--- a/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/events/OrderingEventHandlers.java
++++ b/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/events/OrderingEventHandlers.java
+@@ -83,7 +83,7 @@ final class OrderingEventHandlers {
+ 
+         @Override
+         public void handle(JsonNode p) {
+-            orders.markShipped(p.path("orderRef").asText());
++            orders.markShipped(p.path("orderRef").asText(), p.path("trackingNo").asText());
+         }
+     }
+ }

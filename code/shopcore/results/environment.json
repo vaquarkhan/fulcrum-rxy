@@ -1,0 +1,15 @@
+{
+ "cpu": "Intel(R) Core(TM) Ultra 7 165U",
+ "physical_cores": "12",
+ "logical_cpus": 14,
+ "ram_gb": "31.4",
+ "os": "Windows 11 (Microsoft Windows 11 Enterprise)",
+ "java": "openjdk version \"21.0.12.1\" 2026-08-18 LTS",
+ "jvm_flags": "-Xms128m -Xmx384m -XX:+UseSerialGC (every process)",
+ "spring_boot": "3.5.9",
+ "python": "3.13.2",
+ "database": "H2 in memory (one per process in build 03; one shared TCP server in build 02)",
+ "network": "loopback 127.0.0.1 on one machine",
+ "load": "closed loop, 16 concurrent users, no think time; 2,000 journeys, then 40 per failure drill",
+ "run_date": "2026-12-25T00:55:08"
+}

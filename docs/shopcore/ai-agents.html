@@ -1,0 +1,118 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Fulcrum for AI agents, LLMs and MCP</title><meta name='description' content='Fulcrum and the RVx Index: a reproducible proof on one shop built three ways.'><style>
+:root{--blue:#33518a;--blue2:#4364a8;--green:#2f6b2f;--amber:#b8860b;--red:#96393a;
+--bg:#f5f7fb;--card:#ffffff;--ink:#1c2333;--muted:#5b6472;--line:#e2e8f2}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+nav{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;padding:12px 20px;flex-wrap:wrap;gap:8px}
+.brand{font-weight:800;color:var(--blue)} .brand span{color:var(--muted);font-weight:600}
+.navlinks{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.navlinks a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.navlinks a.cta{background:var(--blue);color:#fff;padding:7px 14px;border-radius:8px}
+main{max-width:1000px;margin:0 auto;padding:28px 20px 60px}
+article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 34px}
+h1{color:var(--blue);line-height:1.2} h2{color:var(--blue);border-bottom:2px solid var(--line);padding-bottom:6px;margin-top:2.2em}
+h3{color:var(--ink);margin-top:1.6em}
+a{color:var(--blue2)} img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff;margin:10px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th{background:#eef2f8;text-align:left} th,td{border:1px solid var(--line);padding:7px 10px;vertical-align:top}
+code{background:#eef2f8;padding:1px 5px;border-radius:4px;font-size:.92em}
+pre{background:#1c2333;color:#e6e9ef;padding:14px 16px;border-radius:10px;overflow-x:auto} pre code{background:none;color:inherit;padding:0}
+blockquote{border-left:5px solid var(--blue);margin:14px 0;padding:6px 16px;background:#f3f6fb;color:#2b3446}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:20px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{margin-top:0;color:var(--blue)} .card a.btn{display:inline-block;margin-top:8px;background:var(--blue);color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat b{display:block;font-size:28px;color:var(--blue)} .stat span{color:var(--muted);font-size:14px}
+.deckframe{width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:12px;background:#fff}
+footer{max-width:1000px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:13px}
+</style></head><body><nav><div class='wrap'><div class='brand'>Fulcrum <span>- ShopCore proof</span></div><div class='navlinks'><a href="index.html">Overview</a><a href="tutorial.html">Tutorial</a><a href="ai-agents.html">AI agents and MCP</a><a href="aws.html">AWS</a><a href="deck.html">Deck</a><a href="../index.html">Fulcrum home</a><a class='cta' href='../calculator.html'>Open calculator</a></div></div></nav><main><article><h1 id="fulcrum-for-ai-agents-rvx-a-on-mcp-tool-surfaces">Fulcrum for AI agents: RVx-A on MCP tool surfaces</h1>
+<p>This folder applies the paper's agentic extension (Sec 11.4 to 11.7) to ShopCore. An LLM agent does the same two jobs a shopper's request does in ShopCore, quoting a cart and checking it out, through a real Model Context Protocol (MCP) tool server. Only the tool surface changes, exactly as only the service boundaries changed between builds 02 and 03.</p>
+<table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>Tools</th>
+<th>What it mirrors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bounded</code></td>
+<td>4 batched tools, one per bounded context</td>
+<td>build 03 microservices</td>
+</tr>
+<tr>
+<td><code>sprawl</code></td>
+<td>24 per-table tools with overlapping duplicates</td>
+<td>build 02 distributed monolith</td>
+</tr>
+<tr>
+<td><code>noisy</code></td>
+<td>the sprawl surface plus 24 look-alike and unrelated tools</td>
+<td>a tool estate that grew without governance</td>
+</tr>
+<tr>
+<td><code>adaptive</code></td>
+<td>the noisy surface, with only the 12 most relevant tools surfaced per task</td>
+<td>Adaptive Tool Surfacing (D13)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-each-khan-family-agentic-contribution-maps-to">What each Khan-family agentic contribution maps to</h2>
+<table>
+<thead>
+<tr>
+<th>Contribution</th>
+<th>How it is measured here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D10 RVx-A</td>
+<td>E_a from tokens and round trips, S_a from duplicate tools, L_a from schema tokens against an attention budget</td>
+</tr>
+<tr>
+<td>D11 mirroring hypothesis</td>
+<td>accuracy and cost follow the tool surface's structure, with the model and tasks held fixed</td>
+</tr>
+<tr>
+<td>D12 Verified Agentic Action</td>
+<td>the server compares the agent's declared total with the actual order, payment and reservations, and rolls back on mismatch</td>
+</tr>
+<tr>
+<td>D13 Adaptive Tool Surfacing</td>
+<td><code>adaptive</code> surface: BM25-style retrieval keeps the k tools that match the task</td>
+</tr>
+<tr>
+<td>Mirroring Corollary</td>
+<td>reliability tracks surface structure: compare accuracy across the four surfaces</td>
+</tr>
+</tbody>
+</table>
+<h2 id="files">Files</h2>
+<ul>
+<li><code>shopdata.py</code>: the seeded shop (SQLite) and the oracle that computes the correct total.</li>
+<li><code>surfaces.py</code>: the tools and the four surfaces.</li>
+<li><code>mcp_server.py</code>: an MCP server over stdio (JSON-RPC 2.0: <code>initialize</code>, <code>tools/list</code>, <code>tools/call</code>), plus <code>fulcrum/begin</code> and <code>fulcrum/finish</code> for the per-task transaction and verification.</li>
+<li><code>agent.py</code>: the agent loop on Amazon Bedrock's Converse API, recording tokens, latency, every tool call and the verified effect.</li>
+<li><code>analyze_agentic.py</code>: the RVx-A score per surface.</li>
+</ul>
+<h2 id="run-it">Run it</h2>
+<pre class="powershell"><code># offline self-test of the harness (a scripted reference policy; never reported as a finding)
+python agentic/agent.py --provider scripted --tasks 4
+
+# the experiment on Amazon Bedrock (credentials and region come from your AWS CLI profile)
+python agentic/agent.py --provider bedrock --profile &lt;your-profile&gt; --region &lt;your-region&gt; --model &lt;bedrock-model-id&gt; --tasks 40
+python agentic/analyze_agentic.py</code></pre>
+<p>The model must support tool use in the Converse API. Nothing about your account, region or model is stored in this repository. Results go to <code>results/agentic/</code>.</p>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>Paper: <a href="https://zenodo.org/records/23284522">Fulcrum: Quantitative, Governed Granularity for Microservice Boundaries with the RVx Index</a></li>
+<li>Free book, <em>Microservices Recipes: The Architect's Field Guide</em>: <a href="https://vaquarkhan.github.io/microservices-recipes-a-free-gitbook/">read online</a>, <a href="https://github.com/vaquarkhan/microservices-recipes-a-free-gitbook">source on GitHub</a></li>
+<li>Code, calculator and lab: <a href="https://github.com/vaquarkhan/fulcrum-rxy">fulcrum-rxy</a>, <a href="https://vaquarkhan.github.io/fulcrum-rxy/calculator.html">calculator</a>, <a href="https://vaquarkhan.github.io/fulcrum-rxy/lab.html">lab</a></li>
+</ul>
+<hr />
+<p><em>© 2026 Viquar Khan. All rights reserved. US Copyright registration via the Electronic Copyright Office (ECO), service request 1-15279518201.</em></p>
+</article></main><footer>&copy; 2026 Viquar Khan. All rights reserved. US Copyright registration via the Electronic Copyright Office (ECO), service request 1-15279518201.</footer></body></html>

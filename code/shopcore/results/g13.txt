@@ -1,0 +1,21 @@
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+ARCHS = ["monolith", "distributed-monolith", "microservices"]
+LABEL = {"distributed-monolith": 0, "microservices": 1}
+L_CAP = 20.0
+SHARED_DOMAIN = re.compile(r"^import\s+dev\.shopcore\.platform\.(?!shared\.(?:Remote|PlatformConfig|Topology)\b)([\w.]+);", re.M)
+def module_of(jar_or_path: str) -> str:
+RAW_DIR = os.path.join(ROOT, "results", "raw")
+def load_runs(run: int, hop: int) -> dict:
+LIBRARIES = {"02-distributed-monolith/platform-common": "02-distributed-monolith",
+def services_of(build: str) -> list[str]:
+def changesets() -> list[dict]:
+def semantic_distinctness(module: str, sets: list[dict]):
+def shared_domain_types(module: str) -> list[str]:
+def code_lines(module: str) -> int:
+def links(metrics: dict):
+def out_key(caller: str, target: str, is_event: bool) -> tuple[str, str]:
+def analyze(run: int, hop: int, vcpu_hour_usd: float) -> dict:
+def fmt(x):
+def write_md(s: dict) -> str:
+def main() -> int:

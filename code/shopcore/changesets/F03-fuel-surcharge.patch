@@ -1,0 +1,168 @@
+diff --git a/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/fulfilment/FulfilmentModel.java b/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/fulfilment/FulfilmentModel.java
+index e11fd77..d78eb1a 100644
+--- a/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/fulfilment/FulfilmentModel.java
++++ b/01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/fulfilment/FulfilmentModel.java
+@@ -29,6 +29,8 @@ public final class FulfilmentModel {
+         private long perKgCents;
+         private int zone2Permille;
+         private int baseDays;
++        /** F03: fuel surcharge on every shipment, in percent. */
++        private int fuelSurchargePercent = 7;
+ 
+         protected Carrier() {
+         }
+@@ -45,7 +47,8 @@ public final class FulfilmentModel {
+         public long price(int weightGrams, int zone) {
+             long kg = Math.max(1, (weightGrams + 999) / 1000);
+             long cents = baseCents + perKgCents * kg;
+-            return zone == 1 ? cents : cents * zone2Permille / 1000;
++            long zoned = zone == 1 ? cents : cents * zone2Permille / 1000;
++            return zoned * (100 + fuelSurchargePercent) / 100;
+         }
+ 
+         public int etaDays(int zone) {
+@@ -60,6 +63,10 @@ public final class FulfilmentModel {
+             return name;
+         }
+ 
++        public int getFuelSurchargePercent() {
++            return fuelSurchargePercent;
++        }
++
+         public long getBaseCents() {
+             return baseCents;
+         }
+diff --git a/02-distributed-monolith/platform-common/src/main/java/dev/shopcore/platform/fulfilment/FulfilmentModel.java b/02-distributed-monolith/platform-common/src/main/java/dev/shopcore/platform/fulfilment/FulfilmentModel.java
+index 4a04f4f..cca63f1 100644
+--- a/02-distributed-monolith/platform-common/src/main/java/dev/shopcore/platform/fulfilment/FulfilmentModel.java
++++ b/02-distributed-monolith/platform-common/src/main/java/dev/shopcore/platform/fulfilment/FulfilmentModel.java
+@@ -29,6 +29,8 @@ public final class FulfilmentModel {
+         private long perKgCents;
+         private int zone2Permille;
+         private int baseDays;
++        /** F03: fuel surcharge on every shipment, in percent. */
++        private int fuelSurchargePercent = 7;
+ 
+         protected Carrier() {
+         }
+@@ -45,7 +47,8 @@ public final class FulfilmentModel {
+         public long price(int weightGrams, int zone) {
+             long kg = Math.max(1, (weightGrams + 999) / 1000);
+             long cents = baseCents + perKgCents * kg;
+-            return zone == 1 ? cents : cents * zone2Permille / 1000;
++            long zoned = zone == 1 ? cents : cents * zone2Permille / 1000;
++            return zoned * (100 + fuelSurchargePercent) / 100;
+         }
+ 
+         public int etaDays(int zone) {
+@@ -60,6 +63,10 @@ public final class FulfilmentModel {
+             return name;
+         }
+ 
++        public int getFuelSurchargePercent() {
++            return fuelSurchargePercent;
++        }
++
+         public long getBaseCents() {
+             return baseCents;
+         }
+diff --git a/03-microservices/fulfilment-svc/src/main/java/dev/shopcore/ms/fulfilment/app/FulfilmentService.java b/03-microservices/fulfilment-svc/src/main/java/dev/shopcore/ms/fulfilment/app/FulfilmentService.java
+index 7a92999..65e0219 100644
+--- a/03-microservices/fulfilment-svc/src/main/java/dev/shopcore/ms/fulfilment/app/FulfilmentService.java
++++ b/03-microservices/fulfilment-svc/src/main/java/dev/shopcore/ms/fulfilment/app/FulfilmentService.java
+@@ -23,7 +23,8 @@ public class FulfilmentService {
+     }
+ 
+     /** Rate card entry other contexts may copy (published as RateCardPublished). */
+-    public record RateCardEntry(String code, String name, long baseCents, long perKgCents, int zone2Permille, int baseDays) {
++    public record RateCardEntry(String code, String name, long baseCents, long perKgCents, int zone2Permille, int baseDays,
++                                int fuelSurchargePercent) {
+     }
+ 
+     public record ShipmentShipped(String orderRef, long customerId, String trackingNo) {
+@@ -107,6 +108,6 @@ public class FulfilmentService {
+     }
+ 
+     private static RateCardEntry entry(FulfilmentModel.Carrier c) {
+-        return new RateCardEntry(c.getCode(), c.getName(), c.getBaseCents(), c.getPerKgCents(), c.getZone2Permille(), c.getBaseDays());
++        return new RateCardEntry(c.getCode(), c.getName(), c.getBaseCents(), c.getPerKgCents(), c.getZone2Permille(), c.getBaseDays(), c.getFuelSurchargePercent());
+     }
+ }
+diff --git a/03-microservices/fulfilment-svc/src/main/java/dev/shopcore/ms/fulfilment/domain/FulfilmentModel.java b/03-microservices/fulfilment-svc/src/main/java/dev/shopcore/ms/fulfilment/domain/FulfilmentModel.java
+index 3ed2baf..0847649 100644
+--- a/03-microservices/fulfilment-svc/src/main/java/dev/shopcore/ms/fulfilment/domain/FulfilmentModel.java
++++ b/03-microservices/fulfilment-svc/src/main/java/dev/shopcore/ms/fulfilment/domain/FulfilmentModel.java
+@@ -29,6 +29,8 @@ public final class FulfilmentModel {
+         private long perKgCents;
+         private int zone2Permille;
+         private int baseDays;
++        /** F03: fuel surcharge on every shipment, in percent. */
++        private int fuelSurchargePercent = 7;
+ 
+         protected Carrier() {
+         }
+@@ -45,7 +47,8 @@ public final class FulfilmentModel {
+         public long price(int weightGrams, int zone) {
+             long kg = Math.max(1, (weightGrams + 999) / 1000);
+             long cents = baseCents + perKgCents * kg;
+-            return zone == 1 ? cents : cents * zone2Permille / 1000;
++            long zoned = zone == 1 ? cents : cents * zone2Permille / 1000;
++            return zoned * (100 + fuelSurchargePercent) / 100;
+         }
+ 
+         public int etaDays(int zone) {
+@@ -60,6 +63,10 @@ public final class FulfilmentModel {
+             return name;
+         }
+ 
++        public int getFuelSurchargePercent() {
++            return fuelSurchargePercent;
++        }
++
+         public long getBaseCents() {
+             return baseCents;
+         }
+diff --git a/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/app/ReplicaService.java b/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/app/ReplicaService.java
+index d67e1c3..c65db02 100644
+--- a/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/app/ReplicaService.java
++++ b/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/app/ReplicaService.java
+@@ -63,7 +63,8 @@ public class ReplicaService implements ApplicationRunner {
+     public void replaceRateCard(JsonNode list) {
+         for (JsonNode c : list) {
+             carriers.save(new Replicas.CarrierReplica(c.path("code").asText(), c.path("baseCents").asLong(),
+-                    c.path("perKgCents").asLong(), c.path("zone2Permille").asInt(), c.path("baseDays").asInt()));
++                    c.path("perKgCents").asLong(), c.path("zone2Permille").asInt(), c.path("baseDays").asInt(),
++                    c.path("fuelSurchargePercent").asInt()));
+         }
+     }
+ 
+diff --git a/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/domain/Replicas.java b/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/domain/Replicas.java
+index 9560040..24475a2 100644
+--- a/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/domain/Replicas.java
++++ b/03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/domain/Replicas.java
+@@ -168,11 +168,14 @@ public final class Replicas {
+         private long perKgCents;
+         private int zone2Permille;
+         private int baseDays;
++        private int fuelSurchargePercent;
+ 
+         protected CarrierReplica() {
+         }
+ 
+-        public CarrierReplica(String code, long baseCents, long perKgCents, int zone2Permille, int baseDays) {
++        public CarrierReplica(String code, long baseCents, long perKgCents, int zone2Permille, int baseDays,
++                              int fuelSurchargePercent) {
++            this.fuelSurchargePercent = fuelSurchargePercent;
+             this.code = code;
+             this.baseCents = baseCents;
+             this.perKgCents = perKgCents;
+@@ -183,7 +186,8 @@ public final class Replicas {
+         public long price(int weightGrams, int zone) {
+             long kg = Math.max(1, (weightGrams + 999) / 1000);
+             long cents = baseCents + perKgCents * kg;
+-            return zone == 1 ? cents : cents * zone2Permille / 1000;
++            long zoned = zone == 1 ? cents : cents * zone2Permille / 1000;
++            return zoned * (100 + fuelSurchargePercent) / 100;
+         }
+ 
+         public int etaDays(int zone) {

@@ -1,0 +1,42 @@
+== dm-cart.log (64681 bytes)
+    
+    Picked up JAVA_TOOL_OPTIONS: -Dlog4j2.formatMsgNoLookups=true
+== dm-catalog.log (186 bytes)
+    Picked up JAVA_TOOL_OPTIONS: -Dlog4j2.formatMsgNoLookups=true
+    Picked up JAVA_TOOL_OPTIONS: -Dlog4j2.formatMsgNoLookups=true
+== dm-checkout.log (12144 bytes)
+    2026-12-24T23:12:17.528-06:00  WARN 38932 --- [dm-checkout] [0.1-9108-exec-3] d.shopcore.dm.checkout.CheckoutService   : compensation or follow-up step failed: dm-notification is unavailable
+    Picked up JAVA_TOOL_OPTIONS: -Dlog4j2.formatMsgNoLookups=true
+== dm-customer.log (186 bytes)
+    Picked up JAVA_TOOL_OPTIONS: -Dlog4j2.formatMsgNoLookups=true
+    Picked up JAVA_TOOL_OPTIONS: -Dlog4j2.formatMsgNoLookups=true
+== dm-database.log (3004 bytes)
+    2026-12-25T00:55:29.322-06:00  INFO 38544 --- [dm-database] [           main] d.s.dm.database.DatabaseApplication      : Started DatabaseApplication in 18.456 seconds (process running for 20.052)
+    2026-12-25T00:55:35.220-06:00  INFO 38544 --- [dm-database] [           main] dev.shopcore.dm.database.DemoData        : seeded 1000 customers, 300 products, 900 variants, 2572 stock rows
+== dm-fraud.log (186 bytes)
+    Picked up JAVA_TOOL_OPTIONS: -Dlog4j2.formatMsgNoLookups=true
+    Picked up JAVA_TOOL_OPTIONS: -Dlog4j2.formatMsgNoLookups=true
+== dm-inventory.log (22598 bytes)
+    Picked up JAVA_TOOL_OPTIONS: -Dlog4j2.formatMsgNoLookups=true
+    Picked up JAVA_TOOL_OPTIONS: -Dlog4j2.formatMsgNoLookups=true
+== dm-notification.log (1744821 bytes)
+    Picked up JAVA_TOOL_OPTIONS: -Dlog4j2.formatMsgNoLookups=true
+    Picked up JAVA_TOOL_OPTIONS: -Dlog4j2.formatMsgNoLookups=true
+== dm-order.log (186 bytes)
+    Picked up JAVA_TOOL_OPTIONS: -Dlog4j2.formatMsgNoLookups=true
+    Picked up JAVA_TOOL_OPTIONS: -Dlog4j2.formatMsgNoLookups=true
+== dm-payment.log (186 bytes)
+    Picked up JAVA_TOOL_OPTIONS: -Dlog4j2.formatMsgNoLookups=true
+    Picked up JAVA_TOOL_OPTIONS: -Dlog4j2.formatMsgNoLookups=true
+== dm-price.log (186 bytes)
+    Picked up JAVA_TOOL_OPTIONS: -Dlog4j2.formatMsgNoLookups=true
+    Picked up JAVA_TOOL_OPTIONS: -Dlog4j2.formatMsgNoLookups=true
+== dm-promotion.log (3088 bytes)
+    Picked up JAVA_TOOL_OPTIONS: -Dlog4j2.formatMsgNoLookups=true
+    Picked up JAVA_TOOL_OPTIONS: -Dlog4j2.formatMsgNoLookups=true
+== dm-shipping.log (3087 bytes)
+    Picked up JAVA_TOOL_OPTIONS: -Dlog4j2.formatMsgNoLookups=true
+    Picked up JAVA_TOOL_OPTIONS: -Dlog4j2.formatMsgNoLookups=true
+== dm-tax.log (3081 bytes)
+    Picked up JAVA_TOOL_OPTIONS: -Dlog4j2.formatMsgNoLookups=true
+    Picked up JAVA_TOOL_OPTIONS: -Dlog4j2.formatMsgNoLookups=true

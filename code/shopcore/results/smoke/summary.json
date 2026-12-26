@@ -1,0 +1,931 @@
+{
+  "run": 1,
+  "hop_delay_micros": 0,
+  "vcpu_hour_usd": 0.0425,
+  "outcomes": {
+    "monolith": {
+      "label": "Monolith",
+      "processes": 1,
+      "p50_ms": 41.922,
+      "p95_ms": 121.605,
+      "p99_ms": 168.109,
+      "journey_p95_ms": 143.053,
+      "throughput_rps": 96.3,
+      "failed": 10,
+      "journeys": 200,
+      "cpu_ms_per_checkout": 63.487,
+      "usd_per_million_checkouts": 0.75,
+      "heap_mb": 55.3,
+      "remote_calls_per_checkout": 0.0,
+      "events_per_checkout": 0.0,
+      "sync_links": 0,
+      "event_links": 0,
+      "dmc_wasted_ms_per_checkout": 0.0,
+      "blast_radius": 0.0,
+      "drills": {}
+    },
+    "distributed-monolith": {
+      "label": "Distributed monolith",
+      "processes": 14,
+      "p50_ms": 537.344,
+      "p95_ms": 762.348,
+      "p99_ms": 806.168,
+      "journey_p95_ms": 845.274,
+      "throughput_rps": 12.7,
+      "failed": 0,
+      "journeys": 200,
+      "cpu_ms_per_checkout": 500.078,
+      "usd_per_million_checkouts": 5.9,
+      "heap_mb": 969.1,
+      "remote_calls_per_checkout": 33.16,
+      "events_per_checkout": 0.0,
+      "sync_links": 15,
+      "event_links": 0,
+      "dmc_wasted_ms_per_checkout": 169.18,
+      "blast_radius": 0.917,
+      "drills": {
+        "dm-database": {
+          "journeys": 20,
+          "failed": 20,
+          "failed_share": 1.0
+        },
+        "dm-customer": {
+          "journeys": 20,
+          "failed": 20,
+          "failed_share": 1.0
+        },
+        "dm-catalog": {
+          "journeys": 20,
+          "failed": 20,
+          "failed_share": 1.0
+        },
+        "dm-price": {
+          "journeys": 20,
+          "failed": 20,
+          "failed_share": 1.0
+        },
+        "dm-promotion": {
+          "journeys": 20,
+          "failed": 20,
+          "failed_share": 1.0
+        },
+        "dm-tax": {
+          "journeys": 20,
+          "failed": 20,
+          "failed_share": 1.0
+        },
+        "dm-inventory": {
+          "journeys": 20,
+          "failed": 20,
+          "failed_share": 1.0
+        },
+        "dm-order": {
+          "journeys": 20,
+          "failed": 20,
+          "failed_share": 1.0
+        },
+        "dm-payment": {
+          "journeys": 20,
+          "failed": 20,
+          "failed_share": 1.0
+        },
+        "dm-fraud": {
+          "journeys": 20,
+          "failed": 20,
+          "failed_share": 1.0
+        },
+        "dm-shipping": {
+          "journeys": 20,
+          "failed": 20,
+          "failed_share": 1.0
+        },
+        "dm-notification": {
+          "journeys": 20,
+          "failed": 0,
+          "failed_share": 0.0
+        }
+      }
+    },
+    "microservices": {
+      "label": "Microservices",
+      "processes": 8,
+      "p50_ms": 109.286,
+      "p95_ms": 178.127,
+      "p99_ms": 200.162,
+      "journey_p95_ms": 203.672,
+      "throughput_rps": 57.8,
+      "failed": 0,
+      "journeys": 200,
+      "cpu_ms_per_checkout": 178.516,
+      "usd_per_million_checkouts": 2.11,
+      "heap_mb": 381.4,
+      "remote_calls_per_checkout": 2.0,
+      "events_per_checkout": 5.0,
+      "sync_links": 2,
+      "event_links": 4,
+      "dmc_wasted_ms_per_checkout": 16.536,
+      "blast_radius": 0.429,
+      "drills": {
+        "ms-customer": {
+          "journeys": 20,
+          "failed": 0,
+          "failed_share": 0.0
+        },
+        "ms-catalog": {
+          "journeys": 20,
+          "failed": 0,
+          "failed_share": 0.0
+        },
+        "ms-pricing": {
+          "journeys": 20,
+          "failed": 20,
+          "failed_share": 1.0
+        },
+        "ms-inventory": {
+          "journeys": 20,
+          "failed": 20,
+          "failed_share": 1.0
+        },
+        "ms-payment": {
+          "journeys": 20,
+          "failed": 20,
+          "failed_share": 1.0
+        },
+        "ms-fulfilment": {
+          "journeys": 20,
+          "failed": 0,
+          "failed_share": 0.0
+        },
+        "ms-notification": {
+          "journeys": 20,
+          "failed": 0,
+          "failed_share": 0.0
+        }
+      }
+    }
+  },
+  "cuts": [
+    {
+      "arch": "distributed-monolith",
+      "label": 0,
+      "cut": "dm-cart -> dm-catalog",
+      "callee_module": "02-distributed-monolith/catalog-svc",
+      "async": false,
+      "calls_per_checkout": 3.0,
+      "caller_blocked_ms_per_call": 8.137,
+      "callee_self_ms_per_call": 4.298,
+      "E": 0.5282,
+      "S": null,
+      "S_touched": 0,
+      "S_co": 0,
+      "L": 0.35,
+      "surface": {
+        "shared_domain_types": [
+          "catalog.CatalogRepositories",
+          "catalog.Product",
+          "catalog.Variant",
+          "common.Errors",
+          "shared.Dtos"
+        ],
+        "sync_out": [],
+        "sync_in": [
+          "dm-cart",
+          "dm-checkout"
+        ],
+        "event_links": []
+      },
+      "loc": 35,
+      "score": 0.7261,
+      "band": "optimal",
+      "rvx": 0.4665,
+      "weakest": "E"
+    },
+    {
+      "arch": "distributed-monolith",
+      "label": 0,
+      "cut": "dm-cart -> dm-customer",
+      "callee_module": "02-distributed-monolith/customer-svc",
+      "async": false,
+      "calls_per_checkout": 1.0,
+      "caller_blocked_ms_per_call": 7.2833,
+      "callee_self_ms_per_call": 3.4459,
+      "E": 0.4731,
+      "S": null,
+      "S_touched": 0,
+      "S_co": 0,
+      "L": 0.4,
+      "surface": {
+        "shared_domain_types": [
+          "common.Errors",
+          "customer.Address",
+          "customer.Customer",
+          "customer.CustomerRepositories",
+          "shared.Dtos"
+        ],
+        "sync_out": [],
+        "sync_in": [
+          "dm-cart",
+          "dm-checkout",
+          "dm-notification"
+        ],
+        "event_links": []
+      },
+      "loc": 72,
+      "score": 0.691,
+      "band": "at-risk",
+      "rvx": 0.4124,
+      "weakest": "E"
+    },
+    {
+      "arch": "distributed-monolith",
+      "label": 0,
+      "cut": "dm-checkout -> dm-cart",
+      "callee_module": "02-distributed-monolith/cart-svc",
+      "async": false,
+      "calls_per_checkout": 2.0,
+      "caller_blocked_ms_per_call": 7.6388,
+      "callee_self_ms_per_call": 4.0035,
+      "E": 0.5241,
+      "S": null,
+      "S_touched": 0,
+      "S_co": 0,
+      "L": 0.35,
+      "surface": {
+        "shared_domain_types": [
+          "cart.Cart",
+          "common.Errors",
+          "shared.Dtos",
+          "shared.SharedRepositories"
+        ],
+        "sync_out": [
+          "dm-catalog",
+          "dm-customer"
+        ],
+        "sync_in": [
+          "dm-checkout"
+        ],
+        "event_links": []
+      },
+      "loc": 50,
+      "score": 0.7247,
+      "band": "optimal",
+      "rvx": 0.4641,
+      "weakest": "E"
+    },
+    {
+      "arch": "distributed-monolith",
+      "label": 0,
+      "cut": "dm-checkout -> dm-catalog",
+      "callee_module": "02-distributed-monolith/catalog-svc",
+      "async": false,
+      "calls_per_checkout": 3.0,
+      "caller_blocked_ms_per_call": 7.4996,
+      "callee_self_ms_per_call": 4.3513,
+      "E": 0.5802,
+      "S": null,
+      "S_touched": 0,
+      "S_co": 0,
+      "L": 0.35,
+      "surface": {
+        "shared_domain_types": [
+          "catalog.CatalogRepositories",
+          "catalog.Product",
+          "catalog.Variant",
+          "common.Errors",
+          "shared.Dtos"
+        ],
+        "sync_out": [],
+        "sync_in": [
+          "dm-cart",
+          "dm-checkout"
+        ],
+        "event_links": []
+      },
+      "loc": 35,
+      "score": 0.7434,
+      "band": "optimal",
+      "rvx": 0.4946,
+      "weakest": "E"
+    },
+    {
+      "arch": "distributed-monolith",
+      "label": 0,
+      "cut": "dm-checkout -> dm-customer",
+      "callee_module": "02-distributed-monolith/customer-svc",
+      "async": false,
+      "calls_per_checkout": 3.0,
+      "caller_blocked_ms_per_call": 14.1649,
+      "callee_self_ms_per_call": 10.4641,
+      "E": 0.7387,
+      "S": null,
+      "S_touched": 0,
+      "S_co": 0,
+      "L": 0.4,
+      "surface": {
+        "shared_domain_types": [
+          "common.Errors",
+          "customer.Address",
+          "customer.Customer",
+          "customer.CustomerRepositories",
+          "shared.Dtos"
+        ],
+        "sync_out": [],
+        "sync_in": [
+          "dm-cart",
+          "dm-checkout",
+          "dm-notification"
+        ],
+        "event_links": []
+      },
+      "loc": 72,
+      "score": 0.7796,
+      "band": "optimal",
+      "rvx": 0.545,
+      "weakest": "L"
+    },
+    {
+      "arch": "distributed-monolith",
+      "label": 0,
+      "cut": "dm-checkout -> dm-inventory",
+      "callee_module": "02-distributed-monolith/inventory-svc",
+      "async": false,
+      "calls_per_checkout": 3.0,
+      "caller_blocked_ms_per_call": 30.1279,
+      "callee_self_ms_per_call": 25.7023,
+      "E": 0.8531,
+      "S": null,
+      "S_touched": 0,
+      "S_co": 0,
+      "L": 0.25,
+      "surface": {
+        "shared_domain_types": [
+          "common.Errors",
+          "inventory.InventoryModel",
+          "inventory.InventoryRepositories",
+          "shared.Dtos"
+        ],
+        "sync_out": [],
+        "sync_in": [
+          "dm-checkout"
+        ],
+        "event_links": []
+      },
+      "loc": 93,
+      "score": 0.8677,
+      "band": "optimal",
+      "rvx": 0.6578,
+      "weakest": "L"
+    },
+    {
+      "arch": "distributed-monolith",
+      "label": 0,
+      "cut": "dm-checkout -> dm-notification",
+      "callee_module": "02-distributed-monolith/notification-svc",
+      "async": false,
+      "calls_per_checkout": 1.0,
+      "caller_blocked_ms_per_call": 34.6998,
+      "callee_self_ms_per_call": 21.0357,
+      "E": 0.6062,
+      "S": null,
+      "S_touched": 0,
+      "S_co": 0,
+      "L": 0.2,
+      "surface": {
+        "shared_domain_types": [
+          "shared.Dtos",
+          "shared.SharedRepositories"
+        ],
+        "sync_out": [
+          "dm-customer"
+        ],
+        "sync_in": [
+          "dm-checkout"
+        ],
+        "event_links": []
+      },
+      "loc": 36,
+      "score": 0.8021,
+      "band": "optimal",
+      "rvx": 0.5933,
+      "weakest": "E"
+    },
+    {
+      "arch": "distributed-monolith",
+      "label": 0,
+      "cut": "dm-checkout -> dm-order",
+      "callee_module": "02-distributed-monolith/order-svc",
+      "async": false,
+      "calls_per_checkout": 2.0,
+      "caller_blocked_ms_per_call": 28.3641,
+      "callee_self_ms_per_call": 24.0268,
+      "E": 0.8471,
+      "S": null,
+      "S_touched": 0,
+      "S_co": 0,
+      "L": 0.25,
+      "surface": {
+        "shared_domain_types": [
+          "common.Errors",
+          "ordering.Order",
+          "shared.Dtos",
+          "shared.SharedRepositories"
+        ],
+        "sync_out": [],
+        "sync_in": [
+          "dm-checkout"
+        ],
+        "event_links": []
+      },
+      "loc": 87,
+      "score": 0.8657,
+      "band": "optimal",
+      "rvx": 0.6559,
+      "weakest": "L"
+    },
+    {
+      "arch": "distributed-monolith",
+      "label": 0,
+      "cut": "dm-checkout -> dm-payment",
+      "callee_module": "02-distributed-monolith/payment-svc",
+      "async": false,
+      "calls_per_checkout": 1.0,
+      "caller_blocked_ms_per_call": 54.2008,
+      "callee_self_ms_per_call": 23.4327,
+      "E": 0.4323,
+      "S": null,
+      "S_touched": 0,
+      "S_co": 0,
+      "L": 0.3,
+      "surface": {
+        "shared_domain_types": [
+          "common.Errors",
+          "payment.Payment",
+          "shared.Dtos",
+          "shared.SharedRepositories"
+        ],
+        "sync_out": [
+          "dm-fraud"
+        ],
+        "sync_in": [
+          "dm-checkout"
+        ],
+        "event_links": []
+      },
+      "loc": 51,
+      "score": 0.7108,
+      "band": "optimal",
+      "rvx": 0.4315,
+      "weakest": "E"
+    },
+    {
+      "arch": "distributed-monolith",
+      "label": 0,
+      "cut": "dm-checkout -> dm-price",
+      "callee_module": "02-distributed-monolith/price-svc",
+      "async": false,
+      "calls_per_checkout": 3.0,
+      "caller_blocked_ms_per_call": 6.9121,
+      "callee_self_ms_per_call": 3.7283,
+      "E": 0.5394,
+      "S": null,
+      "S_touched": 0,
+      "S_co": 0,
+      "L": 0.2,
+      "surface": {
+        "shared_domain_types": [
+          "common.Errors",
+          "pricing.PricingRepositories",
+          "shared.Dtos"
+        ],
+        "sync_out": [],
+        "sync_in": [
+          "dm-checkout"
+        ],
+        "event_links": []
+      },
+      "loc": 21,
+      "score": 0.7798,
+      "band": "optimal",
+      "rvx": 0.5591,
+      "weakest": "E"
+    },
+    {
+      "arch": "distributed-monolith",
+      "label": 0,
+      "cut": "dm-checkout -> dm-promotion",
+      "callee_module": "02-distributed-monolith/promotion-svc",
+      "async": false,
+      "calls_per_checkout": 4.17,
+      "caller_blocked_ms_per_call": 25.7861,
+      "callee_self_ms_per_call": 21.1882,
+      "E": 0.8217,
+      "S": null,
+      "S_touched": 0,
+      "S_co": 0,
+      "L": 0.25,
+      "surface": {
+        "shared_domain_types": [
+          "common.Errors",
+          "pricing.PricingModel",
+          "pricing.PricingRepositories",
+          "shared.Dtos"
+        ],
+        "sync_out": [],
+        "sync_in": [
+          "dm-checkout"
+        ],
+        "event_links": []
+      },
+      "loc": 78,
+      "score": 0.8572,
+      "band": "optimal",
+      "rvx": 0.6476,
+      "weakest": "L"
+    },
+    {
+      "arch": "distributed-monolith",
+      "label": 0,
+      "cut": "dm-checkout -> dm-shipping",
+      "callee_module": "02-distributed-monolith/shipping-svc",
+      "async": false,
+      "calls_per_checkout": 2.0,
+      "caller_blocked_ms_per_call": 25.6495,
+      "callee_self_ms_per_call": 21.2458,
+      "E": 0.8283,
+      "S": null,
+      "S_touched": 0,
+      "S_co": 0,
+      "L": 0.3,
+      "surface": {
+        "shared_domain_types": [
+          "common.Errors",
+          "fulfilment.FulfilmentModel",
+          "ordering.Order",
+          "shared.Dtos",
+          "shared.SharedRepositories"
+        ],
+        "sync_out": [],
+        "sync_in": [
+          "dm-checkout"
+        ],
+        "event_links": []
+      },
+      "loc": 111,
+      "score": 0.8428,
+      "band": "optimal",
+      "rvx": 0.6235,
+      "weakest": "L"
+    },
+    {
+      "arch": "distributed-monolith",
+      "label": 0,
+      "cut": "dm-checkout -> dm-tax",
+      "callee_module": "02-distributed-monolith/tax-svc",
+      "async": false,
+      "calls_per_checkout": 3.0,
+      "caller_blocked_ms_per_call": 8.2324,
+      "callee_self_ms_per_call": 4.4557,
+      "E": 0.5412,
+      "S": null,
+      "S_touched": 0,
+      "S_co": 0,
+      "L": 0.2,
+      "surface": {
+        "shared_domain_types": [
+          "pricing.PricingModel",
+          "pricing.PricingRepositories",
+          "shared.Dtos"
+        ],
+        "sync_out": [],
+        "sync_in": [
+          "dm-checkout"
+        ],
+        "event_links": []
+      },
+      "loc": 22,
+      "score": 0.7804,
+      "band": "optimal",
+      "rvx": 0.5601,
+      "weakest": "E"
+    },
+    {
+      "arch": "distributed-monolith",
+      "label": 0,
+      "cut": "dm-notification -> dm-customer",
+      "callee_module": "02-distributed-monolith/customer-svc",
+      "async": false,
+      "calls_per_checkout": 1.0,
+      "caller_blocked_ms_per_call": 8.4946,
+      "callee_self_ms_per_call": 3.499,
+      "E": 0.4119,
+      "S": null,
+      "S_touched": 0,
+      "S_co": 0,
+      "L": 0.4,
+      "surface": {
+        "shared_domain_types": [
+          "common.Errors",
+          "customer.Address",
+          "customer.Customer",
+          "customer.CustomerRepositories",
+          "shared.Dtos"
+        ],
+        "sync_out": [],
+        "sync_in": [
+          "dm-cart",
+          "dm-checkout",
+          "dm-notification"
+        ],
+        "event_links": []
+      },
+      "loc": 72,
+      "score": 0.6706,
+      "band": "at-risk",
+      "rvx": 0.3728,
+      "weakest": "E"
+    },
+    {
+      "arch": "distributed-monolith",
+      "label": 0,
+      "cut": "dm-payment -> dm-fraud",
+      "callee_module": "02-distributed-monolith/fraud-svc",
+      "async": false,
+      "calls_per_checkout": 1.0,
+      "caller_blocked_ms_per_call": 26.13,
+      "callee_self_ms_per_call": 20.341,
+      "E": 0.7785,
+      "S": null,
+      "S_touched": 0,
+      "S_co": 0,
+      "L": 0.15,
+      "surface": {
+        "shared_domain_types": [
+          "shared.Dtos",
+          "shared.SharedRepositories"
+        ],
+        "sync_out": [],
+        "sync_in": [
+          "dm-payment"
+        ],
+        "event_links": []
+      },
+      "loc": 31,
+      "score": 0.8762,
+      "band": "optimal",
+      "rvx": 0.6987,
+      "weakest": "E"
+    },
+    {
+      "arch": "microservices",
+      "label": 1,
+      "cut": "ms-ordering -> ms-customer",
+      "callee_module": "03-microservices/customer-svc",
+      "async": true,
+      "calls_per_checkout": 1.0,
+      "caller_blocked_ms_per_call": 0.4446,
+      "callee_self_ms_per_call": 10.2387,
+      "E": 1.0,
+      "S": null,
+      "S_touched": 0,
+      "S_co": 0,
+      "L": 0.025,
+      "surface": {
+        "shared_domain_types": [],
+        "sync_out": [],
+        "sync_in": [],
+        "event_links": [
+          "ms-ordering"
+        ]
+      },
+      "loc": 326,
+      "score": 0.9917,
+      "band": "optimal",
+      "rvx": 0.8678,
+      "weakest": "L"
+    },
+    {
+      "arch": "microservices",
+      "label": 1,
+      "cut": "ms-ordering -> ms-fulfilment",
+      "callee_module": "03-microservices/fulfilment-svc",
+      "async": true,
+      "calls_per_checkout": 1.0,
+      "caller_blocked_ms_per_call": 0.0727,
+      "callee_self_ms_per_call": 14.7231,
+      "E": 1.0,
+      "S": null,
+      "S_touched": 0,
+      "S_co": 0,
+      "L": 0.025,
+      "surface": {
+        "shared_domain_types": [],
+        "sync_out": [],
+        "sync_in": [],
+        "event_links": [
+          "ms-ordering"
+        ]
+      },
+      "loc": 300,
+      "score": 0.9917,
+      "band": "optimal",
+      "rvx": 0.8678,
+      "weakest": "L"
+    },
+    {
+      "arch": "microservices",
+      "label": 1,
+      "cut": "ms-ordering -> ms-inventory",
+      "callee_module": "03-microservices/inventory-svc",
+      "async": false,
+      "calls_per_checkout": 1.0,
+      "caller_blocked_ms_per_call": 34.6978,
+      "callee_self_ms_per_call": 26.2449,
+      "E": 0.7564,
+      "S": null,
+      "S_touched": 0,
+      "S_co": 0,
+      "L": 0.05,
+      "surface": {
+        "shared_domain_types": [],
+        "sync_out": [],
+        "sync_in": [
+          "ms-ordering"
+        ],
+        "event_links": []
+      },
+      "loc": 369,
+      "score": 0.9021,
+      "band": "optimal",
+      "rvx": 0.7892,
+      "weakest": "E"
+    },
+    {
+      "arch": "microservices",
+      "label": 1,
+      "cut": "ms-ordering -> ms-notification",
+      "callee_module": "03-microservices/notification-svc",
+      "async": true,
+      "calls_per_checkout": 1.0,
+      "caller_blocked_ms_per_call": 0.0476,
+      "callee_self_ms_per_call": 10.0702,
+      "E": 1.0,
+      "S": null,
+      "S_touched": 0,
+      "S_co": 0,
+      "L": 0.025,
+      "surface": {
+        "shared_domain_types": [],
+        "sync_out": [],
+        "sync_in": [],
+        "event_links": [
+          "ms-ordering"
+        ]
+      },
+      "loc": 202,
+      "score": 0.9917,
+      "band": "optimal",
+      "rvx": 0.8678,
+      "weakest": "L"
+    },
+    {
+      "arch": "microservices",
+      "label": 1,
+      "cut": "ms-ordering -> ms-payment",
+      "callee_module": "03-microservices/payment-svc",
+      "async": false,
+      "calls_per_checkout": 1.0,
+      "caller_blocked_ms_per_call": 29.9549,
+      "callee_self_ms_per_call": 21.8719,
+      "E": 0.7302,
+      "S": null,
+      "S_touched": 0,
+      "S_co": 0,
+      "L": 0.05,
+      "surface": {
+        "shared_domain_types": [],
+        "sync_out": [],
+        "sync_in": [
+          "ms-ordering"
+        ],
+        "event_links": []
+      },
+      "loc": 222,
+      "score": 0.8934,
+      "band": "optimal",
+      "rvx": 0.7821,
+      "weakest": "E"
+    },
+    {
+      "arch": "microservices",
+      "label": 1,
+      "cut": "ms-ordering -> ms-pricing",
+      "callee_module": "03-microservices/pricing-svc",
+      "async": true,
+      "calls_per_checkout": 2.0,
+      "caller_blocked_ms_per_call": 14.8617,
+      "callee_self_ms_per_call": 17.8276,
+      "E": 0.8607,
+      "S": null,
+      "S_touched": 0,
+      "S_co": 0,
+      "L": 0.025,
+      "surface": {
+        "shared_domain_types": [],
+        "sync_out": [],
+        "sync_in": [],
+        "event_links": [
+          "ms-ordering"
+        ]
+      },
+      "loc": 438,
+      "score": 0.9452,
+      "band": "optimal",
+      "rvx": 0.8458,
+      "weakest": "E"
+    }
+  ],
+  "changesets": [],
+  "s_available": false,
+  "auc": {
+    "deployment score": 1.0,
+    "RVx (diagnostic)": 1.0,
+    "E only": 0.8777777777777778,
+    "S only": 0.5,
+    "1-L only": 1.0,
+    "baseline: -calls per checkout": 0.7888888888888889
+  },
+  "checks": [
+    {
+      "id": "H1",
+      "claim": "deployment score ranks every microservices boundary above every distributed-monolith boundary (AUC = 1.0)",
+      "value": 1.0,
+      "pass": true
+    },
+    {
+      "id": "H2",
+      "claim": "diagnostic RVx does the same (AUC = 1.0)",
+      "value": 1.0,
+      "pass": true
+    },
+    {
+      "id": "H3",
+      "claim": "no distributed-monolith boundary is banded optimal; no microservices boundary is banded distributed-monolith",
+      "value": {
+        "dm_bands": [
+          "at-risk",
+          "optimal"
+        ],
+        "ms_bands": [
+          "optimal"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "id": "H4",
+      "claim": "the distributed monolith is worse than the microservices on p95, CPU per checkout, blast radius and wasted wait",
+      "value": {
+        "p95_ms": [
+          762.348,
+          178.127
+        ],
+        "cpu_ms_per_checkout": [
+          500.078,
+          178.516
+        ],
+        "blast_radius": [
+          0.917,
+          0.429
+        ],
+        "dmc_wasted_ms_per_checkout": [
+          169.18,
+          16.536
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "H5",
+      "claim": "the deployment score separates the groups at least as well as counting calls per checkout",
+      "value": [
+        1.0,
+        0.7888888888888889
+      ],
+      "pass": true
+    }
+  ],
+  "derived": {
+    "p95_dm_over_ms": 4.28,
+    "p95_dm_over_mono": 6.27,
+    "p95_ms_over_mono": 1.46,
+    "cpu_dm_over_ms": 2.8,
+    "cpu_dm_over_mono": 7.88,
+    "tput_ms_over_dm": 4.55,
+    "tput_mono_over_dm": 7.58,
+    "cost_saving_ms_vs_dm_pct": 64.2,
+    "dm_cuts": 15,
+    "ms_cuts": 6,
+    "dm_score_max": 0.8762,
+    "ms_score_min": 0.8934
+  }
+}

@@ -1,0 +1,414 @@
+{
+  "arch": "distributed-monolith",
+  "run": 1,
+  "hop_delay_micros": 0,
+  "startup_s": 279.1,
+  "load": {
+    "journeys": 600,
+    "ok": 591,
+    "failed": 9,
+    "status_counts": {
+      "201": 591,
+      "502": 2,
+      "503": 7
+    },
+    "wall_s": 75.823,
+    "checkouts_per_s": 7.8,
+    "checkout_p50_ms": 1135.546,
+    "checkout_p95_ms": 3666.002,
+    "checkout_p99_ms": 4578.883,
+    "checkout_mean_ms": 1573.113,
+    "journey_p50_ms": 1207.198,
+    "journey_p95_ms": 3808.892,
+    "mode": "open",
+    "rate_per_s": 8.0,
+    "late_p95_ms": 11.339
+  },
+  "metrics": {
+    "dm-database": {
+      "service": "dm-database",
+      "inbound": {},
+      "outbound": {},
+      "cpuNanos": 33343750000,
+      "heapUsedBytes": 110012984
+    },
+    "dm-customer": {
+      "service": "dm-customer",
+      "inbound": {
+        "dm-cart": {
+          "count": 600,
+          "nanos": 2406192300,
+          "failures": 0,
+          "selfNanos": 2406192300
+        },
+        "dm-checkout": {
+          "count": 1791,
+          "nanos": 51597414400,
+          "failures": 0,
+          "selfNanos": 51597414400
+        },
+        "dm-notification": {
+          "count": 591,
+          "nanos": 2398366500,
+          "failures": 0,
+          "selfNanos": 2398366500
+        }
+      },
+      "outbound": {},
+      "cpuNanos": 21281250000,
+      "heapUsedBytes": 86581160
+    },
+    "dm-catalog": {
+      "service": "dm-catalog",
+      "inbound": {
+        "dm-cart": {
+          "count": 1800,
+          "nanos": 8335298000,
+          "failures": 0,
+          "selfNanos": 8335298000
+        },
+        "dm-checkout": {
+          "count": 1800,
+          "nanos": 8334056100,
+          "failures": 0,
+          "selfNanos": 8334056100
+        }
+      },
+      "outbound": {},
+      "cpuNanos": 29875000000,
+      "heapUsedBytes": 78159256
+    },
+    "dm-price": {
+      "service": "dm-price",
+      "inbound": {
+        "dm-checkout": {
+          "count": 1800,
+          "nanos": 6768347000,
+          "failures": 0,
+          "selfNanos": 6768347000
+        }
+      },
+      "outbound": {},
+      "cpuNanos": 10515625000,
+      "heapUsedBytes": 45894792
+    },
+    "dm-promotion": {
+      "service": "dm-promotion",
+      "inbound": {
+        "dm-checkout": {
+          "count": 2512,
+          "nanos": 176200610400,
+          "failures": 0,
+          "selfNanos": 176200610400
+        }
+      },
+      "outbound": {},
+      "cpuNanos": 19671875000,
+      "heapUsedBytes": 93095584
+    },
+    "dm-tax": {
+      "service": "dm-tax",
+      "inbound": {
+        "dm-checkout": {
+          "count": 1800,
+          "nanos": 8997179800,
+          "failures": 0,
+          "selfNanos": 8997179800
+        }
+      },
+      "outbound": {},
+      "cpuNanos": 13203125000,
+      "heapUsedBytes": 63963336
+    },
+    "dm-inventory": {
+      "service": "dm-inventory",
+      "inbound": {
+        "dm-checkout": {
+          "count": 1809,
+          "nanos": 144187810900,
+          "failures": 0,
+          "selfNanos": 144187810900
+        }
+      },
+      "outbound": {},
+      "cpuNanos": 31484375000,
+      "heapUsedBytes": 66759824
+    },
+    "dm-cart": {
+      "service": "dm-cart",
+      "inbound": {
+        "external": {
+          "count": 2400,
+          "nanos": 45746357900,
+          "failures": 0,
+          "selfNanos": 18769184000
+        },
+        "dm-checkout": {
+          "count": 1191,
+          "nanos": 5092784100,
+          "failures": 0,
+          "selfNanos": 5092784100
+        }
+      },
+      "outbound": {
+        "dm-catalog": {
+          "count": 1800,
+          "nanos": 21265871000,
+          "failures": 0,
+          "async": false
+        },
+        "dm-customer": {
+          "count": 600,
+          "nanos": 5711302900,
+          "failures": 0,
+          "async": false
+        }
+      },
+      "cpuNanos": 44687500000,
+      "heapUsedBytes": 40440288
+    },
+    "dm-order": {
+      "service": "dm-order",
+      "inbound": {
+        "dm-checkout": {
+          "count": 1182,
+          "nanos": 88641008400,
+          "failures": 0,
+          "selfNanos": 88641008400
+        }
+      },
+      "outbound": {},
+      "cpuNanos": 13796875000,
+      "heapUsedBytes": 82750960
+    },
+    "dm-payment": {
+      "service": "dm-payment",
+      "inbound": {
+        "dm-checkout": {
+          "count": 600,
+          "nanos": 145443972900,
+          "failures": 8,
+          "selfNanos": 80803473500
+        }
+      },
+      "outbound": {
+        "dm-fraud": {
+          "count": 600,
+          "nanos": 64640499400,
+          "failures": 8,
+          "async": false
+        }
+      },
+      "cpuNanos": 10796875000,
+      "heapUsedBytes": 77915472
+    },
+    "dm-fraud": {
+      "service": "dm-fraud",
+      "inbound": {
+        "dm-payment": {
+          "count": 600,
+          "nanos": 32316599100,
+          "failures": 0,
+          "selfNanos": 32316599100
+        }
+      },
+      "outbound": {},
+      "cpuNanos": 6031250000,
+      "heapUsedBytes": 57756152
+    },
+    "dm-shipping": {
+      "service": "dm-shipping",
+      "inbound": {
+        "dm-checkout": {
+          "count": 1191,
+          "nanos": 85554745700,
+          "failures": 0,
+          "selfNanos": 85554745700
+        }
+      },
+      "outbound": {},
+      "cpuNanos": 13843750000,
+      "heapUsedBytes": 71742520
+    },
+    "dm-notification": {
+      "service": "dm-notification",
+      "inbound": {
+        "dm-checkout": {
+          "count": 591,
+          "nanos": 53902561000,
+          "failures": 0,
+          "selfNanos": 46031195600
+        }
+      },
+      "outbound": {
+        "dm-customer": {
+          "count": 591,
+          "nanos": 7871365400,
+          "failures": 0,
+          "async": false
+        }
+      },
+      "cpuNanos": 13281250000,
+      "heapUsedBytes": 66371984
+    },
+    "dm-checkout": {
+      "service": "dm-checkout",
+      "inbound": {
+        "external": {
+          "count": 600,
+          "nanos": 954154561900,
+          "failures": 9,
+          "selfNanos": 28220732700
+        }
+      },
+      "outbound": {
+        "dm-catalog": {
+          "count": 1800,
+          "nanos": 21245179400,
+          "failures": 0,
+          "async": false
+        },
+        "dm-order": {
+          "count": 1182,
+          "nanos": 98978072700,
+          "failures": 0,
+          "async": false
+        },
+        "dm-cart": {
+          "count": 1191,
+          "nanos": 13220840400,
+          "failures": 0,
+          "async": false
+        },
+        "dm-price": {
+          "count": 1800,
+          "nanos": 15338735600,
+          "failures": 0,
+          "async": false
+        },
+        "dm-promotion": {
+          "count": 2512,
+          "nanos": 194846284600,
+          "failures": 0,
+          "async": false
+        },
+        "dm-inventory": {
+          "count": 1809,
+          "nanos": 164433155900,
+          "failures": 0,
+          "async": false
+        },
+        "dm-customer": {
+          "count": 1791,
+          "nanos": 62113548000,
+          "failures": 0,
+          "async": false
+        },
+        "dm-payment": {
+          "count": 600,
+          "nanos": 154474332500,
+          "failures": 9,
+          "async": false
+        },
+        "dm-notification": {
+          "count": 591,
+          "nanos": 87326442200,
+          "failures": 0,
+          "async": false
+        },
+        "dm-tax": {
+          "count": 1800,
+          "nanos": 18280691400,
+          "failures": 0,
+          "async": false
+        },
+        "dm-shipping": {
+          "count": 1191,
+          "nanos": 95676546500,
+          "failures": 0,
+          "async": false
+        }
+      },
+      "cpuNanos": 42750000000,
+      "heapUsedBytes": 83621728
+    }
+  },
+  "drills": {},
+  "services": [
+    {
+      "name": "dm-database",
+      "jar": "02-distributed-monolith/database/target/dm-database.jar",
+      "port": 9100
+    },
+    {
+      "name": "dm-customer",
+      "jar": "02-distributed-monolith/customer-svc/target/dm-customer.jar",
+      "port": 9101
+    },
+    {
+      "name": "dm-catalog",
+      "jar": "02-distributed-monolith/catalog-svc/target/dm-catalog.jar",
+      "port": 9102
+    },
+    {
+      "name": "dm-price",
+      "jar": "02-distributed-monolith/price-svc/target/dm-price.jar",
+      "port": 9103
+    },
+    {
+      "name": "dm-promotion",
+      "jar": "02-distributed-monolith/promotion-svc/target/dm-promotion.jar",
+      "port": 9104
+    },
+    {
+      "name": "dm-tax",
+      "jar": "02-distributed-monolith/tax-svc/target/dm-tax.jar",
+      "port": 9105
+    },
+    {
+      "name": "dm-inventory",
+      "jar": "02-distributed-monolith/inventory-svc/target/dm-inventory.jar",
+      "port": 9106
+    },
+    {
+      "name": "dm-cart",
+      "jar": "02-distributed-monolith/cart-svc/target/dm-cart.jar",
+      "port": 9107
+    },
+    {
+      "name": "dm-order",
+      "jar": "02-distributed-monolith/order-svc/target/dm-order.jar",
+      "port": 9109
+    },
+    {
+      "name": "dm-payment",
+      "jar": "02-distributed-monolith/payment-svc/target/dm-payment.jar",
+      "port": 9110
+    },
+    {
+      "name": "dm-fraud",
+      "jar": "02-distributed-monolith/fraud-svc/target/dm-fraud.jar",
+      "port": 9111
+    },
+    {
+      "name": "dm-shipping",
+      "jar": "02-distributed-monolith/shipping-svc/target/dm-shipping.jar",
+      "port": 9112
+    },
+    {
+      "name": "dm-notification",
+      "jar": "02-distributed-monolith/notification-svc/target/dm-notification.jar",
+      "port": 9113
+    },
+    {
+      "name": "dm-checkout",
+      "jar": "02-distributed-monolith/checkout-svc/target/dm-checkout.jar",
+      "port": 9108
+    }
+  ],
+  "entry": "dm-checkout",
+  "infra": [
+    "dm-database"
+  ],
+  "recorded_at": "2026-12-25T13:37:14"
+}

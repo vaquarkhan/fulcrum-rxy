@@ -1,0 +1,266 @@
+===== line 333
+Hypothesized
+(H4)
+W = N t_total (1-E) is an
+identity over measured E
+(C11, C12); the causal
+cost-saving is an
+intervention designed but
+not run
+Sec 18.5, 12.1
+=== PAGE 7 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index7
+# Claim Tier Evidence Where
+C14 All three RVx
+signals are
+construct-valid on
+a real AWS
+deployment, and a
+fused composite is
+===== line 822
+that matches team structure while ignoring that the boundary triples tail latency. The paradox
+lives in the interaction of the three layers, which is precisely why a single score must fuse all three.
+3.3 A minimal formal statement of the paradox
+To make the paradox precise rather than anecdotal, consider a single business transaction that
+requires k units of domain work. In the monolith, the transaction cost is approximately the sum of
+the k work units plus a negligible in-process dispatch cost. Split along a boundary that the call
+chain crosses m times per transaction, the cost becomes the same k work units plus m times a
+per-crossing overhead o (serialization, transmission, deserialization, and remote scheduling), plus
+the tail-latency inflation from m independent remote latencies whose maximum, not whose mean,
+governs the request. The split is justified only if the benefits it buys (independent deployability,
+isolation, independent scaling) exceed the added cost m times o plus the tail inflation and the
+coordination cost of the retained coupling. The distributed monolith is exactly the region where
+the split multiplies o by a large m while the retained coupling means the promised benefits are not
+realized: the transaction pays the distribution tax and receives no independence in return. The
+three RVx components are chosen to observe the three terms of this inequality: Kinetic Efficiency
+observes the overhead fraction m times o relative to total time, Semantic Distinctness observes
+whether independence was actually gained, and Cognitive Load observes whether the human cost of
+the split is bearable. This is why a single-layer metric cannot see the paradox: each layer sees only
+===== line 959
+together with its neighbors, which is the signature of hidden coupling. S is measured from version
+history.
+Cognitive Load, denoted L.Let complexity be a normalized aggregate of static measures for the
+service, such as cyclomatic complexity, module count, and public surface area, and let capacity be
+the maintaining team’s normalized capacity. Then
+L = clamp( complexity / capacity , 0, 1 )
+L approaches 1 when the boundary demands more than the team can carry and approaches 0
+when it is comfortably maintainable. L operationalizes Conway’s Law by making team capacity a
+first-class term. L is measured from static analysis and a team-capacity input.
+5.3 The composite score
+The three components combine multiplicatively in the numerator, so that a near-zero on efficiency
+or distinctness pulls the whole score down, and cognitive load sits in the denominator, so that rising
+maintenance burden reduces the score. Two exponents weight efficiency and load, and a stability
+constant prevents division by zero for highly decoupled services.
+RVx_raw = ( E^beta * S ) / ( L^alpha + epsilon )
+The multiplicative form is a deliberate design choice rather than a convenience. A good boundary
+must be acceptable on all three dimensions at once, so a catastrophic value on any single dimension
+should dominate the result. An additive form would mask this by averaging a disastrous dimension
+===== line 966
+when it is comfortably maintainable. L operationalizes Conway’s Law by making team capacity a
+first-class term. L is measured from static analysis and a team-capacity input.
+5.3 The composite score
+The three components combine multiplicatively in the numerator, so that a near-zero on efficiency
+or distinctness pulls the whole score down, and cognitive load sits in the denominator, so that rising
+maintenance burden reduces the score. Two exponents weight efficiency and load, and a stability
+constant prevents division by zero for highly decoupled services.
+RVx_raw = ( E^beta * S ) / ( L^alpha + epsilon )
+The multiplicative form is a deliberate design choice rather than a convenience. A good boundary
+must be acceptable on all three dimensions at once, so a catastrophic value on any single dimension
+should dominate the result. An additive form would mask this by averaging a disastrous dimension
+against two healthy ones, which is precisely the error that produces distributed monoliths that look
+fine on average. The exponents beta and alpha let a domain profile express how strongly efficiency
+and cognitive load matter relative to distinctness, and the additive-versus-multiplicative choice is
+=== PAGE 21 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index21
+itself tested in the ablation described in Section 12, so the functional form is falsifiable rather than
+assumed.
+===== line 1133
+Below 0.4 Distributed monolith Refactor: merge, re-cut, or make
+the interaction asynchronous
+Table 2. RVx interpretation bands. The bands themselves are calibrated per profile in the same
+procedure that fits the exponents.
+The default cut points at 0.4 and 0.7 are, like the exponents, informed priors rather than empirically
+calibrated constants, and they should be read as a starting partition of the normalized (0, 1) scale
+into thirds skewed toward caution: a score comfortably in the top third is treated as healthy,
+the middle band is a review zone where at least one component is soft, and the bottom band
+marks a boundary whose components multiply down to a distributed-monolith signature. Until a
+corpus is labeled, these numbers are conventions for consistent reporting, not validated decision
+thresholds; Section 12.5 fits them on a training split and reports them on a held-out split so that
+=== PAGE 25 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index25
+any organization can recalibrate against its own labeled outcomes. The framework’s diagnostic
+value, decomposing a low score into its weakest component, does not depend on the exact cut points
+and survives recalibration.
+A distinguishing feature is that RVx is diagnostic, not just evaluative. Because the score is a
+composite of three named components, a low score points at its cause. A boundary that is distinct
+===== line 1328
+(1 + x) for the normalizer, with beta > 0, alpha > 0, epsilon > 0, and E, S, L in the closed unit
+interval, so RVx = g(f(E, S, L)).
+Proposition 1 (Boundedness).For all admissible inputs, RVx lies in the half-open interval [0,
+g(1/epsilon)). The lower end, 0, is attained exactly in the degenerate case E = 0 or S = 0; away from
+that case RVx is strictly positive. The upper end, g(1/epsilon), is approached but never reached, in
+the limit E, S to 1 and L to 0. We state the interval as [0, g(1/epsilon)) rather than the looser (0, 1)
+precisely because the endpoints are meaningful: the score can equal zero, and it cannot reach one.
+Argument.f is a ratio of a non-negative numerator and a strictly positive denominator (the
+denominator is at least epsilon > 0), so f >= 0, and f = 0 exactly when E = 0 or S = 0. The
+normalizer g maps the non-negative reals monotonically onto the interval [0, 1), with g(0) = 0
+and g(x) to 1 as x grows without bound. Because the numerator Eˆbeta * S is at most 1 and the
+denominator is at least epsilon, f is at most 1/epsilon, hence RVx is at most g(1/epsilon) < 1. With
+epsilon = 0.1 this ceiling is g(10) = 10/11, approximately 0.909, which is the numeric cap quoted in
+Section 5.4. The open lower end follows because g is strictly positive for positive argument; RVx
+reaches 0 only in the degenerate case E = 0 or S = 0, which the pipeline reports as a measurement
+rather than a score.
+Proposition 2 (Monotonicity).RVx is strictly increasing in E and in S and strictly decreasing
+in L, on the interior of the unit cube.
+===== line 1342
+reaches 0 only in the degenerate case E = 0 or S = 0, which the pipeline reports as a measurement
+rather than a score.
+Proposition 2 (Monotonicity).RVx is strictly increasing in E and in S and strictly decreasing
+in L, on the interior of the unit cube.
+Argument.g is strictly increasing, so the direction of each partial derivative of RVx matches that of
+f. The partial of f with respect to E is beta * Eˆ(beta-1) * S / (Lˆalpha + epsilon) > 0 for E, S >
+0. The partial with respect to S is Eˆbeta / (Lˆalpha + epsilon) > 0 for E > 0. The partial with
+respect to L is negative, equal to minus alpha * Eˆbeta * S * Lˆ(alpha-1) / (Lˆalpha + epsilon)ˆ2,
+which is < 0 for E, S, L > 0; the leading minus sign arises from differentiating 1/(Lˆalpha + epsilon).
+Hence RVx rises with efficiency and distinctness and falls with load, which is the qualitative behavior
+Table 3 exhibits numerically. Monotonicity is the minimal sanity property a governance metric must
+have: improving a real dimension must never lower the score.
+=== PAGE 30 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index30
+Proposition 3 (Soft weakest-link collapse).For fixed positive S and L, RVx to 0 as E to 0,
+and for fixed positive E and L, RVx to 0 as S to 0. No finite value of the other two components can
+hold the score up when one numerator component vanishes.
+Argument.As E to 0, Eˆbeta to 0 (beta > 0), so the numerator to 0 while the denominator stays at
+===== line 1354
+=== PAGE 30 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index30
+Proposition 3 (Soft weakest-link collapse).For fixed positive S and L, RVx to 0 as E to 0,
+and for fixed positive E and L, RVx to 0 as S to 0. No finite value of the other two components can
+hold the score up when one numerator component vanishes.
+Argument.As E to 0, Eˆbeta to 0 (beta > 0), so the numerator to 0 while the denominator stays at
+least epsilon, hence f to 0 and RVx to 0; symmetrically for S. This is the weakest-link property that
+motivates the multiplicative form: a boundary that is catastrophic on efficiency or distinctness scores
+near zero regardless of how good it is elsewhere, which is exactly the behavior an additive mean fails
+to provide. We call it soft rather than hard because, away from the zero limit, a strong component
+partially compensates for a weak one through the product, which matches the practitioner intuition
+that a slightly chatty but otherwise excellent boundary is not as bad as one that is chatty and
+coupled and overloaded at once. Whether the soft product or a hard minimum better predicts
+outcomes is not settled by this argument; it is an ablation in Section 12.3.
+Remark (the collapse is asymmetric, and this is deliberate).The weakest-link collapse of
+Proposition 3 holds for E and S, the two numerator factors, but not for L. As L to 1 the denominator
+grows only to 1 + epsilon, so for good E and S the score does not fall to the monolith band but
+floors at g((Eˆbeta * S)/(1 + epsilon)); with E = S = 0.9 that floor is 0.419 at the extreme L = 1.0,
+===== line 1399
+is qualified accordingly in Section 3: its collapse clause is exact for the runtime and evolutionary
+dimensions and is enforced for cognitive load by the governance gate rather than by the score.
+Proposition 4 (Exponent identifiability).After the monotonic normalization g, only the ratios
+=== PAGE 31 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index31
+beta : gamma : alpha of the three exponents affect the ranking of boundaries; one exponent may be
+fixed without loss of generality, and we fix gamma = 1.
+Argument.Ranking is preserved under any strictly monotonic transform, so the ranking induced by
+RVx is the ranking induced by f, and equivalently by log f = betalog E + gammalog S - log(Lˆalpha
++ epsilon). Consider the pure-power idealization in which epsilon is negligible relative to Lˆalpha,
+so log f approximately equals betalog E + gammalog S - alpha*log L. Scaling all three exponents by
+a common positive factor c multiplies log f by c, a strictly monotonic transform that leaves every
+pairwise ranking unchanged. Hence the scale of the exponent vector is unidentifiable from ranking
+alone, and only the two ratios beta/gamma and alpha/gamma carry ordering information. Fixing
+gamma = 1 removes the redundant degree of freedom and expresses beta and alpha as multiples
+of the distinctness weight. Two honesty points must accompany this. First, the scale-invariance
+is exact only in the pure-power idealization with epsilon = 0; with a real epsilon > 0 the additive
+term breaks the clean scaling and a uniform rescaling of the exponents by a factor c does induce
+===== line 1428
+the choice in Section 5.3 to omit a visible exponent on S, and it should be read as “one exponent is
+redundant,” not “the exponents are free.”
+Proposition 5 (Ceiling from the stability constant).The denominator’s additive epsilon
+imposes a finite upper bound on f of (Eˆbeta * S)/epsilon, and therefore caps RVx below 1 even in
+the zero-load limit, so a vanishing cognitive load cannot drive the score to the top of the scale.
+Argument.As L to 0, Lˆalpha to 0, so the denominator to epsilon and f to (Eˆbeta * S)/epsilon,
+which is finite. Without the additive epsilon the denominator would approach 0 and f would diverge,
+mapping every low-load boundary to the top of the scale regardless of its efficiency and distinctness.
+The epsilon term therefore does double duty: it guarantees the denominator is bounded away from
+zero (numerical safety) and it prevents low load from dominating the score (semantic safety). The
+size of epsilon sets how much a low-load boundary is rewarded, which is why it is a profile-visible
+default rather than a hidden constant. One clarification prevents epsilon from being misread as a
+mere floor: at the default 0.1 it is not negligible across the operating range but an active term. At
+L = 0.5, Lˆ0.8 is about 0.574 and epsilon is about 15 percent of the denominator; at L = 0.3 it is
+about 22 percent. Epsilon therefore softens the load penalty at low-to-moderate load throughout
+the band, not only in the L to 0 limit, which is intended (it keeps a lightly-loaded boundary from
+being over-rewarded) but means epsilon is a genuine shape parameter and must be reported and
+calibrated as one, not treated as an inert guard.
+===== line 1444
+being over-rewarded) but means epsilon is a genuine shape parameter and must be reported and
+calibrated as one, not treated as an inert guard.
+Proposition 6 (Scale invariance of the ranking to the normalizer choice).Replacing g(x)
+= x/(1+x) with any other strictly increasing squashing function h: [0, infinity) to [0, 1) leaves the
+ranking of boundaries unchanged and moves only the numeric location of the band edges.
+=== PAGE 32 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index32
+Argument.Ranking depends only on f, and any strictly increasing h composed with f induces the
+same order as g composed with f. The band edges are defined on the normalized scale, so a different
+h relocates them, which is why the edges are calibrated per profile (Section 5.5) rather than asserted
+as universal constants. This proposition answers the objection that the specific choice of normalizer
+is arbitrary: it is arbitrary for ranking, which is the point, and its only calibrated consequence is
+absorbed into the band edges. We state it as a proposition despite its being elementary, a direct
+consequence of the definition of rank order, because it is the precise answer to a real and recurring
+objection about the normalizer; it is included for explicitness, not to claim depth, and a reader
+should treat it as a stated assumption made checkable rather than as a substantive result.
+Proposition 7 (Degradation to a structural metric).If the capacity input is held at a
+fixed profile constant, then L reduces to a monotonic function of normalized complexity alone, and
+===== line 1458
+objection about the normalizer; it is included for explicitness, not to claim depth, and a reader
+should treat it as a stated assumption made checkable rather than as a substantive result.
+Proposition 7 (Degradation to a structural metric).If the capacity input is held at a
+fixed profile constant, then L reduces to a monotonic function of normalized complexity alone, and
+RVx reduces to a structural-plus-runtime-plus-history metric that makes no Conway’s-Law claim.
+The reduction is continuous: RVx does not jump when capacity is fixed, it simply stops carrying
+sociotechnical information.
+Argument.With capacity fixed at a constant, L = clamp(complexity/constant, 0, 1) is a monotone
+rescaling of complexity, so every property above holds with L reinterpreted as a complexity term.
+Nothing in f distinguishes a real capacity input from a constant one except the meaning of L, so
+the score is continuous across the two regimes. This is stated as a proposition because it is the
+formal basis for the honesty rule (N10, N16) that a run using constant capacity must be reported as
+structural rather than sociotechnical: the math does not break, but the interpretation narrows, and
+the framework requires that narrowing to be disclosed.
+6.1 What these propositions do and do not establish
+The propositions establish that the functional form is well behaved: bounded, monotone in the right
+directions, weakest-link in the limit, free of a redundant exponent, capped against low-load inflation,
+and stable in ranking to the normalizer. They do not establish that RVx measures boundary quality,
+===== line 2111
+On whether the Distributed-Monolith Cost needs its own benchmark.It largely does not,
+and it is worth stating why so the scope is not overestimated. The measurable core of DMC, the
+wasted transaction-time W = N * t_total * (1 - E), is an arithmetic identity over quantities already
+measured from traces, so it requires no benchmark to be valid; claims C11 and C12 already establish
+that E, and therefore W, is computable on real systems, and a benchmark that “W predicts overhead
+time” would be tautological because W is the overhead time. What genuinely needs empirical work
+is the step from wasted time to money and incidents, and that is not a new study: the monetary
+and reliability content of DMC is exactly the cloud-cost and incident-rate arm of H2. The only
+addition DMC motivates beyond H2 is the intervention design H4, which upgrades the cost claim
+from observational correlation to a measured before-and-after saving. In short, no separate cost
+benchmark is required; H2 covers the correlational claim and H4 specifies the stronger causal test,
+and both are designed here rather than run.
+12.2 Corpus
+The unit is a boundary, not a service. The target corpus is drawn from three sources: the author’s
+and collaborators’ own systems, anonymized client systems where permitted, and open-source
+projects with a documented refactoring history that provides natural labels (a boundary that was
+later merged or re-cut is a labeled negative). For each boundary the study captures the three
+component inputs (traces, version history, source, and an external capacity figure) and the outcome
+===== line 3150
+=== PAGE 72 ===
+Fulcrum: Governed Microservice Granularity with the RVx Index72
+18.5 The Distributed-Monolith Cost as a single figure, with a measurable core
+The three taxes are more useful to a decision maker as one number per boundary. We define the
+Distributed-Monolith Cost (DMC) of a boundary over a period as the sum of the three taxes,
+DMC = tax_compute + tax_coord + tax_reliability.
+DMC exists to price exactly the failure Khan’s Law names: it is near zero for a healthy boundary
+and grows as any RVx dimension falls, and, like the score itself, it is typically dominated by the single
+weakest dimension, so the largest tax names the same remediation the weakest RVx component
+does. This is the cost side of the law: distribution multiplies value where all three dimensions hold
+and multiplies cost, quantified here as DMC, wherever one fails.
+The important discipline is to separate what is measurable from what needs an assumed price. The
+core of the compute-and-network tax is a wasted-time quantity that requires no cost constant at all
+and is computed from the same traces that already yield Kinetic Efficiency (claims C11, C12):
+W = N * t_total * (1 - E) wasted transaction-time per period (measurable, in second-units)
+W is the total time per period that requests spend crossing the boundary rather than doing useful
+work. It is a real, measurable figure today on any traced system, and it is the honest headline the
+Fulcrum report can emit without any financial assumption: “this boundary wastes W request-seconds

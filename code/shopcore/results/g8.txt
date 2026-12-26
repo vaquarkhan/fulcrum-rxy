@@ -1,0 +1,9 @@
+A source that does not exist renders its tokens as "(pending)". A missing KEY in an existing
+TOKEN = re.compile(r"\{\{(local|hop|aws)\.([^}|]+)(?:\|([^}]+))?\}\}")
+def lookup(data, path):
+for part in path.split("."):
+def render(v, fmt):
+return "PASS" if v else "FAIL"
+def main() -> int:
+def sub(m):
+return "(pending)"

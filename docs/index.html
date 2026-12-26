@@ -21,10 +21,11 @@
   /* nav */
   nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
       border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;flex-wrap:wrap;gap:8px;padding-top:8px;padding-bottom:8px}
   .brand{font-weight:800;font-size:18px;color:var(--blue);letter-spacing:.2px}
   .brand span{color:var(--ink)}
-  .navlinks a{margin-left:20px;font-size:14px;font-weight:600;color:var(--muted)}
+  .navlinks{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px 14px}
+  .navlinks a{font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap}
   .navlinks a:hover{color:var(--blue);text-decoration:none}
   .navlinks .cta{background:var(--blue);color:#fff;padding:8px 14px;border-radius:8px}
   .topbar{background:#1c2333;color:#e6ecfa;font-size:13px}
@@ -107,6 +108,9 @@
   <div class="navlinks">
     <a href="#signals">The metric</a>
     <a href="#lab">Simulations</a>
+    <a href="tutorials.html">Tutorials</a>
+    <a href="deck.html">Deck</a>
+    <a href="shopcore/">ShopCore</a>
     <a href="#khan">Khan family</a>
     <a href="https://github.com/vaquarkhan/fulcrum-rxy" target="_blank" rel="noopener noreferrer">GitHub</a>
     <a class="cta" href="calculator.html">Open calculator</a>
@@ -123,6 +127,9 @@
   <div class="btns">
     <a class="btn-primary" href="calculator.html">&#9654; Try the live calculator</a>
     <a class="btn-ghost" href="lab.html">&#9654; Run simulations</a>
+    <a class="btn-ghost" href="tutorials.html">&#9654; Open tutorials</a>
+    <a class="btn-ghost" href="deck.html">&#9654; View the deck</a>
+    <a class="btn-ghost" href="shopcore/">&#9654; ShopCore proof</a>
     <a class="btn-ghost" href="https://github.com/vaquarkhan/fulcrum-rxy" target="_blank" rel="noopener noreferrer">View code on GitHub</a>
     <a class="btn-ghost" href="#paper">Read the paper</a>
   </div>
@@ -316,6 +323,9 @@
   <p class="lead"><b>Fulcrum: Quantitative, Governed Granularity for Microservice Boundaries with the RVx Index.</b>
     Viquar Khan, 2026. ORCID 0009-0008-3592-4162.</p>
   <p class="lead"><a href="https://zenodo.org/records/23284522" target="_blank" rel="noopener noreferrer">Read the paper on Zenodo</a> &nbsp; - &nbsp;
+    <a href="tutorials.html">Tutorials</a> &nbsp; - &nbsp;
+    <a href="deck.html">Research deck</a> &nbsp; - &nbsp;
+    <a href="shopcore/">ShopCore proof</a> &nbsp; - &nbsp;
     <a href="https://github.com/vaquarkhan/fulcrum-rxy" target="_blank" rel="noopener noreferrer">Code &amp; reproduction on GitHub</a> &nbsp; - &nbsp;
     <a href="https://github.com/vaquarkhan/fulcrum-rxy/blob/main/PRACTITIONER-GUIDANCE.md" target="_blank" rel="noopener noreferrer">Practitioner one-pager</a></p>
   <p class="lead" style="margin-top:8px"><b>Provenance.</b> This is the rigorous research treatment of ideas
@@ -332,6 +342,8 @@
   Code under Apache-2.0; documentation and figures under CC BY 4.0.
   &nbsp; - &nbsp; <a href="https://github.com/vaquarkhan/fulcrum-rxy" target="_blank" rel="noopener noreferrer">GitHub</a>
   &nbsp; - &nbsp; <a href="https://github.com/vaquarkhan/microservices-recipes-a-free-gitbook" target="_blank" rel="noopener noreferrer">Microservices Recipes (free book)</a>
+  &nbsp; - &nbsp; <a href="tutorials.html">Tutorials</a>
+  &nbsp; - &nbsp; <a href="deck.html">Deck</a>
   &nbsp; - &nbsp; <a href="calculator.html">Calculator</a>
   &nbsp; - &nbsp; <a href="https://orcid.org/0009-0008-3592-4162" target="_blank" rel="noopener noreferrer">ORCID</a>
 </div></footer>

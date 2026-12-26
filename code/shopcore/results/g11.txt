@@ -1,0 +1,7 @@
+The distributed monolith had checkout p95 latency of **1840 ms**,
+5. **Fulcrum told the two apart from measurements alone, almost perfectly.** E from timing, S from
+**Why H1 and H2 failed.** The two best distributed-monolith boundaries, checkout to inventory and checkout to order, scored up to
+**Performance.** The distributed monolith's p95 was **3.9x** that of
+**Cost.** On CPU alone, the microservices build cost
+**With a modelled network hop.** Loopback makes network calls look nearly free, so I reran with
+5. **Share** the anonymised table (boundary, E, S, L, plus p95, error rate, cost, deployment

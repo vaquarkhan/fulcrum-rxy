@@ -1,0 +1,365 @@
+Independent Researcher. ORCID: 0009-0008-3592-4162. Corresponding author: vaquar.khan@gmail.com.
+Manuscript: FINAL, hardened research edition (proof-of-rigor build). Status: FINAL for review.
+• Specified.The RVx Index, the Saga Complexity Score, the KM3 maturity model, the Fulcrum
+independent outcomes (Kinetic Efficiency versus latency, Cognitive Load versus cost, Semantic
+attributes this to a floor-bound Semantic Distinctness measurement and treats additive as
+contribution, and that the confirmatory evidence is future work with a written protocol anyone can
+Abstract
+and Cognitive Load, a static measure of maintenance complexity normalized against team capacity,
+its structural properties (boundedness, monotonicity, soft weakest-link behavior, and exponent
+law, Khan’s Law of Service Granularity: a service boundary is only as valuable as its weakest
+orchestration, and we define KM3, an organizational maturity model that applies RVx at portfolio
+over-tooled agents suffer a documented collapse in tool-selection accuracy: RVx-A reinterprets
+Kinetic Efficiency as token-and-latency efficiency, Semantic Distinctness as tool distinctness, and
+Cognitive Load as the tool surface normalized against the model’s attention budget. This extension
+an organic-production-validated empirical study. It contributes the metric, its proved structural
+and are explicitly labeled as hypotheses not yet tested on organically grown, labeled production
+coupling, cognitive load, Conway’s Law, saga pattern, architecture governance, sociotechnical
+alternatives, is a hypothesis with a written test, not a result. If the reader accepts only the minimal
+claim and rejects every empirical hypothesis until the study is run, the paper has still made its
+contribution: a well-posed instrument and a falsifiable protocol.
+hypothesis for a result. “Proved” means a pen-and-paper derivation from definitions (Section 6), not a
+machine-checked proof. “Demonstrated (controlled)” means shown in code on synthetic or calibrated
+models (Appendix D), which establishes mechanism, not production validity. “Hypothesized” means
+Proved Propositions 1 to 7 Sec 6
+Demonstrated
+Hypothesized
+C8 RVx-A predicts
+Hypothesized Calibrated-model
+Hypothesized Contingent on C6;
+carries a deliberately split “Mixed” tier because its two halves have different evidential status: the
+wasted-time core is a measured identity (demonstrated), while the causal cost saving is an unrun
+hypothesis (H4). The split is precision, not hedging: it prevents the measurable half from lending
+The honest summary of this ledger: the form is proved, the mechanism is demonstrated in code, the
+composite’s robustness across domains is demonstrated on a non-circular simulation, E measurability
+is confirmed on real traces, and the production and live-agent claims remain hypotheses with written,
+not measurable. The result is what this paper calls the Granularity Paradox: the same practices that
+1.3 Contributions
+This paper makes the following contributions.
+1. We formalize the Granularity Paradox and articulate why purely structural or purely runtime
+named, citable law, Khan’s Law of Service Granularity: a boundary is only as valuable as its
+2. We define the RVx Index, a bounded composite metric that fuses runtime kinetic efficiency,
+history-derived semantic distinctness, and static, team-normalized cognitive load into a single
+soft weakest-link collapse, exponent identifiability, and the ceiling effect of the stability constant
+(Section 9), to organizational scale with the KM3 maturity model (Section 10), and, as a
+tool boundaries with RVx-A (Sections 11.4 to 11.7).
+hypotheses, baselines, statistical tests, outcome measures, and corpus-selection criteria. The
+contribution here is the rigor of the specification, not results: the organic-production study
+The core contribution is narrow on purpose: the RVx Index (Section 5), its properties (Section 6),
+Saga Complexity Score (Section 9), the KM3 maturity model (Section 10), the domain discovery,
+a broken circuit breaker eventually shows as low Kinetic Efficiency through timeout latency, and
+deployment independence is an emergent consequence of high Semantic Distinctness and Kinetic
+strangler fig migration, and the KM3 maturity model. This paper is the rigorous, self-contained
+pain [8]. RVx incorporates this idea as its Semantic Distinctness component, but treats it as one of
+later supported empirically as the mirroring hypothesis [2], which implies that boundaries and team
+cognitive load as the primary constraint on how much a team should own, and by classifying team
+cognitive load in as its third component so that a boundary which is efficient and distinct but too
+microservice ownership and cross-service git contribution [62], and follow-on work introduces
+sociotechnical pressure RVx folds into Cognitive Load is measurable from artifacts teams already
+cross-service contribution coupling are only weakly correlated [63] is external support for the central
+cognitive load into a single bounded, calibrated, boundary-level score that also closes the loop
+the individual signals, nor the general idea of a composite score, as new. The contribution is
+Organizational design Team cognitive load Social Team and
+The primitives RVx uses are individually well known, so the contribution must be defended as a
+to align them on one key is itself part of the contribution. Second, the composition matters: a
+mesh is both a natural data source for Kinetic Efficiency and a natural actuator for the Fulcrum
+(Kinetic Efficiency), S (Semantic Distinctness), and L (Cognitive Load), each normalized to the unit
+3. The Granularity Paradox
+The Granularity Paradox is the observation that decomposition, undertaken to reduce complexity,
+Khan’s Law of Service Granularity.A separately deployed service boundary is
+to the distributed-monolith band when the weakest dimension is Kinetic Efficiency or Semantic
+Distinctness, but not when it is Cognitive Load: because L is a bounded denominator penalty rather
+softer organizational proxy, and the law’s collapse clause is enforced for cognitive load operationally,
+Figure 1: Figure 1: the granularity paradox, monolith versus distributed monolith
+three RVx components are chosen to observe the three terms of this inequality: Kinetic Efficiency
+observes the overhead fraction m times o relative to total time, Semantic Distinctness observes
+whether independence was actually gained, and Cognitive Load observes whether the human cost of
+over-trusts the number, treating an uncalibrated or low-confidence score as a hard verdict and doing
+who is patient can move them. Kinetic Efficiency is the hardest to fake because trace timings come
+Kinetic Efficiency, denoted E.Let t_useful be the time spent performing the service’s own
+Semantic Distinctness, denoted S.Let co_change be the fraction of change sets (commits or
+Cognitive Load, denoted L.Let complexity be a normalized aggregate of static measures for the
+or distinctness pulls the whole score down, and cognitive load sits in the denominator, so that rising
+and cognitive load matter relative to distinctness, and the additive-versus-multiplicative choice is
+objections. The first is why Semantic Distinctness carries no exponent while efficiency and load do.
+The second is the placement of cognitive load in the denominator. A pure weakest-link reading
+below a profile-declared floor value (illustrative defaults: f_deg = 0.5 and, for Semantic Distinctness,
+Khan’s Law that a boundary must be good on every dimension at once; if exactly one signal is
+is the rule the real-AWS result of Section 12.11 exercises: the estate’s Semantic Distinctness was
+The exponents beta and alpha express how strongly efficiency and cognitive load influence the score
+more sharply than a linear term would. Alpha is set slightly below one (0.8) so that cognitive load is
+imposes a ceiling (Proposition 5, Section 6). As cognitive load approaches zero the denominator
+by epsilon rather than growing without limit. This prevents an unusually low cognitive load
+distinctness at their maximum and near-zero cognitive load normalizes to about 0.91, not 1.0. A
+which does not depend on the thresholds: the dominant problems are low kinetic efficiency and low
+Vary cognitive load L
+values). The score rises with efficiency and distinctness and falls as cognitive load increases, and no
+for the SCS
+5 fixed default (SCS
+Semantic Distinctness and Kinetic Efficiency at once: a boundary whose two sides rarely change
+epsilon = 0.1 this ceiling is g(10) = 10/11, approximately 0.909, which is the numeric cap quoted in
+Proposition 3 (Soft weakest-link collapse).For fixed positive S and L, RVx to 0 as E to 0,
+if the production study shows that symmetric L-collapse predicts outcomes better. Khan’s Law
+dimensions and is enforced for cognitive load by the governance gate rather than by the score.
+the zero-load limit, so a vanishing cognitive load cannot drive the score to the top of the scale.
+7.1 Kinetic Efficiency from distributed traces
+still evolve together, that hidden coupling shows up as low Semantic Distinctness, and an over-broad
+or duplicated event contract shows up as Cognitive Load. The consequence for practice is that a
+7.2 Semantic Distinctness from version history
+boundary divided by the number that touched the service at all. Semantic Distinctness is one minus
+Temporal dynamics and the post-split burn-in.Semantic Distinctness is a point-in-time
+7.3 Cognitive Load from static analysis and team capacity
+than accepted as a per-team estimate (N16). Cognitive Load is the clamped ratio of complexity to
+and Cognitive Load is thenL = clamp(complexity / capacity, 0, 1) . Organizations with an
+To keep the complexity term concrete rather than abstract, the reference pipeline computes it from
+Cognitive Load Theory [39] as adapted for teams by Team Topologies [3], but we are careful
+psychological cognitive load. The validated instrument for perceived workload is NASA-TLX [59],
+Similarly, while the four proxies borrow the vocabulary of Sweller’s Cognitive Load Theory [39],
+definition of team cognitive load and no gold-standard instrument for it, and it is contested whether
+• History depth. When version history is short, for example six months, Semantic Distinctness
+• Polyglot and multi-tenant systems. Kinetic Efficiency requires per-language instrumentation
+exists, for example when planning a monolith split (Sections 11.1 and 19.4), Kinetic Efficiency
+while Semantic Distinctness and Cognitive Load can be estimated from the monolith’s own history
+when Cognitive Load is the sole catastrophic dimension (an efficient, distinct boundary owned by
+composite band. This makes the operational behavior consistent with Khan’s Law across all three
+efficiency and distinctness. The gate names cognitive load as the reason and routes to the same
+relieve cognitive load. In automated mode, described in Section 8.3, the controller applies a bounded,
+3. Portfolio governance (KM3).Roll scores up across the organization for leadership to
+Complexity Score (SCS) that turns it into a repeatable decision.
+SCS combines three normalized signals: transaction complexity C, business risk R, and the number
+SCS = C * R * I, 0 <= SCS < 1
+single axis being severe should dominate. Bounding i through I keeps SCS comparable across
+workflows with very different interaction counts, so a threshold on SCS means the same thing for a
+approaches 1 quickly (at i = 5 it is 0.5, at i = 50 it is about 0.91), SCS stops distinguishing
+it means SCS is not a measure of how complex a very large saga is, only of whether a saga has
+The score drives a decision that, in qualitative form, practitioners already make; SCS makes it
+Table 5. The qualitative signals that SCS quantifies. A low SCS favors choreography, a high SCS
+duration processing favors express, low-latency workflows. The SCS cut point is calibrated the
+The honest scope of SCS is narrower than RVx’s: it has fewer components, it is not yet backed
+SCS quantifies a subset of the choreography-versus-orchestration decision, not the whole of it. The
+under orchestration). SCS adds a measurable dimension to what remains a multi-factor judgment;
+SCS and RVx interact. A boundary that splits a complex, high-risk transaction into many syn-
+chronous cross-service interactions will tend to have both a low RVx (low Kinetic Efficiency from
+the interaction overhead) and a high SCS (high interaction count and risk), and the joint reading is
+10. KM3: The Khan Microservice Maturity Model
+RVx scores a boundary. KM3 applies RVx and its siblings at portfolio scale so that leadership can
+Conway’s-Law adherence and the distribution of Cognitive Load across teams. A portfolio
+KM3 is a five-level model, and we scope each level’s actuation deliberately so that the model does
+incident-freeze rule. This keeps KM3 an assessment rather than a marketing ladder.
+monolith-decomposition practice [37]: Semantic Distinctness and Cognitive Load are estimable from
+the monolith’s own history and code today, and Kinetic Efficiency is estimated from a design-time
+The Semantic Distinctness pipeline already computes a co-change graph across the estate, which is
+scores badly, driven by low Kinetic Efficiency: E_AB = 0.30, S_AB = 0.70, L_AB = 0.60, giving
+11.4 The granularity paradox recurs for agent tools and MCP servers (proposed
+reader evaluating the core contribution can skip this section entirely; it is included
+because the same instrument appears to transfer, which is a hypothesis worth stating,
+To be clear about scope, RVx-A addresses only thegranularityof a tool surface, the same value-
+not to a granularity metric. Composing RVx-A with such defenses is possible but is out of scope
+11.5 RVx-A: the three signals reinterpreted for agentic boundaries (proposed)
+We define an agentic variant, RVx-A, that keeps the functional form of Section 5.3 and reinterprets
+• Token-and-Latency Efficiency (E_a)replaces Kinetic Efficiency. To keep it a clean
+• Tool Distinctness (S_a)replaces Semantic Distinctness. It is one minus the fraction of
+• Agent Context Load (L_a)replaces Cognitive Load, and this is the sharpest and most
+observable failure exactly as team cognitive load saturating is. The denominator capacity is
+The composite is the same soft weakest-link form, RVx-A = (E_aˆbeta * S_a) / (L_aˆalpha +
+epsilon), with the same bounded normalization and the same diagnostic property: a low RVx-A
+mirroring hypothesis: the reliability and behavior of an agent mirror the structure of the tool
+a first-class term, RVx-A operationalizes model-tool mirroring by making the model’s attention
+gates a new synchronous call: does adding this tool push the server’s RVx-A below threshold,
+3. KM3-A, an agentic maturity model.Roll RVx-A up across an agent fleet or an MCP
+of KM3.
+success, and test whether RVx-A separates them and predicts accuracy, token cost, and latency
+The honest status of this section matches the rest of the paper: RVx-A is a proposed extension
+model past a threshold, so the extension starts from a documented failure rather than a hypothesized
+from a specified metric to a validated one. The contribution here is the rigor of the specification, not
+12.1 Hypotheses
+on floor-bound-S data, so this hypothesis tests which composition (additive, multiplicative,
+• H4 (cost intervention).For the Distributed-Monolith Cost of Section 18.5, reducing a
+boundary’s wasted transaction-time W by raising Kinetic Efficiency produces a proportional
+contribution of E rather than attribute all savings to it. The pre-registered design therefore
+H2 is the hypothesis that matters most, because it is the one that is not circular: it tests RVx
+On whether the Distributed-Monolith Cost needs its own benchmark.It largely does not,
+and it is worth stating why so the scope is not overestimated. The measurable core of DMC, the
+and reliability content of DMC is exactly the cloud-cost and incident-rate arm of H2. The only
+addition DMC motivates beyond H2 is the intervention design H4, which upgrades the cost claim
+judgment is not framed in the metric’s terms. Second, the definitive hypothesis is H2, correlation
+paper’s claims from hypotheses into results is not code but a real labeled corpus to feed the harness,
+axiomatically. The proved properties in Section 6 (boundedness, monotonicity, weakest-link collapse,
+the more robust; the two settings differ because the benchmark’s Semantic Distinctness signal is
+structural Cognitive Load proxy from function configuration (code size, memory, timeout, layers,
+Kinetic Efficiency was computable from X-Ray for the three boundaries that had tracing enabled.
+real per-boundary numbers. Second, the structural Cognitive Load proxy did not correlate with
+latency-relevant signal is Kinetic Efficiency. Third, and most instructive, the slowest boundaries (the
+Real-deployment measurement of E (controlled testbed).To measure Kinetic Efficiency on
+service measures its own Kinetic Efficiency from real request timing per Section 7.1. Under real load,
+ground truth: the Cognitive Load component ranked the two modules the anti-pattern literature
+bears directly on how the bands should be used. The measured Semantic Distinctness is very low
+different outcome: synchronous hops drive tail latency (the Kinetic Efficiency domain), memory
+and code size drive cost (the Cognitive Load domain), and coupling drives the error rate through a
+shared-contention failure model (the Semantic Distinctness domain). This is what makes it a fair test
+measured for real, and each was scored against outcomes it never observes: Kinetic Efficiency from
+server-side useful-versus-total request time; Semantic Distinctness from version-control co-change
+(the same co-change that set each boundary’s deployed coupling); Cognitive Load from the real
+Kinetic Efficiency versus p95 latency at Spearman -0.52 (SD 0.16), Cognitive Load versus cost
+at +0.64 (SD 0.02), and Semantic Distinctness versus error rate at -0.50 (SD 0.15). The last of
+single signal (0.705 +/- 0.021 versus 0.671 +/- 0.009 for the best single signal, Kinetic Efficiency).
+written for: the estate’s Semantic Distinctness was floor-bound, so the rule selected the additive
+(Section 5.3, Khan’s Law). Second, it motivates repairing the S measurement (intent-unit change
+arithmetic, is the contribution.
+remain the open work of Section 12.1 to 12.8. The net contribution is measurability plus construct
+weakness; efficiency, distinctness, and cognitive load are all healthy, so no action is required beyond
+so Kinetic Efficiency looks high.Hardening.E must be computed over a representative workload
+case where E improved but the user did not.
+Kinetic Efficiency.
+Semantic Distinctness.
+Cognitive Load.
+Honest reporting of threats is part of the contribution, and we follow community expectations for
+Construct validity.Kinetic Efficiency depends on defining useful computation, which requires
+fixes an attribution rule (N7) and reports sensitivity to it. Cognitive Load depends on a team-capacity
+Mapping validity.Semantic Distinctness requires a map from files or modules to services, and in
+(Section 5.3, N23) drops it, and RVx operates as a two-signal instrument over Kinetic Efficiency and
+Cognitive Load for that estate. This is a genuine narrowing of scope, not a graceful equivalence: the
+Value of the runtime signal.The Kinetic Efficiency component is the most expensive to collect,
+Objection 3: Kinetic Efficiency needs runtime data, so RVx cannot guide green-field
+overload. The contribution is the fusion of all three, the bounded normalization, the closed-loop
+RVx is a soft weakest-link, not a hard one (Proposition 3). A product collapses toward zero when
+thin.We concede the components. The contribution is the specific fusion, at the boundary level,
+measures RVx is only hypothesized to predict, so if H2 fails the actuator is steering by
+Objection 22 (new): the Saga Complexity Score and KM3 are bolted on, less rigorous
+PVDM is the honest labeling of what is proved versus hypothesized, the adversarial analysis, the
+core is provable. Fulcrum is an empirical instrument with a proved form; PVDM is a cryptographic
+hypothesis) but not in what is provable.
+what hypothesis H3 tests: the ablation removes each component in turn and reports whether it
+as a soft weakest-link (Proposition 3), not as a claim of independence, and the functional-form
+Objection 26 (new): Semantic Distinctness conflates harmful coupling with benign co-
+1. Compute and network tax.Low Kinetic Efficiency means each transaction spends most of
+its time crossing the boundary rather than doing work. That overhead consumes compute,
+3. Coordination tax.Low Semantic Distinctness means services change together, so every
+as Semantic Distinctness falls. An illustrative monthly coordination tax is
+portfolio view like KM3 that ranks boundaries by score and by traffic is more actionable than an
+The economic model is a hypothesis about direction: as RVx components fall, the three taxes rise.
+18.5 The Distributed-Monolith Cost as a single figure, with a measurable core
+Distributed-Monolith Cost (DMC) of a boundary over a period as the sum of the three taxes,
+DMC = tax_compute + tax_coord + tax_reliability.
+DMC exists to price exactly the failure Khan’s Law names: it is near zero for a healthy boundary
+and multiplies cost, quantified here as DMC, wherever one fails.
+and is computed from the same traces that already yield Kinetic Efficiency (claims C11, C12):
+W is the total time per period that requests spend crossing the boundary rather than doing useful
+directly, which is grounded, and present the monetary DMC as an explicitly illustrative overlay that
+Figure 9. The Distributed-Monolith Cost as a function of Kinetic Efficiency. The solid curve is
+Figure 10: Figure 9: distributed-monolith cost, measurable wasted time and an illustrative dollar
+exactly the consistency that qualitative heuristics fail to provide. The KM3 rollup turns a scattered
+is not an abstract concern; it is a predictor of tail latency, cloud spend, and incidents, and the
+distributed monoliths. Only organizations that want portfolio governance adopt KM3, and only
+feed their outputs into RVx as the Cognitive Load and structural inputs. This composability
+Domain-Driven Design remains the right way toproposeboundaries, but the Granularity Paradox
+low Semantic Distinctness, the change history is evidence that the domain model, not just the
+12.11, predicts a concrete outcome. Kinetic Efficiency asks whether the cut turns in-process calls
+make the interaction asynchronous or to merge it. Semantic Distinctness asks whether the two sides
+reveals or kept whole. Cognitive Load asks whether the owning team can maintain it; complexity
+wide. Until the study runs, the framework’s predictive claims are hypotheses with a test plan, not
+Second, Kinetic Efficiency requires representative workloads, which are easy to obtain for systems
+Eighth, Semantic Distinctness has not been shown to recover discriminative values on a real monorepo
+are designed to recover it, but that recovery is not yet demonstrated on a real monorepo; until it is,
+RVx degrades to a two-signal instrument over Kinetic Efficiency and Cognitive Load for that class
+The framework has boundary conditions, and honesty about them is part of the contribution. It
+• Distributed tracing is absent, so Kinetic Efficiency can be neither measured nor credibly
+•Meaningful version history is unavailable, so Semantic Distinctness cannot be computed.
+• A single team owns the entire system, so cognitive load and Conway’s-law alignment are moot.
+boundary, its evolutionary independence, and the cognitive load it imposes on its owning team. We
+defined the RVx Index as that instrument, proved the structural properties of its functional form,
+topology with the Saga Complexity Score and to organizational scale with the KM3 maturity model,
+the distributed monolith in a new medium; that extension is offered as a motivated hypothesis with
+Primary and authoritative sources supporting the concepts used above. Where a stable DOI exists
+it is given; otherwise a canonical publisher or author URL is used. Exact editions and DOIs should
+2012. https://doi.org/10.1016/j.respol.2011.11.005
+https://doi.org/10.1109/32.295895
+6. T. J. McCabe, “A Complexity Measure,” 1976. https://doi.org/10.1109/TSE.1976.233837
+https://doi.org/10.1109/ICSM.1998.738508
+15. H. Garcia-Molina, K. Salem, “Sagas,” 1987. https://doi.org/10.1145/38713.38742
+2008. https://doi.org/10.1088/1742-5468/2008/10/P10008
+29. N.F.Schneidewind, “MethodologyforValidatingSoftwareMetrics,” 1992. https://doi.org/10.1109/32.135774
+https://doi.org/10.1007/978-3-319-44482-6_12
+34. J. Dean, L. A. Barroso, “The Tail at Scale,” 2013. https://doi.org/10.1145/2408776.2408794
+39. J.Sweller, “CognitiveLoadDuringProblemSolving,” 1988. https://doi.org/10.1207/s15516709cog1202_4
+https://doi.org/10.1109/MS.2018.2141031
+https://doi.org/10.1007/978-3-030-31646-4_5 (preprint https://arxiv.org/abs/1908.04101)
+refactorings for microservices,” 2020. https://doi.org/10.1007/s00450-019-00407-8 (preprint
+study,” 2019. https://doi.org/10.1016/j.jss.2019.01.001
+and Experience, 2021. https://doi.org/10.1002/spe.2848
+https://doi.org/10.1016/S0166-4115(08)62386-9
+based on Cross-service Contribution,” SummerSOC 2023. https://doi.org/10.1007/978-3-031-
+https://doi.org/10.1109/32.4634
+and organizational architectures” (the mirroring hypothesis), Research Policy, 2012.
+https://doi.org/10.1016/j.respol.2011.11.005
+TSE, 1994. https://doi.org/10.1109/32.295895
+6. T.J.McCabe, “AComplexityMeasure,” IEEETSE,1976. https://doi.org/10.1109/TSE.1976.233837
+ICSM 1998. https://doi.org/10.1109/ICSM.1998.738508
+15. H.Garcia-MolinaandK.Salem, “Sagas,” ACMSIGMOD,1987. https://doi.org/10.1145/38713.38742
+large networks” (Louvain), 2008. https://doi.org/10.1088/1742-5468/2008/10/P10008
+5, 1992. https://doi.org/10.1109/32.135774
+to Service Decomposition,” ESOCC 2016. https://doi.org/10.1007/978-3-319-44482-6_12
+https://doi.org/10.1145/2408776.2408794
+Cognitive load and the economics of metric targets
+39. J. Sweller, “Cognitive Load During Problem Solving: Effects on Learning,” Cognitive Science,
+vol. 12, no. 2, pp. 257-285, 1988. The primary source for Cognitive Load Theory adapted in
+Section 7.3. https://doi.org/10.1207/s15516709cog1202_4
+the granularity failures RVx targets. https://doi.org/10.1109/MS.2018.2141031
+https://doi.org/10.1007/978-3-030-31646-4_5 (preprint: https://arxiv.org/abs/1908.04101)
+https://doi.org/10.1007/s00450-019-00407-8 (preprint: https://arxiv.org/abs/1906.01553)
+https://doi.org/10.1016/j.jss.2019.01.001
+Data mesh (KM3 data-integrity dimension and the companion PVDM link)
+the KM3 data-integrity dimension (Section 10) and the connection to verified-write governance.
+(Ch. 12), the strangler fig migration (Ch. 19), and the KM3 maturity model (Ch. 20).
+server is the boundary RVx-A scores. https://modelcontextprotocol.io/specification/2025-06-
+services; used here to compute real Semantic Distinctness and Cognitive Load, where L flagged
+and team-capacity signals and a graded score. https://doi.org/10.1002/spe.2848
+survey. https://doi.org/10.1016/S0166-4115(08)62386-9
+latency telemetry that feeds Kinetic Efficiency and can enforce the routing the Fulcrum
+based on Cross-service Contribution,” Symposium and Summer School on Service-Oriented
+pling from microservice ownership and cross-service git contribution; independent corrob-
+https://doi.org/10.1007/978-3-031-49266-2_30
+one of the metric-validation standards RVx is assessed against. https://doi.org/10.1109/32.4634
+# Kinetic Efficiency from traces (N7 attribution rule, critical-path t_total)
+# Semantic Distinctness from history (N8 intent-unit change sets)
+# Cognitive Load from static analysis and external capacity (N10)
+E Kinetic Efficiency, useful compute
+S Semantic Distinctness, one minus
+L Cognitive Load, complexity over
+SCS Saga Complexity Score, C times R
+RVx-A agentic variant of RVx for MCP or
+defscs(C, R, i_interactions, kappa=5.0):
+released artifact with a software DOI is the first recommended next action (see the companion
+D.3 exp2_agentic.py (RVx-A tool-selection collapse and Adaptive Tool Surfacing)
+print("Spearman(RVx-A, accuracy):", round(spearman(rvx_vals, acc_vals), 3))
+print("Spearman(RVx-A, net value):", round(spearman(rvx_vals, net_vals), 3))
+honest level of novelty. We use five tiers so a reader can weigh the contribution without hunting
+with a stated context, mechanism, and consequence), andnew hypothesis(a proposed law offered
+E.0 The named principle: Khan’s Law of Service Granularity
+Efficiency and Semantic Distinctness, which sit in the numerator, but not for Cognitive Load, which
+The law is the plain-language statement of the soft weakest-link property (D3, Proposition 3): it is
+mirroring hypothesis of Section 11.5, and unlike the core law it is a conjecture that is not yet tested.
+It does not inherit the proved status of Khan’s Law, and it carries the pre-validation status of
+D1. The Granularity Paradox (new operational definition).The phenomenon that
+call into a network call without removing the coupling that made the call necessary. The contribution
+where E is Kinetic Efficiency (useful time over total transaction time), S is Semantic Distinctness
+(one minus co-change fraction), and L is Cognitive Load (complexity over team capacity). The
+together with a normalization that makes thresholds portable and the structural properties proved
+D3. Soft weakest-link boundary scoring (new composition, proved).The use of a
+partially compensates for a weak one (Proposition 3). The contribution is the argument that a
+combination is the confidence-aware fallback when a signal is floor-bound, which is where it proved
+hypothesis C6 (Section 5.8).
+D6. The Saga Complexity Score, SCS (new quantification).A bounded score that turns
+interaction count (SCS = C * R * I, Section 9.1). The contribution is quantifying a decision that
+D7. KM3, the Khan Microservice Maturity Model (new named model).An organizational
+D8. The Distributed-Monolith Cost, DMC (new quantification, measurable core with
+illustrative overlay).A single per-boundary cost figure for the failure Khan’s Law names, defined
+calibrated only after an adopter supplies real cost inputs. DMC grows as any RVx dimension falls
+D10. RVx-A and its three reinterpreted signals (proposed new definitions).An agentic
+D11. The model-tool mirroring hypothesis (proposed new hypothesis).A generalization
+term, RVx-A makes the model’s attention budget a first-class term. Stated as a conjecture to be
+CI and KM3-A, apply D5 and D7 respectively to the agentic domain.
+cited and credited in Section 2. The contribution register above is what remains after those are
+we regard that as a strength, not a caveat: the contribution is a novel, reproducible synthesis of
+proved structural properties and an identifiable exponent space (Section 6); a plain unweighted
+We therefore claim as original contributions the synthesis and its operationalization: D1 through

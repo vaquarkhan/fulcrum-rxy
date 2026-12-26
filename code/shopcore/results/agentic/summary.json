@@ -1,0 +1,34 @@
+{
+ "budget_tokens": 4000,
+ "surfaces": {
+  "bounded": {
+   "tools": 4,
+   "schema_tokens_est": 235,
+   "duplicates": 0,
+   "S_a": 1.0,
+   "L_a_est": 0.05875
+  },
+  "sprawl": {
+   "tools": 24,
+   "schema_tokens_est": 1266,
+   "duplicates": 7,
+   "S_a": 0.7083333333333333,
+   "L_a_est": 0.3165
+  },
+  "noisy": {
+   "tools": 48,
+   "schema_tokens_est": 2308,
+   "duplicates": 14,
+   "S_a": 0.7083333333333333,
+   "L_a_est": 0.577
+  },
+  "adaptive": {
+   "tools": 12,
+   "schema_tokens_est": 590,
+   "duplicates": null,
+   "S_a": 0.41666666666666663,
+   "L_a_est": 0.1475
+  }
+ },
+ "run": null
+}

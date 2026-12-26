@@ -8,9 +8,9 @@ so the Fulcrum signals (E, S, L) can score every service boundary.
 - **The research:** Viquar Khan, *Fulcrum: Quantitative, Governed Granularity for Microservice
   Boundaries with the RVx Index* (https://zenodo.org/records/23284522)
 
-This drop contains the three Java builds, probe library, agentic scripts, article images, and
-Terraform. It does **not** include `harness/`, `tools/`, `results/`, `changesets/`, or `_archive/`.
-Those paths are named in older notes; they are not in this folder.
+This folder contains the three Java builds, probe library, harness, tools, recorded change sets,
+results, agentic scripts, article, deck, and Terraform. The AWS run uses your own CLI profile,
+your own 12-digit account id, and your own region. Never commit real account files.
 
 ## The three builds
 
@@ -23,13 +23,18 @@ Those paths are named in older notes; they are not in this folder.
 Spring Boot 3.5.9, Java 21 and in-memory H2 everywhere. Every build exposes the same shopper API
 (`/carts`, `/checkout`, `/orders`). Each build folder has a README explaining why it is what it is.
 
-## Build the three services
+## Run it yourself (about 45 minutes on a laptop)
 
-You need Java 21 and Maven 3.9. Docker and a database are not needed. Each process binds to
-`127.0.0.1` and uses in-memory H2 with an empty password.
+You need Java 21, Maven 3.9 and Python 3.10+. Docker and a database are not needed. Each process
+binds to `127.0.0.1` and uses in-memory H2 with an empty password.
 
 ```powershell
-mvn package
+mvn package                                   # build + test all 27 modules
+python harness/run_experiment.py              # start each build, drive 2,000 journeys, drill failures
+python harness/analyze.py                     # E, S, L, scores, cost, checks -> results/RESULTS.md
+python harness/charts.py                      # graphs -> article/img/local-*.svg
+python tools/changeset.py verify              # the 7 recorded feature changes replay exactly
+python tools/publish_pages.py --site ../../docs --folder shopcore
 ```
 
 The AWS run in `aws/` uses Terraform. Copy `aws/terraform/envs/dev/terraform.tfvars.example` to
@@ -44,10 +49,14 @@ checksums and holds no account data.
 |---|---|
 | `00-probe/` | timing library linked into every process (measures E) |
 | `01-monolith/`, `02-distributed-monolith/`, `03-microservices/` | the three builds |
-| `changes/00-base/` | baseline snapshot used by the change history |
+| `changesets/F01..F07.patch` | the 7 feature changes as real diffs, the source of S |
+| `changes/00-base/`, `changes/F01-*/` ... | one folder per change: a complete Maven project at that point |
+| `harness/` | load driver, analysis, charts (Python standard library) |
+| `tools/` | build, split, feature edits, recording, verification, Pages publisher |
+| `deck/` | the research deck as HTML slides and a PDF |
 | `agentic/` | optional Bedrock/scripted agent harness (profile and region come from the CLI) |
 | `aws/` | Terraform modules and environment for the AWS run |
-| `article/` | the article and its images |
+| `results/`, `article/` | generated results, the article and its images |
 
 ## How the split was made
 
@@ -90,7 +99,7 @@ real history and real traffic. See the article's limits section.
 
 - Paper: [Fulcrum: Quantitative, Governed Granularity for Microservice Boundaries with the RVx Index](https://zenodo.org/records/23284522)
 - Free book, *Microservices Recipes: The Architect's Field Guide*: [read online](https://vaquarkhan.github.io/microservices-recipes-a-free-gitbook/), [source on GitHub](https://github.com/vaquarkhan/microservices-recipes-a-free-gitbook)
-- Code, calculator and lab: [fulcrum-rxy](https://github.com/vaquarkhan/fulcrum-rxy), [calculator](https://vaquarkhan.github.io/fulcrum-rxy/calculator.html), [lab](https://vaquarkhan.github.io/fulcrum-rxy/lab.html)
+- Code, calculator and lab: [fulcrum-rxy](https://github.com/vaquarkhan/fulcrum-rxy), [tutorials](https://vaquarkhan.github.io/fulcrum-rxy/tutorials.html), [deck](https://vaquarkhan.github.io/fulcrum-rxy/deck.html), [calculator](https://vaquarkhan.github.io/fulcrum-rxy/calculator.html), [lab](https://vaquarkhan.github.io/fulcrum-rxy/lab.html)
 
 ---
 

@@ -1,0 +1,182 @@
+﻿snapshot of 01-monolith, 02-distributed-monolith, 03-microservices -> _work\base
+--- F01-gift-message
+applied F01-gift-message: A shopper can add a gift message (up to 140 characters) printed on the packing slip. (20 edits in 11 files)
+build exit=0
+wrote changesets\F01-gift-message.patch touching 11 file(s):
+    01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/checkout/CheckoutController.java
+    01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/checkout/CheckoutService.java
+    01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/ordering/Order.java
+    02-distributed-monolith/checkout-svc/src/main/java/dev/shopcore/dm/checkout/CheckoutApplication.java
+    02-distributed-monolith/checkout-svc/src/main/java/dev/shopcore/dm/checkout/CheckoutService.java
+    02-distributed-monolith/order-svc/src/main/java/dev/shopcore/dm/order/OrderApplication.java
+    02-distributed-monolith/platform-common/src/main/java/dev/shopcore/platform/ordering/Order.java
+    02-distributed-monolith/platform-common/src/main/java/dev/shopcore/platform/shared/Dtos.java
+    03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/api/OrderingController.java
+    03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/app/CheckoutService.java
+    03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/domain/Order.java
+snapshot of 01-monolith, 02-distributed-monolith, 03-microservices -> _work\base
+RECORD_DONE
+
+--- F02-tax-holiday
+applied F02-tax-holiday: A region can run a sales-tax holiday: the rate is 0 between two dates. (9 edits in 6 files)
+build exit=0
+wrote changesets\F02-tax-holiday.patch touching 6 file(s):
+    01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/pricing/PricingModel.java
+    01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/pricing/PricingService.java
+    02-distributed-monolith/platform-common/src/main/java/dev/shopcore/platform/pricing/PricingModel.java
+    02-distributed-monolith/tax-svc/src/main/java/dev/shopcore/dm/tax/TaxApplication.java
+    03-microservices/pricing-svc/src/main/java/dev/shopcore/ms/pricing/app/PricingService.java
+    03-microservices/pricing-svc/src/main/java/dev/shopcore/ms/pricing/domain/PricingModel.java
+snapshot of 01-monolith, 02-distributed-monolith, 03-microservices -> _work\base
+RECORD_DONE
+
+--- F03-fuel-surcharge
+applied F03-fuel-surcharge: Carriers add a fuel surcharge (7%) to every shipment price. (15 edits in 6 files)
+build exit=0
+wrote changesets\F03-fuel-surcharge.patch touching 6 file(s):
+    01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/fulfilment/FulfilmentModel.java
+    02-distributed-monolith/platform-common/src/main/java/dev/shopcore/platform/fulfilment/FulfilmentModel.java
+    03-microservices/fulfilment-svc/src/main/java/dev/shopcore/ms/fulfilment/app/FulfilmentService.java
+    03-microservices/fulfilment-svc/src/main/java/dev/shopcore/ms/fulfilment/domain/FulfilmentModel.java
+    03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/app/ReplicaService.java
+    03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/domain/Replicas.java
+snapshot of 01-monolith, 02-distributed-monolith, 03-microservices -> _work\base
+RECORD_DONE
+
+--- F04-gold-free-shipping
+applied F04-gold-free-shipping: GOLD-tier customers get free shipping. (7 edits in 4 files)
+build exit=0
+wrote changesets\F04-gold-free-shipping.patch touching 4 file(s):
+    01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/checkout/CheckoutService.java
+    02-distributed-monolith/checkout-svc/src/main/java/dev/shopcore/dm/checkout/CheckoutService.java
+    03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/app/CheckoutService.java
+    03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/domain/Replicas.java
+snapshot of 01-monolith, 02-distributed-monolith, 03-microservices -> _work\base
+RECORD_DONE
+
+--- F05-high-value-review
+applied F05-high-value-review: Payments over $1,500 from STANDARD-tier customers are held for manual fraud review. (14 edits in 5 files)
+build exit=0
+wrote changesets\F05-high-value-review.patch touching 5 file(s):
+    01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/payment/PaymentService.java
+    02-distributed-monolith/fraud-svc/src/main/java/dev/shopcore/dm/fraud/FraudApplication.java
+    03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/app/CheckoutService.java
+    03-microservices/payment-svc/src/main/java/dev/shopcore/ms/payment/api/PaymentController.java
+    03-microservices/payment-svc/src/main/java/dev/shopcore/ms/payment/app/PaymentService.java
+snapshot of 01-monolith, 02-distributed-monolith, 03-microservices -> _work\base
+RECORD_DONE
+
+--- F06-regional-hold-time
+applied F06-regional-hold-time: Stock holds last 30 minutes in regions served by slower carriers (IL, WA), 15 elsewhere. (6 edits in 3 files)
+build exit=0
+wrote changesets\F06-regional-hold-time.patch touching 3 file(s):
+    01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/inventory/InventoryService.java
+    02-distributed-monolith/inventory-svc/src/main/java/dev/shopcore/dm/inventory/InventoryApplication.java
+    03-microservices/inventory-svc/src/main/java/dev/shopcore/ms/inventory/app/InventoryService.java
+snapshot of 01-monolith, 02-distributed-monolith, 03-microservices -> _work\base
+RECORD_DONE
+
+--- F07-order-tracking
+applied F07-order-tracking: Order details show the carrier tracking number once the order has shipped. (7 edits in 6 files)
+build exit=0
+wrote changesets\F07-order-tracking.patch touching 6 file(s):
+    01-monolith/shopcore-monolith/src/main/java/dev/shopcore/monolith/ordering/OrderController.java
+    02-distributed-monolith/order-svc/src/main/java/dev/shopcore/dm/order/OrderApplication.java
+    03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/api/OrderingController.java
+    03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/app/OrderService.java
+    03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/domain/Order.java
+    03-microservices/ordering-svc/src/main/java/dev/shopcore/ms/ordering/events/OrderingEventHandlers.java
+snapshot of 01-monolith, 02-distributed-monolith, 03-microservices -> _work\base
+RECORD_DONE
+
+ok   reverse-apply F07-order-tracking.patch
+ok   reverse-apply F06-regional-hold-time.patch
+ok   reverse-apply F05-high-value-review.patch
+ok   reverse-apply F04-gold-free-shipping.patch
+ok   reverse-apply F03-fuel-surcharge.patch
+ok   reverse-apply F02-tax-holiday.patch
+ok   reverse-apply F01-gift-message.patch
+ok   forward-apply F01-gift-message.patch
+ok   forward-apply F02-tax-holiday.patch
+ok   forward-apply F03-fuel-surcharge.patch
+ok   forward-apply F04-gold-free-shipping.patch
+ok   forward-apply F05-high-value-review.patch
+ok   forward-apply F06-regional-hold-time.patch
+ok   forward-apply F07-order-tracking.patch
+FAIL tree differs after replay:
+  C:\Users\vaquar\AppData\Local\Temp\fulcrum-cs-n_yv2vzg\01-monolith\shopcore-monolith\src\main\java\dev\shopcore\monolith\pricing\PricingModel.java
+  C:\Users\vaquar\AppData\Local\Temp\fulcrum-cs-n_yv2vzg\01-monolith\shopcore-monolith\src\main\java\dev\shopcore\monolith\pricing\PricingService.java
+  C:\Users\vaquar\AppData\Local\Temp\fulcrum-cs-n_yv2vzg\01-monolith\shopcore-monolith\src\main\java\dev\shopcore\monolith\payment\PaymentService.java
+  C:\Users\vaquar\AppData\Local\Temp\fulcrum-cs-n_yv2vzg\01-monolith\shopcore-monolith\src\main\java\dev\shopcore\monolith\ordering\Order.java
+  C:\Users\vaquar\AppData\Local\Temp\fulcrum-cs-n_yv2vzg\01-monolith\shopcore-monolith\src\main\java\dev\shopcore\monolith\ordering\OrderController.java
+  C:\Users\vaquar\AppData\Local\Temp\fulcrum-cs-n_yv2vzg\01-monolith\shopcore-monolith\src\main\java\dev\shopcore\monolith\inventory\InventoryService.java
+  C:\Users\vaquar\AppData\Local\Temp\fulcrum-cs-n_yv2vzg\01-monolith\shopcore-monolith\src\main\java\dev\shopcore\monolith\fulfilment\FulfilmentModel.java
+  C:\Users\vaquar\AppData\Local\Temp\fulcrum-cs-n_yv2vzg\01-monolith\shopcore-monolith\src\main\java\dev\shopcore\monolith\checkout\CheckoutController.java
+  C:\Users\vaquar\AppData\Local\Temp\fulcrum-cs-n_yv2vzg\01-monolith\shopcore-monolith\src\main\java\dev\shopcore\monolith\checkout\CheckoutService.java
+  C:\Users\vaquar\AppData\Local\Temp\fulcrum-cs-n_yv2vzg\02-distributed-monolith\tax-svc\src\main\java\dev\shopcore\dm\tax\TaxApplication.java
+  C:\Users\vaquar\AppData\Local\Temp\fulcrum-cs-n_yv2vzg\02-distributed-monolith\platform-common\src\main\java\dev\shopcore\platform\shared\Dtos.java
+  C:\Users\vaquar\AppData\Local\Temp\fulcrum-cs-n_yv2vzg\02-distributed-monolith\platform-common\src\main\java\dev\shopcore\platform\pricing\PricingModel.java
+  C:\Users\vaquar\AppData\Local\Temp\fulcrum-cs-n_yv2vzg\02-distributed-monolith\platform-common\src\main\java\dev\shopcore\platform\ordering\Order.java
+  C:\Users\vaquar\AppData\Local\Temp\fulcrum-cs-n_yv2vzg\02-distributed-monolith\platform-common\src\main\java\dev\shopcore\platform\fulfilment\FulfilmentModel.java
+  C:\Users\vaquar\AppData\Local\Temp\fulcrum-cs-n_yv2vzg\02-distributed-monolith\order-svc\src\main\java\dev\shopcore\dm\order\OrderApplication.java
+  C:\Users\vaquar\AppData\Local\Temp\fulcrum-cs-n_yv2vzg\02-distributed-monolith\inventory-svc\src\main\java\dev\shopcore\dm\inventory\InventoryApplication.java
+  C:\Users\vaquar\AppData\Local\Temp\fulcrum-cs-n_yv2vzg\02-distributed-monolith\fraud-svc\src\main\java\dev\shopcore\dm\fraud\FraudApplication.java
+  C:\Users\vaquar\AppData\Local\Temp\fulcrum-cs-n_yv2vzg\02-distributed-monolith\checkout-svc\src\main\java\dev\shopcore\dm\checkout\CheckoutApplication.java
+  C:\Users\vaquar\AppData\Local\Temp\fulcrum-cs-n_yv2vzg\02-distributed-monolith\checkout-svc\src\main\java\dev\shopcore\dm\checkout\CheckoutService.java
+  C:\Users\vaquar\AppData\Local\Temp\fulcrum-cs-n_yv2vzg\03-microservices\pricing-svc\src\main\java\dev\shopcore\ms\pricing\domain\PricingModel.java
+  C:\Users\vaquar\AppData\Local\Temp\fulcrum-cs-n_yv2vzg\03-microservices\pricing-svc\src\main\java\dev\shopcore\ms\pricing\app\PricingService.java
+  C:\Users\vaquar\AppData\Local\Temp\fulcrum-cs-n_yv2vzg\03-microservices\payment-svc\src\main\java\dev\shopcore\ms\payment\app\PaymentService.java
+  C:\Users\vaquar\AppData\Local\Temp\fulcrum-cs-n_yv2vzg\03-microservices\payment-svc\src\main\java\dev\shopcore\ms\payment\api\PaymentController.java
+  C:\Users\vaquar\AppData\Local\Temp\fulcrum-cs-n_yv2vzg\03-microservices\ordering-svc\src\main\java\dev\shopcore\ms\ordering\events\OrderingEventHandlers.java
+  C:\Users\vaquar\AppData\Local\Temp\fulcrum-cs-n_yv2vzg\03-microservices\ordering-svc\src\main\java\dev\shopcore\ms\ordering\domain\Order.java
+  C:\Users\vaquar\AppData\Local\Temp\fulcrum-cs-n_yv2vzg\03-microservices\ordering-svc\src\main\java\dev\shopcore\ms\ordering\domain\Replicas.java
+  C:\Users\vaquar\AppData\Local\Temp\fulcrum-cs-n_yv2vzg\03-microservices\ordering-svc\src\main\java\dev\shopcore\ms\ordering\app\CheckoutService.java
+  C:\Users\vaquar\AppData\Local\Temp\fulcrum-cs-n_yv2vzg\03-microservices\ordering-svc\src\main\java\dev\shopcore\ms\ordering\app\OrderService.java
+  C:\Users\vaquar\AppData\Local\Temp\fulcrum-cs-n_yv2vzg\03-microservices\ordering-svc\src\main\java\dev\shopcore\ms\ordering\app\ReplicaService.java
+  C:\Users\vaquar\AppData\Local\Temp\fulcrum-cs-n_yv2vzg\03-microservices\ordering-svc\src\main\java\dev\shopcore\ms\ordering\api\OrderingController.java
+  C:\Users\vaquar\AppData\Local\Temp\fulcrum-cs-n_yv2vzg\03-microservices\inventory-svc\src\main\java\dev\shopcore\ms\inventory\app\InventoryService.java
+  C:\Users\vaquar\AppData\Local\Temp\fulcrum-cs-n_yv2vzg\03-microservices\fulfilment-svc\src\main\java\dev\shopcore\ms\fulfilment\domain\FulfilmentModel.java
+  C:\Users\vaquar\AppData\Local\Temp\fulcrum-cs-n_yv2vzg\03-microservices\fulfilment-svc\src\main\java\dev\shopcore\ms\fulfilment\app\FulfilmentService.java
+materialized 'base' (0 change set(s) applied) -> C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\00-base\project
+materialized 'F01-gift-message' (1 change set(s) applied) -> C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F01-gift-message\project
+materialized 'F02-tax-holiday' (2 change set(s) applied) -> C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F02-tax-holiday\project
+materialized 'F03-fuel-surcharge' (3 change set(s) applied) -> C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F03-fuel-surcharge\project
+materialized 'F04-gold-free-shipping' (4 change set(s) applied) -> C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F04-gold-free-shipping\project
+materialized 'F05-high-value-review' (5 change set(s) applied) -> C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F05-high-value-review\project
+materialized 'F06-regional-hold-time' (6 change set(s) applied) -> C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F06-regional-hold-time\project
+materialized 'F07-order-tracking' (7 change set(s) applied) -> C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project
+latest change folder matches the live sources: False
+  differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\01-monolith\shopcore-monolith\src\main\java\dev\shopcore\monolith\pricing\PricingModel.java
+  differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\01-monolith\shopcore-monolith\src\main\java\dev\shopcore\monolith\pricing\PricingService.java
+  differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\01-monolith\shopcore-monolith\src\main\java\dev\shopcore\monolith\payment\PaymentService.java
+  differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\01-monolith\shopcore-monolith\src\main\java\dev\shopcore\monolith\ordering\Order.java
+  differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\01-monolith\shopcore-monolith\src\main\java\dev\shopcore\monolith\ordering\OrderController.java
+  differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\01-monolith\shopcore-monolith\src\main\java\dev\shopcore\monolith\inventory\InventoryService.java
+  differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\01-monolith\shopcore-monolith\src\main\java\dev\shopcore\monolith\fulfilment\FulfilmentModel.java
+  differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\01-monolith\shopcore-monolith\src\main\java\dev\shopcore\monolith\checkout\CheckoutController.java
+  differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\01-monolith\shopcore-monolith\src\main\java\dev\shopcore\monolith\checkout\CheckoutService.java
+  differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\02-distributed-monolith\tax-svc\src\main\java\dev\shopcore\dm\tax\TaxApplication.java
+  differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\02-distributed-monolith\platform-common\src\main\java\dev\shopcore\platform\shared\Dtos.java
+  differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\02-distributed-monolith\platform-common\src\main\java\dev\shopcore\platform\pricing\PricingModel.java
+  differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\02-distributed-monolith\platform-common\src\main\java\dev\shopcore\platform\ordering\Order.java
+  differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\02-distributed-monolith\platform-common\src\main\java\dev\shopcore\platform\fulfilment\FulfilmentModel.java
+  differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\02-distributed-monolith\order-svc\src\main\java\dev\shopcore\dm\order\OrderApplication.java
+  differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\02-distributed-monolith\inventory-svc\src\main\java\dev\shopcore\dm\inventory\InventoryApplication.java
+  differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\02-distributed-monolith\fraud-svc\src\main\java\dev\shopcore\dm\fraud\FraudApplication.java
+  differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\02-distributed-monolith\checkout-svc\src\main\java\dev\shopcore\dm\checkout\CheckoutApplication.java
+  differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\02-distributed-monolith\checkout-svc\src\main\java\dev\shopcore\dm\checkout\CheckoutService.java
+  differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\03-microservices\pricing-svc\src\main\java\dev\shopcore\ms\pricing\domain\PricingModel.java
+  differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\03-microservices\pricing-svc\src\main\java\dev\shopcore\ms\pricing\app\PricingService.java
+  differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\03-microservices\payment-svc\src\main\java\dev\shopcore\ms\payment\app\PaymentService.java
+  differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\03-microservices\payment-svc\src\main\java\dev\shopcore\ms\payment\api\PaymentController.java
+  differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\03-microservices\ordering-svc\src\main\java\dev\shopcore\ms\ordering\events\OrderingEventHandlers.java
+  differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\03-microservices\ordering-svc\src\main\java\dev\shopcore\ms\ordering\domain\Order.java
+  differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\03-microservices\ordering-svc\src\main\java\dev\shopcore\ms\ordering\domain\Replicas.java
+  differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\03-microservices\ordering-svc\src\main\java\dev\shopcore\ms\ordering\app\CheckoutService.java
+  differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\03-microservices\ordering-svc\src\main\java\dev\shopcore\ms\ordering\app\OrderService.java
+  differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\03-microservices\ordering-svc\src\main\java\dev\shopcore\ms\ordering\app\ReplicaService.java
+  differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\03-microservices\ordering-svc\src\main\java\dev\shopcore\ms\ordering\api\OrderingController.java
+  differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\03-microservices\inventory-svc\src\main\java\dev\shopcore\ms\inventory\app\InventoryService.java
+  differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\03-microservices\fulfilment-svc\src\main\java\dev\shopcore\ms\fulfilment\domain\FulfilmentModel.java
+  differs: C:\Users\vaquar\Downloads\kafka-trunk\fulcrum\changes\F07-order-tracking\project\03-microservices\fulfilment-svc\src\main\java\dev\shopcore\ms\fulfilment\app\FulfilmentService.java
+ALL_DONE

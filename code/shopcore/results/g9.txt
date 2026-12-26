@@ -1,0 +1,7 @@
+ShopCore has nine bounded contexts: customer, catalog, pricing, inventory, cart, ordering,
+The same nine contexts become eight services (cart and checkout live inside ordering):
+scored **{{local.derived.ms_score_min|.2f}}**. Feature F05 (fraud review for high-value orders)
+| F05 high-value fraud review | fraud rule needs the customer's tier |
+all services. Three of the seven features (F01, F02, F03) had to touch it. In the microservices build most
+rate-card copy, and F05 had to send the customer tier to payment. Fulcrum's S picks this up, and
+those two boundaries have the lowest S in build 03. That is the point of measuring: the "good"

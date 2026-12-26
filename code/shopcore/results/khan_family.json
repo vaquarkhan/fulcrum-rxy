@@ -1,0 +1,382 @@
+{
+ "law": {
+  "name": "Khan's Law of Service Granularity",
+  "where": "Sec 3, App E.0",
+  "claim": "a boundary is only as valuable as its weakest dimension",
+  "test": "take the measured boundary ms-ordering -> ms-inventory and break one signal at a time; check every distributed-monolith boundary's weakest signal against its failure",
+  "numbers": {
+   "measured_score": 0.9469705095224472,
+   "lowE_score": 0.6833333333333335,
+   "noS_score": 0.6136371761891138,
+   "highL_score": 0.6303038428557804,
+   "measured_rvx": 0.8200552687158464,
+   "lowE_rvx": 0.24828724639664412,
+   "noS_rvx": 0.0,
+   "highL_rvx": 0.4417846284697565,
+   "dm_weakest_S": 15,
+   "dm_n": 15
+  },
+  "held": true,
+  "verdict": "illustrated"
+ },
+ "D1": {
+  "name": "The Granularity Paradox",
+  "where": "Sec 3",
+  "claim": "a split that adds m crossings of overhead o without removing coupling costs more and buys no independence",
+  "numbers": {
+   "m_dm": 33.19,
+   "o_dm": 4.12198041578789,
+   "m_ms": 3.0,
+   "o_ms": 8.1043,
+   "mo_dm": 136.80853000000008,
+   "mo_ms": 24.3129,
+   "p50_mono": 31.024,
+   "p50_dm": 1093.048,
+   "p50_ms": 240.912,
+   "s_zero_dm": 12,
+   "n_dm": 15,
+   "deploys_shared_feature": 14,
+   "gap_dm_ms": 1062.024,
+   "share_dm": 0.12881868018048565
+  },
+  "held": true,
+  "verdict": "partly held"
+ },
+ "D2": {
+  "name": "The RVx Index",
+  "where": "Sec 5",
+  "claim": "a bounded, diagnostic composite separates healthy boundaries from distributed monoliths",
+  "numbers": {
+   "auc_score": 0.9809523809523809,
+   "auc_rvx": 0.8285714285714286,
+   "auc_calls": 0.8333333333333334,
+   "auc_E": 0.8857142857142857,
+   "auc_S": 0.8285714285714286,
+   "rules_off_score": 0.6761904761904762,
+   "rules_off_rvx": 0.6285714285714286,
+   "fan_baseline": 0.8666666666666666,
+   "shared_lib_baseline": 1.0
+  },
+  "held": false,
+  "note": "as built the score beat the calls baseline; with the shared-library rules off it did not (falsification check 2)",
+  "verdict": "mixed"
+ },
+ "D3": {
+  "name": "Soft weakest-link boundary scoring (Propositions 1 to 7)",
+  "where": "Sec 6",
+  "claim": "the score is bounded, monotone, collapses at E = 0 or S = 0, is capped, and its ranking ignores the squashing function",
+  "numbers": {
+   "n": 22,
+   "ceiling": 0.9090909090909091,
+   "max_rvx": 0.867843131641412,
+   "p1": true,
+   "p2_checks": 16,
+   "p2_ok": 16,
+   "n_zero_S": 14,
+   "p3": true,
+   "p5_val": 0.867843131641412,
+   "p5_minL": 0.025,
+   "p5_limit": 0.9090909090909091,
+   "p6": true,
+   "p4_pairs": 231,
+   "p4_agree": 230
+  },
+  "held": true,
+  "note": "Prop 4 holds exactly only when epsilon is negligible; with epsilon = 0.1 doubling every exponent kept the order of 230 of 231 boundary pairs, as the paper's own caveat predicts. Prop 7 applies: capacity is constant here.",
+  "verdict": "verified"
+ },
+ "D4": {
+  "name": "Operational definition of a microservice",
+  "where": "Sec 5.8",
+  "claim": "a boundary earns the name when its value clearly exceeds the distributed complexity it adds; otherwise it is a distributed-monolith fragment in function",
+  "numbers": {
+   "dm_fragments": 5,
+   "dm_optimal": 0,
+   "dm_n": 15,
+   "ms_fragments": 0,
+   "ms_optimal": 5,
+   "ms_n": 7,
+   "dm_services": 13,
+   "ms_services": 8
+  },
+  "held": true,
+  "note": "by this definition build 02 has 13 deployables and 0 microservices; build 03 has 8 deployables and no fragments",
+  "verdict": "applied"
+ },
+ "D5": {
+  "name": "The Fulcrum loop",
+  "where": "Sec 8",
+  "applied": true,
+  "claim": "sense, decide, actuate, verify; keep a change only after verify shows it helped",
+  "numbers": {
+   "before_mean": 0.47766983224228443,
+   "after_mean": 0.8751932404417143,
+   "before_optimal": 0,
+   "after_optimal": 5,
+   "after_n": 7,
+   "after_s_zero": 2,
+   "calls_before": 33.19,
+   "calls_after": 3.0
+  },
+  "held": true,
+  "verdict": "applied"
+ },
+ "D6": {
+  "name": "Saga Complexity Score (SCS)",
+  "where": "Sec 9",
+  "applied": true,
+  "claim": "SCS = C x R x I with I = i / (i + 5); high favours an orchestrator, low favours choreography",
+  "numbers": {
+   "i_dm": 33.19,
+   "I_dm": 0.8690756742602775,
+   "i_ms": 3.0,
+   "I_ms": 0.375,
+   "ratio": 2.31753513136074
+  },
+  "held": true,
+  "note": "C and R are team inputs and identical for one checkout in both builds, so only I is measured",
+  "verdict": "partly applied"
+ },
+ "D7": {
+  "name": "KM3: Khan Microservice Maturity Model",
+  "where": "Sec 10",
+  "applied": true,
+  "claim": "roll RVx up across the estate, weighted by traffic, and prioritize the weakest boundaries",
+  "numbers": {
+   "dm_mean": 0.47766983224228443,
+   "dm_tw": 0.4858657916646218,
+   "ms_mean": 0.8751932404417143,
+   "ms_tw": 0.8751932404417143,
+   "dm_first": "dm-checkout -> dm-promotion",
+   "dm_first_score": 0.5611466004647255,
+   "ms_first": "ms-ordering -> ms-payment",
+   "ms_first_score": 0.617185696733115,
+   "level": 2,
+   "priority_rule": "(1 - score) x calls per checkout"
+  },
+  "held": true,
+  "verdict": "applied"
+ },
+ "D8": {
+  "name": "Distributed-Monolith Cost (DMC)",
+  "where": "Sec 18.5",
+  "claim": "W = N x t_total x (1 - E) is near zero for a healthy boundary and grows as E falls; the weakest dimension dominates",
+  "numbers": {
+   "dm_ms": 136.80853000000008,
+   "ms_ms": 24.3129,
+   "dm_h": 380.02369444444463,
+   "ms_h": 67.53583333333333,
+   "measured_dm": 136.826,
+   "measured_ms": 24.313,
+   "usd_dm": 44.850013888888896,
+   "usd_ms": 12.261131944444445
+  },
+  "held": true,
+  "note": "the wasted-time core is an identity over measured E (demonstrated); the causal saving H4 needs an intervention on one live system",
+  "verdict": "computed"
+ },
+ "D9": {
+  "name": "The Khan Microservice Granularity Pattern (Fulcrum)",
+  "where": "App E.1",
+  "applied": true,
+  "claim": "D2 to D8 compose into one method",
+  "numbers": {
+   "parts_applied": [
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "D7",
+    "D8"
+   ]
+  },
+  "held": true,
+  "verdict": "applied"
+ },
+ "D10": {
+  "name": "RVx-A and its reinterpreted signals",
+  "where": "Sec 11.5",
+  "agentic": true,
+  "how": "S_a and L_a computed on four MCP tool surfaces; E_a from the Bedrock run",
+  "numbers": {
+   "bounded": {
+    "tools": 4,
+    "schema_tokens_est": 235,
+    "duplicates": 0,
+    "S_a": 1.0,
+    "L_a_est": 0.05875
+   },
+   "sprawl": {
+    "tools": 24,
+    "schema_tokens_est": 1266,
+    "duplicates": 7,
+    "S_a": 0.7083333333333333,
+    "L_a_est": 0.3165
+   },
+   "noisy": {
+    "tools": 48,
+    "schema_tokens_est": 2308,
+    "duplicates": 14,
+    "S_a": 0.7083333333333333,
+    "L_a_est": 0.577
+   },
+   "adaptive": {
+    "tools": 12,
+    "schema_tokens_est": 590,
+    "duplicates": null,
+    "S_a": 0.41666666666666663,
+    "L_a_est": 0.1475
+   }
+  },
+  "verdict": "computed"
+ },
+ "D11": {
+  "name": "Model-tool mirroring hypothesis",
+  "where": "Sec 11.5",
+  "agentic": true,
+  "how": "same model and tasks on four surfaces; accuracy and cost per surface",
+  "numbers": {
+   "bounded": {
+    "tools": 4,
+    "schema_tokens_est": 235,
+    "duplicates": 0,
+    "S_a": 1.0,
+    "L_a_est": 0.05875
+   },
+   "sprawl": {
+    "tools": 24,
+    "schema_tokens_est": 1266,
+    "duplicates": 7,
+    "S_a": 0.7083333333333333,
+    "L_a_est": 0.3165
+   },
+   "noisy": {
+    "tools": 48,
+    "schema_tokens_est": 2308,
+    "duplicates": 14,
+    "S_a": 0.7083333333333333,
+    "L_a_est": 0.577
+   },
+   "adaptive": {
+    "tools": 12,
+    "schema_tokens_est": 590,
+    "duplicates": null,
+    "S_a": 0.41666666666666663,
+    "L_a_est": 0.1475
+   }
+  },
+  "verdict": "harness ready"
+ },
+ "D12": {
+  "name": "Verified Agentic Action pattern",
+  "where": "Sec 11.6",
+  "agentic": true,
+  "how": "declared vs actual effect checked by the MCP server; mismatch rolls back",
+  "numbers": {
+   "bounded": {
+    "tools": 4,
+    "schema_tokens_est": 235,
+    "duplicates": 0,
+    "S_a": 1.0,
+    "L_a_est": 0.05875
+   },
+   "sprawl": {
+    "tools": 24,
+    "schema_tokens_est": 1266,
+    "duplicates": 7,
+    "S_a": 0.7083333333333333,
+    "L_a_est": 0.3165
+   },
+   "noisy": {
+    "tools": 48,
+    "schema_tokens_est": 2308,
+    "duplicates": 14,
+    "S_a": 0.7083333333333333,
+    "L_a_est": 0.577
+   },
+   "adaptive": {
+    "tools": 12,
+    "schema_tokens_est": 590,
+    "duplicates": null,
+    "S_a": 0.41666666666666663,
+    "L_a_est": 0.1475
+   }
+  },
+  "verdict": "harness ready"
+ },
+ "D13": {
+  "name": "Adaptive Tool Surfacing",
+  "where": "Sec 11.7",
+  "agentic": true,
+  "how": "BM25-style retrieval surfaces 12 of 48 tools per task",
+  "numbers": {
+   "bounded": {
+    "tools": 4,
+    "schema_tokens_est": 235,
+    "duplicates": 0,
+    "S_a": 1.0,
+    "L_a_est": 0.05875
+   },
+   "sprawl": {
+    "tools": 24,
+    "schema_tokens_est": 1266,
+    "duplicates": 7,
+    "S_a": 0.7083333333333333,
+    "L_a_est": 0.3165
+   },
+   "noisy": {
+    "tools": 48,
+    "schema_tokens_est": 2308,
+    "duplicates": 14,
+    "S_a": 0.7083333333333333,
+    "L_a_est": 0.577
+   },
+   "adaptive": {
+    "tools": 12,
+    "schema_tokens_est": 590,
+    "duplicates": null,
+    "S_a": 0.41666666666666663,
+    "L_a_est": 0.1475
+   }
+  },
+  "verdict": "harness ready"
+ },
+ "corollary": {
+  "name": "Khan's Mirroring Corollary (agentic)",
+  "where": "Sec 11.5, E.0",
+  "agentic": true,
+  "how": "reliability compared across surface structures",
+  "numbers": {
+   "bounded": {
+    "tools": 4,
+    "schema_tokens_est": 235,
+    "duplicates": 0,
+    "S_a": 1.0,
+    "L_a_est": 0.05875
+   },
+   "sprawl": {
+    "tools": 24,
+    "schema_tokens_est": 1266,
+    "duplicates": 7,
+    "S_a": 0.7083333333333333,
+    "L_a_est": 0.3165
+   },
+   "noisy": {
+    "tools": 48,
+    "schema_tokens_est": 2308,
+    "duplicates": 14,
+    "S_a": 0.7083333333333333,
+    "L_a_est": 0.577
+   },
+   "adaptive": {
+    "tools": 12,
+    "schema_tokens_est": 590,
+    "duplicates": null,
+    "S_a": 0.41666666666666663,
+    "L_a_est": 0.1475
+   }
+  },
+  "verdict": "harness ready"
+ }
+}

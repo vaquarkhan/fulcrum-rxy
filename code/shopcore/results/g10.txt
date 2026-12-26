@@ -1,0 +1,3 @@
+## 6. Maintenance: seven features, three code bases
+None of these say "never use microservices". They say: put boundaries where they pay off. Fulcrum
+2. **S:** take the last 6–12 months of git history. For each service, count the changes that also

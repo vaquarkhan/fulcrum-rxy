@@ -1,0 +1,50 @@
+{
+  "arch": "monolith",
+  "run": 1,
+  "hop_delay_micros": 0,
+  "startup_s": 16.5,
+  "load": {
+    "journeys": 200,
+    "ok": 190,
+    "failed": 10,
+    "status_counts": {
+      "201": 190,
+      "500": 10
+    },
+    "wall_s": 1.973,
+    "checkouts_per_s": 96.3,
+    "checkout_p50_ms": 41.922,
+    "checkout_p95_ms": 121.605,
+    "checkout_p99_ms": 168.109,
+    "checkout_mean_ms": 51.262,
+    "journey_p50_ms": 66.409,
+    "journey_p95_ms": 143.053
+  },
+  "metrics": {
+    "monolith": {
+      "service": "monolith",
+      "inbound": {
+        "external": {
+          "count": 1000,
+          "nanos": 13699679400,
+          "failures": 10,
+          "selfNanos": 13699679400
+        }
+      },
+      "outbound": {},
+      "cpuNanos": 12062500000,
+      "heapUsedBytes": 58002176
+    }
+  },
+  "drills": {},
+  "services": [
+    {
+      "name": "monolith",
+      "jar": "01-monolith/shopcore-monolith/target/shopcore-monolith.jar",
+      "port": 9000
+    }
+  ],
+  "entry": "monolith",
+  "infra": [],
+  "recorded_at": "2026-12-24T23:03:55"
+}

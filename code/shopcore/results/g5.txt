@@ -1,0 +1,2 @@
+2026-12-25T00:42:27.099-06:00 ERROR 23912 --- [monolith] [.1-9000-exec-13] o.h.engine.jdbc.spi.SqlExceptionHelper   : HikariPool-1 - Connection is not available, request timed out after 30013ms (total=16, active=16, idle=0, waiting=45)
+2026-12-25T00:42:27.101-06:00 ERROR 23912 --- [monolith] [0.1-9000-exec-6] o.h.engine.jdbc.spi.SqlExceptionHelper   : HikariPool-1 - Connection is not available, request timed out after 30007ms (total=16, active=16, idle=0, waiting=44)

@@ -28,6 +28,10 @@ _invoke_payload.json
 # Local paper copies (published separately on arXiv; do not commit)
 *.pdf
 **/*.pdf
+# The ShopCore research deck is published on GitHub Pages
+!docs/deck/*.pdf
+!docs/shopcore/*.pdf
+!code/shopcore/deck/*.pdf
 
 # ShopCore proof: build output, Terraform state, and local credential files
 code/shopcore/**/target/

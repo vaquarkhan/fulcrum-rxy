@@ -1,0 +1,572 @@
+2026-12-24T23:08:08.992-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:09.001-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:09.004-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+org.hibernate.exception.JDBCConnectionException: Unable to release JDBC Connection [Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]] [n/a]
+at org.hibernate.exception.internal.SQLExceptionTypeDelegate.convert(SQLExceptionTypeDelegate.java:51) ~[hibernate-core-6.6.39.Final.jar!/:6.6.39.Final]
+at org.hibernate.exception.internal.StandardSQLExceptionConverter.convert(StandardSQLExceptionConverter.java:58) ~[hibernate-core-6.6.39.Final.jar!/:6.6.39.Final]
+at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:108) ~[hibernate-core-6.6.39.Final.jar!/:6.6.39.Final]
+at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:94) ~[hibernate-core-6.6.39.Final.jar!/:6.6.39.Final]
+Caused by: org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+at org.h2.message.DbException.getJdbcSQLException(DbException.java:690) ~[h2-2.3.232.jar!/:na]
+at org.h2.message.DbException.getJdbcSQLException(DbException.java:489) ~[h2-2.3.232.jar!/:na]
+at org.h2.message.DbException.get(DbException.java:223) ~[h2-2.3.232.jar!/:na]
+at org.h2.message.DbException.get(DbException.java:199) ~[h2-2.3.232.jar!/:na]
+at org.h2.message.DbException.get(DbException.java:188) ~[h2-2.3.232.jar!/:na]
+2026-12-24T23:08:09.014-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+org.springframework.transaction.CannotCreateTransactionException: Could not open JPA EntityManager for transaction
+Caused by: org.hibernate.TransactionException: JDBC begin transaction failed:
+Caused by: org.h2.jdbc.JdbcSQLNonTransientConnectionException: Connection is broken: "session closed" [90067-232]
+2026-12-24T23:08:09.228-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:09.228-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:09.228-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:09.231-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:09.438-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:09.439-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:09.440-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:09.442-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:09.652-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:09.652-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:09.652-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:09.654-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:09.865-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:09.865-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:09.866-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:09.868-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:10.077-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:10.078-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:10.079-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:10.080-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:10.292-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:10.293-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:10.294-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:10.295-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:10.508-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:10.508-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:10.508-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:10.509-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:10.722-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:10.723-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:10.724-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:10.726-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:10.938-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:10.939-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:10.940-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:10.941-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:11.154-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:11.155-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:11.156-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:11.157-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:11.371-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:11.372-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:11.372-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:11.374-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:11.586-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:11.587-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:11.587-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:11.588-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:11.802-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:11.803-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:11.803-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:11.804-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:12.017-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:12.018-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:12.018-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:12.019-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:12.235-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:12.235-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:12.236-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:12.237-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:12.450-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:12.451-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:12.451-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:12.452-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:12.666-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:12.666-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:12.667-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:12.668-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:12.881-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:12.882-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:12.882-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:12.884-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:13.097-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:13.098-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:13.098-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:13.101-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:13.311-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:13.312-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:13.313-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:13.314-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:13.527-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:13.527-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:13.529-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:13.529-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:13.742-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:13.743-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:13.745-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:13.745-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:13.957-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:13.957-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:13.957-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:13.961-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:14.175-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:14.175-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:14.175-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:14.177-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:14.389-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:14.389-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:14.389-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:14.391-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:14.605-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:14.605-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:14.605-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:14.607-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:14.824-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:14.825-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:14.827-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:14.828-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:15.041-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:15.041-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:15.042-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:15.044-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:15.257-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:15.257-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:15.258-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:15.260-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:15.473-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:15.473-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:15.473-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:15.474-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:15.691-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:15.692-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:15.693-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:15.695-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:15.908-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:15.909-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:15.910-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:15.912-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:16.125-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:16.125-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:16.125-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:16.126-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:16.339-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:16.339-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:16.339-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:16.340-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:16.556-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:16.556-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:16.557-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:16.557-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:16.772-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:16.772-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:16.773-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:16.775-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:16.989-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:16.989-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:16.990-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:16.990-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:17.205-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:17.205-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:17.205-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:17.207-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:17.422-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:17.422-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:17.423-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:17.424-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:17.640-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:17.641-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:17.641-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:17.643-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:17.862-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:17.862-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:17.863-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:17.864-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:18.078-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:18.078-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:18.078-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:18.079-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:18.281-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:18.281-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:18.281-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:18.283-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:18.497-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:18.497-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:18.497-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:18.498-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:18.713-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:18.713-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:18.715-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:18.715-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:18.931-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:18.932-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:18.932-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:18.934-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:19.149-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:19.149-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:19.149-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:19.150-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:19.353-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:19.353-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:19.353-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:19.354-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:19.569-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:19.569-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:19.570-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:19.572-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:19.787-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:19.787-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:19.788-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:19.789-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:20.001-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:20.001-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:20.001-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:20.002-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:20.218-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:20.219-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:20.219-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:20.221-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:20.437-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:20.438-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:20.438-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:20.439-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:20.655-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:20.655-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:20.655-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:20.657-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:20.871-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:20.872-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:20.872-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:20.872-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:21.085-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:21.085-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:21.085-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:21.086-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:21.301-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:21.301-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:21.301-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:21.302-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:21.519-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:21.519-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:21.519-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:21.520-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:21.736-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:21.737-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:21.737-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:21.738-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:21.954-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:21.955-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:21.955-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:21.956-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:22.170-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:22.170-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:22.170-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:22.171-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:22.387-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:22.387-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:22.388-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:22.389-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:22.604-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:22.605-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:22.605-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:22.607-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:22.823-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:22.824-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:22.825-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:22.827-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:23.040-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:23.040-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:23.040-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:23.041-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:23.246-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:23.246-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:23.247-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:23.248-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:23.465-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:23.465-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:23.465-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:23.466-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:23.682-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:23.682-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:23.682-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:23.683-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:23.887-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:23.888-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:23.888-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:23.888-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:24.102-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:24.103-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:24.103-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:24.104-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:24.316-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:24.317-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:24.317-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:24.318-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:24.532-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:24.532-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:24.534-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:24.535-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:24.750-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:24.750-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:24.750-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:24.752-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:24.969-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:24.970-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:24.970-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:24.971-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:25.184-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:25.185-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:25.185-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:25.187-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:25.400-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:25.400-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:25.401-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:25.402-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:25.615-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:25.616-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:25.616-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:25.618-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:25.830-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:25.830-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:25.831-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:25.832-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:26.043-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:26.044-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:26.044-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:26.045-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:26.261-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:26.261-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:26.261-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:26.263-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:26.479-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:26.479-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:26.479-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:26.480-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:26.696-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:26.697-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:26.697-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:26.698-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:26.913-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:26.913-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:26.913-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:26.915-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:27.130-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:27.131-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:27.131-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:27.133-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:27.349-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:27.349-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:27.349-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:27.350-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:27.567-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:27.568-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:27.568-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:27.571-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:27.781-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:27.782-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:27.783-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:27.784-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:27.998-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:27.998-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:27.998-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:27.999-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:28.210-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:28.210-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:28.211-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:28.212-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:28.414-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:28.414-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:28.415-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:28.415-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:28.617-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:28.617-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:28.617-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:28.618-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:28.821-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:28.822-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:28.822-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:28.824-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:29.025-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:29.026-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:29.026-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:29.028-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:29.229-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:29.229-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:29.231-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:29.232-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:29.434-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:29.434-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:29.434-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:29.435-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:29.637-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:29.638-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:29.638-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:29.638-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:29.841-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:29.842-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:29.842-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:29.843-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:30.045-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:30.045-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:30.045-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:30.046-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:30.250-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:30.250-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:30.250-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:30.251-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:30.453-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:30.454-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:30.455-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:30.455-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:30.667-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:30.668-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:30.668-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:30.669-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:30.871-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:30.872-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:30.873-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:30.873-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:31.075-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:31.075-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:31.075-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:31.078-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:31.281-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:31.282-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:31.282-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:31.283-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:31.485-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:31.485-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:31.485-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:31.486-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:31.688-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:31.688-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:31.688-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:31.689-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:31.894-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:31.895-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:31.895-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:31.896-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:32.098-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:32.098-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:32.099-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:32.100-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:32.305-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:32.305-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:32.306-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:32.307-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:32.510-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:32.511-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:32.512-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:32.513-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:32.715-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:32.715-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:32.716-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:32.716-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:32.919-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:32.920-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:32.920-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:32.920-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:33.123-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:33.123-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:33.123-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:33.123-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:33.325-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:33.326-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:33.326-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:33.328-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:33.530-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:33.530-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:33.530-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:33.530-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:33.733-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:33.733-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:33.733-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:33.734-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:33.937-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:33.937-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:33.937-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:33.938-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:34.140-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:34.140-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:34.140-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:34.141-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:34.354-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:34.354-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:34.354-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:34.356-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:34.558-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:34.558-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:34.559-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:34.560-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:34.763-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:34.763-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:34.763-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:34.764-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:34.965-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:34.966-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:34.966-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:34.967-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:35.169-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:35.169-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:35.169-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:35.171-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:35.373-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:35.373-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:35.373-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:35.374-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:35.576-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:35.577-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:35.577-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:35.578-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:35.779-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:35.779-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:35.779-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:35.781-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:35.996-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:35.997-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:35.997-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:35.998-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:36.213-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:36.214-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:36.214-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:36.216-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:36.419-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:36.419-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:36.419-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:36.421-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:36.622-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:36.622-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:36.623-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:36.624-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:36.833-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:36.833-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:36.833-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:36.834-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:37.037-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:37.037-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:37.037-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:37.038-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:37.240-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:37.241-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:37.241-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:37.242-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:08:37.444-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90121, SQLState: 90121
+2026-12-24T23:08:37.445-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-12-24T23:08:37.445-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.orm.jpa.EntityManagerFactoryUtils    : Failed to release JPA EntityManager
+2026-12-24T23:08:37.446-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-24T23:09:07.671-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90067, SQLState: 90067
+2026-12-24T23:09:07.671-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : HikariPool-1 - Connection is not available, request timed out after 30013ms (total=0, active=0, idle=0, waiting=0)
+2026-12-24T23:09:07.671-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Connection is broken: "java.net.ConnectException: Connection refused: getsockopt: 127.0.0.1:9092" [90067-232]
+2026-12-24T23:09:07.671-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+Caused by: org.hibernate.exception.JDBCConnectionException: Unable to acquire JDBC Connection [HikariPool-1 - Connection is not available, request timed out after 30013ms (total=0, active=0, idle=0, waiting=0)] [n/a]
+Caused by: java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 30013ms (total=0, active=0, idle=0, waiting=0)
+at com.zaxxer.hikari.pool.HikariPool.createTimeoutException(HikariPool.java:714) ~[HikariCP-6.3.3.jar!/:na]
+Caused by: org.h2.jdbc.JdbcSQLNonTransientConnectionException: Connection is broken: "java.net.ConnectException: Connection refused: getsockopt: 127.0.0.1:9092" [90067-232]
+at org.h2.message.DbException.get(DbException.java:212) ~[h2-2.3.232.jar!/:na]
+Caused by: java.net.ConnectException: Connection refused: getsockopt
+2026-12-24T23:09:30.152-06:00  WARN 35644 --- [dm-notification] [onnection-adder] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Pool is empty, failed to create/setup connection (bb177b13-bcd9-4956-b1bb-de7c739f83b3)
+org.h2.jdbc.JdbcSQLNonTransientConnectionException: Connection is broken: "java.net.ConnectException: Connection refused: getsockopt: 127.0.0.1:9092" [90067-232]
+2026-12-24T23:09:37.894-06:00  WARN 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 90067, SQLState: 90067
+2026-12-24T23:09:37.894-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : HikariPool-1 - Connection is not available, request timed out after 30009ms (total=0, active=0, idle=0, waiting=0)
+2026-12-24T23:09:37.894-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : Connection is broken: "java.net.ConnectException: Connection refused: getsockopt: 127.0.0.1:9092" [90067-232]
+2026-12-24T23:09:37.894-06:00 ERROR 35644 --- [dm-notification] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+Caused by: org.hibernate.exception.JDBCConnectionException: Unable to acquire JDBC Connection [HikariPool-1 - Connection is not available, request timed out after 30009ms (total=0, active=0, idle=0, waiting=0)] [n/a]
+Caused by: java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 30009ms (total=0, active=0, idle=0, waiting=0)
