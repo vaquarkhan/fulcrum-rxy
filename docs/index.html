@@ -101,6 +101,8 @@
   <a href="https://vaquarkhan.github.io/microservices-recipes-a-free-gitbook/" target="_blank" rel="noopener noreferrer">Read online</a>
   <span> - </span>
   <a href="https://github.com/vaquarkhan/microservices-recipes-a-free-gitbook" target="_blank" rel="noopener noreferrer">GitHub repo</a>
+  <span> - </span>
+  <a href="https://zenodo.org/records/23284522" target="_blank" rel="noopener noreferrer">Zenodo paper</a>
 </div></div>
 
 <nav><div class="wrap">
@@ -108,6 +110,7 @@
   <div class="navlinks">
     <a href="#signals">The metric</a>
     <a href="#lab">Simulations</a>
+    <a href="article.html">Article</a>
     <a href="tutorials.html">Tutorials</a>
     <a href="deck.html">Deck</a>
     <a href="shopcore/">ShopCore</a>
@@ -127,6 +130,7 @@
   <div class="btns">
     <a class="btn-primary" href="calculator.html">&#9654; Try the live calculator</a>
     <a class="btn-ghost" href="lab.html">&#9654; Run simulations</a>
+    <a class="btn-ghost" href="article.html">&#9654; Read the article</a>
     <a class="btn-ghost" href="tutorials.html">&#9654; Open tutorials</a>
     <a class="btn-ghost" href="deck.html">&#9654; View the deck</a>
     <a class="btn-ghost" href="shopcore/">&#9654; ShopCore proof</a>
@@ -147,6 +151,29 @@
     <img class="shot" src="figures/figure1_granularity_paradox.png" alt="The granularity paradox: a monolith call chain versus the same chain split into a distributed monolith" loading="lazy">
     <figcaption>A monolithic call chain (left) and the same chain cut into a distributed monolith (right): same coupling, now over the network.</figcaption>
   </figure>
+</div></section>
+
+<!-- Article -->
+<section id="article"><div class="wrap">
+  <div class="kick">The write-up</div>
+  <h2>ShopCore article</h2>
+  <p class="lead">One order platform, built three ways and measured end to end. The article walks the research,
+    the design mistakes, every calculation from the run, and what the numbers mean for a real cut.</p>
+  <div class="grid g3">
+    <div class="card">
+      <h3>1,840 ms vs 475 ms</h3>
+      <p>Distributed-monolith p95 checkout against microservices, on the same shopper load.</p>
+    </div>
+    <div class="card">
+      <h3>33 calls became 3</h3>
+      <p>Blocking checkout calls fell when the shop was cut by bounded context instead of by table.</p>
+    </div>
+    <div class="card">
+      <h3>AUC 0.98</h3>
+      <p>The Fulcrum score ordered 103 of 105 boundary pairs and named the two weak seams.</p>
+    </div>
+  </div>
+  <p style="margin-top:18px"><a href="article.html" style="display:inline-block;background:var(--blue);color:#fff;font-weight:800;padding:12px 20px;border-radius:10px;text-decoration:none">Read the full article &rarr;</a></p>
 </div></section>
 
 <!-- Signals -->
@@ -323,6 +350,7 @@
   <p class="lead"><b>Fulcrum: Quantitative, Governed Granularity for Microservice Boundaries with the RVx Index.</b>
     Viquar Khan, 2026. ORCID 0009-0008-3592-4162.</p>
   <p class="lead"><a href="https://zenodo.org/records/23284522" target="_blank" rel="noopener noreferrer">Read the paper on Zenodo</a> &nbsp; - &nbsp;
+    <a href="article.html">ShopCore article</a> &nbsp; - &nbsp;
     <a href="tutorials.html">Tutorials</a> &nbsp; - &nbsp;
     <a href="deck.html">Research deck</a> &nbsp; - &nbsp;
     <a href="shopcore/">ShopCore proof</a> &nbsp; - &nbsp;
@@ -342,6 +370,7 @@
   Code under Apache-2.0; documentation and figures under CC BY 4.0.
   &nbsp; - &nbsp; <a href="https://github.com/vaquarkhan/fulcrum-rxy" target="_blank" rel="noopener noreferrer">GitHub</a>
   &nbsp; - &nbsp; <a href="https://github.com/vaquarkhan/microservices-recipes-a-free-gitbook" target="_blank" rel="noopener noreferrer">Microservices Recipes (free book)</a>
+  &nbsp; - &nbsp; <a href="article.html">Article</a>
   &nbsp; - &nbsp; <a href="tutorials.html">Tutorials</a>
   &nbsp; - &nbsp; <a href="deck.html">Deck</a>
   &nbsp; - &nbsp; <a href="calculator.html">Calculator</a>

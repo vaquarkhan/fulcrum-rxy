@@ -58,8 +58,9 @@ footer{max-width:1000px;margin:0 auto;padding:0 20px 40px;color:var(--muted);fon
 
 
 def page(title, body, active=""):
-    links = [("index.html", "Overview"), ("tutorial.html", "Tutorial"), ("ai-agents.html", "AI agents and MCP"),
-             ("aws.html", "AWS"), ("deck.html", "Deck"), ("../index.html", "Fulcrum home")]
+    links = [("index.html", "Overview"), ("../article.html", "Article"), ("tutorial.html", "Tutorial"),
+             ("ai-agents.html", "AI agents and MCP"), ("aws.html", "AWS"), ("deck.html", "Deck"),
+             ("../index.html", "Fulcrum home")]
     nav = "".join(f'<a href="{h}">{t}</a>' for h, t in links)
     return (f"<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
             f"<title>{html.escape(title)}</title><meta name='description' content='Fulcrum and the RVx Index: a reproducible proof on one shop built three ways.'>"

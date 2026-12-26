@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopCore article: we built the same shop three times</title>
+<meta name="description" content="The ShopCore article: one order platform built as a monolith, a distributed monolith, and microservices, then scored with Fulcrum and the RVx Index.">
+<link rel="canonical" href="https://vaquarkhan.github.io/fulcrum-rxy/article.html">
+<style>
+:root{--blue:#33518a;--blue2:#4364a8;--green:#2f6b2f;--bg:#f4f6fb;--card:#fff;--ink:#1c2333;--muted:#5b6472;--line:#e2e8f2;--soft:#eef2f9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,"Times New Roman",serif;background:var(--bg);color:var(--ink);line-height:1.7}
+a{color:var(--blue2)}
+.sans,nav, .hero, .toc, .stats, footer, .kicker, .byline, .actions{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 22px}
+.layout>*{min-width:0}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;flex-wrap:wrap;gap:8px;padding:8px 22px}
+.brand{font-weight:800;font-size:18px;color:var(--blue);text-decoration:none}
+.brand span{color:var(--ink)}
+.navlinks{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.navlinks a{font-size:14px;font-weight:600;color:var(--muted);text-decoration:none;white-space:nowrap}
+.navlinks a:hover,.navlinks a.active{color:var(--blue)}
+.navlinks .cta{background:var(--blue);color:#fff;padding:8px 14px;border-radius:8px}
+.progress{position:fixed;top:0;left:0;height:3px;background:#7fd1a6;width:0;z-index:60}
+.hero{background:linear-gradient(135deg,#243c68 0%,#33518a 55%,#3f68b0 100%);color:#fff;padding:46px 0 38px}
+.kicker{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:40px;line-height:1.18;margin:14px 0 10px;max-width:860px}
+.byline{opacity:.9;margin:0 0 18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:8px}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-size:24px;line-height:1.1}
+.stat span{display:block;font-size:13px;opacity:.86;margin-top:4px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.actions a{display:inline-block;padding:9px 14px;border-radius:8px;font-weight:700;text-decoration:none}
+.actions .btn{background:#fff;color:var(--blue)}
+.actions .ghost{border:1px solid rgba(255,255,255,.55);color:#fff}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;padding:28px 0 60px}
+.toc{position:sticky;top:76px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;max-height:calc(100vh - 96px);overflow:auto;min-width:0}
+.toc strong{display:block;margin-bottom:10px;color:var(--blue);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.toc a{display:block;color:var(--muted);text-decoration:none;padding:5px 0;font-size:13px;line-height:1.35}
+.toc a:hover{color:var(--blue)}
+.toc .toc-h3{padding-left:12px;font-size:12.5px}
+article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:34px 40px 48px;box-shadow:0 10px 30px rgba(30,45,80,.06);min-width:0;max-width:100%;overflow-wrap:anywhere}
+article h1{display:none}
+article h2{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--blue);font-size:26px;line-height:1.25;margin:2.1em 0 .6em;padding-bottom:8px;border-bottom:2px solid var(--line)}
+article h3{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);font-size:19px;margin:1.5em 0 .45em}
+article p, article li{font-size:18px}
+article img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff;margin:16px 0}
+article pre,article table{max-width:100%}
+article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14.5px;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;display:block;overflow-x:auto}
+article th{background:var(--soft);text-align:left}
+article th, article td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+article code{font-family:ui-monospace,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.9em}
+article pre{background:#1c2333;color:#e6e9ef;padding:14px 16px;border-radius:10px;overflow-x:auto}
+article pre code{background:none;color:inherit;padding:0}
+article blockquote{border-left:5px solid var(--blue);margin:16px 0;padding:8px 16px;background:var(--soft);color:#2b3446}
+.related{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.related a{display:block;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:var(--ink);font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+.related b{display:block;color:var(--blue);margin-bottom:4px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px;background:#fff}
+@media(max-width:920px){
+  .layout{grid-template-columns:1fr}
+  .toc{position:static;max-height:240px}
+  .stats,.related{grid-template-columns:1fr 1fr}
+  .hero h1{font-size:30px}
+  article{padding:22px 18px 32px}
+  article p, article li{font-size:16.5px}
+}
+@media(max-width:620px){.stats,.related{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<nav><div class="wrap">
+  <a class="brand" href="index.html">Fulcrum <span> -  RVx</span></a>
+  <div class="navlinks">
+    <a href="index.html">Home</a>
+    <a class="active" href="article.html">Article</a>
+    <a href="tutorials.html">Tutorials</a>
+    <a href="deck.html">Deck</a>
+    <a href="shopcore/">ShopCore</a>
+    <a href="lab.html">Lab</a>
+    <a href="https://github.com/vaquarkhan/fulcrum-rxy" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a class="cta" href="calculator.html">Open calculator</a>
+  </div>
+</div></nav>
+<header class="hero"><div class="wrap">
+  <div class="kicker">ShopCore article</div>
+  <h1>We built the same shop three times to catch a distributed monolith in the act</h1>
+  <p class="byline">Viquar Khan · ORCID 0009-0008-3592-4162 · measured ShopCore proof for Fulcrum / RVx</p>
+  <div class="stats">
+    <div class="stat"><b>1,840 ms</b><span>distributed monolith p95 checkout</span></div>
+    <div class="stat"><b>475 ms</b><span>microservices p95 checkout</span></div>
+    <div class="stat"><b>33 → 3</b><span>blocking calls per checkout</span></div>
+    <div class="stat"><b>0.98</b><span>rank AUC of the Fulcrum score</span></div>
+  </div>
+  <div class="actions">
+    <a class="btn" href="#tldr">Start reading</a>
+    <a class="ghost" href="calculator.html">Score a boundary</a>
+    <a class="ghost" href="deck.html">Open the deck</a>
+  </div>
+</div></header>
+<div class="wrap layout">
+  <aside class="toc"><strong>Contents</strong><a class="toc-h2" href="#tldr">TL;DR</a>
+<a class="toc-h2" href="#six-things-to-take-away">Six things to take away</a>
+<a class="toc-h2" href="#run-it-yourself">Run it yourself</a>
+<a class="toc-h2" href="#where-the-data-lives">Where the data lives</a>
+<a class="toc-h2" href="#part-1-the-research">Part 1. The research</a>
+<a class="toc-h2" href="#part-2-the-system-and-the-mistakes">Part 2. The system and the mistakes</a>
+<a class="toc-h2" href="#part-3-the-calculations-with-the-runs-own-numbers">Part 3. The calculations, with the run's own numbers</a>
+<a class="toc-h2" href="#part-4-the-proof">Part 4. The proof</a>
+<a class="toc-h2" href="#part-5-every-khan-family-contribution-tested-on-shopcore">Part 5. Every Khan-family contribution, tested on ShopCore</a>
+<a class="toc-h2" href="#part-6-the-benefits">Part 6. The benefits</a>
+<a class="toc-h2" href="#part-7-what-each-build-costs-on-a-single-server-on-containers-and-on-serverless">Part 7. What each build costs on a single server, on containers and on serverless</a>
+<a class="toc-h2" href="#part-8-the-fulcrum-pattern-playbook-ten-rules-for-anyone-building-microservices">Part 8. The Fulcrum pattern playbook: ten rules for anyone building microservices</a>
+<a class="toc-h2" href="#part-9-fulcrum-for-ai-agents-llms-and-mcp">Part 9. Fulcrum for AI agents, LLMs and MCP</a>
+<a class="toc-h2" href="#related-work-and-how-fulcrum-relates-to-it">Related work and how Fulcrum relates to it</a>
+<a class="toc-h2" href="#environment">Environment</a>
+<a class="toc-h2" href="#how-this-is-validated-on-aws">How this is validated on AWS</a>
+<a class="toc-h2" href="#threats-to-validity">Threats to validity</a>
+<a class="toc-h2" href="#how-to-falsify-this">How to falsify this</a>
+<a class="toc-h2" href="#limits">Limits</a>
+<a class="toc-h2" href="#use-it-on-your-own-system-a-call-for-participants">Use it on your own system: a call for participants</a>
+<a class="toc-h2" href="#ide-prompts-to-reproduce-or-extend">IDE prompts to reproduce or extend</a>
+<a class="toc-h2" href="#conclusion">Conclusion</a>
+<a class="toc-h2" href="#further-reading">Further reading</a>
+<a class="toc-h2" href="#how-to-cite-this-work">How to cite this work</a>
+<a class="toc-h2" href="#learn-more">Learn more</a>
+<a class="toc-h2" href="#disclaimer">Disclaimer</a></aside>
+  <div>
+    <article><h1 id="we-built-the-same-shop-three-times-to-catch-a-distributed-monolith-in-the-act">We built the same shop three times to catch a distributed monolith in the act</h1>
+<p><em>Viquar Khan, independent researcher (ORCID 0009-0008-3592-4162). A reproducible experiment for the Fulcrum / RVx research. Every measured number and every calculation below is filled in from the run data in this folder by <code>harness/write_article.py</code>. Structural counts in the prose (which features touched which modules, how many deployables a build has) come from the patches and the code, and section 3.0 says where each one is.</em></p>
+<p><strong>Read first:</strong> the paper on <a href="https://zenodo.org/records/23284522">Zenodo</a> · <a href="https://vaquarkhan.github.io/fulcrum-rxy/">project site</a> · <a href="https://vaquarkhan.github.io/fulcrum-rxy/calculator.html">RVx calculator</a> · <a href="https://vaquarkhan.github.io/fulcrum-rxy/lab.html">immersive lab</a> · <a href="https://github.com/vaquarkhan/fulcrum-rxy">code and reproduction</a> · <a href="https://github.com/vaquarkhan/fulcrum-rxy/blob/main/PRACTITIONER-GUIDANCE.md">practitioner one-pager</a> · <a href="https://vaquarkhan.github.io/microservices-recipes-a-free-gitbook/">Microservices Recipes, the free field guide since 2017</a> (<a href="https://github.com/vaquarkhan/microservices-recipes-a-free-gitbook">source on GitHub</a>)</p>
+<h2 id="tldr">TL;DR</h2>
+<p>The Fulcrum paper defines a score, RVx, that says whether a service boundary earns its distributed cost. Its formal properties are proved and its signals were benchmarked on an AWS estate built for that purpose. The next step the paper calls for is a real application, built both ways and scored end to end. This is that step: one order platform built as a <strong>monolith</strong>, as a <strong>distributed monolith</strong> (one service per table, a shared database, a shared entity library) and as <strong>microservices</strong> (one service per bounded context, each owning its data, events through an outbox). Same features, same data, same load.</p>
+<p>The distributed monolith's p95 checkout was <strong>1,840 ms</strong> against <strong>475 ms</strong> for microservices and <strong>195 ms</strong> for the monolith. It used <strong>3.7x</strong> the CPU per checkout and, averaged over the failure drills, lost <strong>92%</strong> of checkouts while one process was down. The Fulcrum score ordered <strong>103 of 105</strong> boundary pairs correctly (rank AUC <strong>0.98</strong>, bootstrap 95% interval 0.91 to 1.00) and named the two seams where even the good design is weak. Three of my five pre-registered checks passed. The two strict ones missed: the score misordered 2 of 105 pairs, and RVx misordered 6 and tied 24. One of my falsification checks was also triggered, and section 4.6 says what that means.</p>
+<h2 id="six-things-to-take-away">Six things to take away</h2>
+<ol type="1">
+<li><strong>The research gives you the instrument.</strong> Three signals (E from traces, S from change history, L from code and team capacity) fused per boundary, with a law that says the weakest one decides.</li>
+<li><strong>A distributed monolith is easy to build by accident.</strong> Every shortcut in build 02 is common practice, and it passes the same journeys with zero failures.</li>
+<li><strong>The calculations are simple and checkable.</strong> Every score in this article is shown step by step with the run's own numbers, and <code>harness/worked_examples.py</code> recomputes and cross-checks them.</li>
+<li><strong>Cutting by bounded context fixes most of it.</strong> 33 blocking calls became 3, compute fell 73%, and the monolith is still fastest and cheapest.</li>
+<li><strong>Fulcrum reproduced the known split; most of the signal is the shared library.</strong> It ordered 103 of 105 boundary pairs correctly (AUC 0.98). With the shared-library rules switched off it no longer beat simply counting calls (section 4.6), so this experiment shows Fulcrum detecting a shared-model distributed monolith, and leaves open whether E and direct co-change add information beyond call counts.</li>
+<li><strong>Every Khan-family contribution is run on real data.</strong> Part 5 takes the law and D1 to D9 through the run data with the formula, the substituted numbers, their source, and the kind of evidence each gives. The agentic contributions (D10 to D13) run on an MCP tool server in Part 9.</li>
+</ol>
+<h2 id="run-it-yourself">Run it yourself</h2>
+<pre class="powershell"><code>mvn package                          # 27 modules, with tests
+python harness/run_experiment.py --requests 2000 --concurrency 16 --drill 40   # load + failure drills
+python harness/analyze.py            # signals, scores, cost, checks -&gt; results/RESULTS.md
+python harness/worked_examples.py    # every step-by-step calculation -&gt; results/worked.json
+python harness/khan_family.py        # test each Khan-family contribution -&gt; results/khan_family.json
+python harness/deploy_cost.py        # single server, containers, serverless -&gt; results/deploy_cost.json
+python harness/robustness.py         # separation without the shared-library rules, AUC intervals, hop check
+python tools/record_environment.py   # machine and software versions -&gt; results/environment.json
+python harness/charts.py --summary results/summary.json --tag local
+python harness/write_article.py      # this article, from your own numbers</code></pre>
+<h2 id="where-the-data-lives">Where the data lives</h2>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>raw timings, probes, drills per build</td>
+<td><code>results/raw/&lt;build&gt;-run1.json</code></td>
+</tr>
+<tr>
+<td>signals, scores, checks (loopback)</td>
+<td><code>results/summary.json</code>, <code>results/RESULTS.md</code></td>
+</tr>
+<tr>
+<td>worked calculations</td>
+<td><code>results/worked.json</code></td>
+</tr>
+<tr>
+<td>Khan-family tests</td>
+<td><code>results/khan_family.json</code></td>
+</tr>
+<tr>
+<td>deployment-model cost</td>
+<td><code>results/deploy_cost.json</code>, prices in <code>harness/pricing.json</code></td>
+</tr>
+<tr>
+<td>robustness checks</td>
+<td><code>results/robustness.json</code></td>
+</tr>
+<tr>
+<td>machine and versions</td>
+<td><code>results/environment.json</code></td>
+</tr>
+<tr>
+<td>the same with a modelled 1 ms network hop</td>
+<td><code>results/summary-hop1000.json</code>, <code>results/RESULTS-hop1000.md</code></td>
+</tr>
+<tr>
+<td>the seven feature changes</td>
+<td><code>changesets/*.patch</code>, one full project per change in <code>changes/F0x-*/</code></td>
+</tr>
+<tr>
+<td>graphs and diagrams</td>
+<td><code>article/img/</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="part-1-the-research">Part 1. The research</h2>
+<h3 id="11-the-paper">1.1 The paper</h3>
+<p><em>Fulcrum: Quantitative, Governed Granularity for Microservice Boundaries with the RVx Index</em>, Viquar Khan, final review edition, 21 August 2026, 98 pages (<a href="https://zenodo.org/records/23284522">Zenodo</a>). It introduces the RVx Index, one bounded, diagnostic score per service boundary, and wraps it in Fulcrum, a sense, decide, actuate, verify loop that runs as a pull-request advisory or a CI/CD fitness gate. Its minimal claim is deliberately small: three established signals can be fused into one bounded score whose weakest component names a remedy. Everything larger is labelled a hypothesis with a written test.</p>
+<h3 id="12-the-problem-the-granularity-paradox">1.2 The problem: the Granularity Paradox</h3>
+<p><img src="shopcore/img/paper/figure1_granularity_paradox.png" alt="The granularity paradox" /></p>
+<p>Splitting a system to reduce complexity often increases it. A boundary drawn in the wrong place turns an in-process call into a network call without removing the coupling that made the call necessary. The paper's Sec 3.3 gives the arithmetic: a transaction of <em>k</em> work units, split along a boundary it crosses <em>m</em> times, costs <em>k</em> plus <em>m × o</em> (the per-crossing overhead) plus the tail inflation of <em>m</em> remote latencies. The distributed monolith is the region where <em>m</em> is large and the retained coupling means the promised independence never arrives.</p>
+<h3 id="13-khans-law-of-service-granularity">1.3 Khan's Law of Service Granularity</h3>
+<blockquote>
+<p>A separately deployed service boundary is worth its distributed cost only when it is efficient, evolutionarily independent, and cognitively ownable at the same time. Because these three combine as a weakest link and not as an average, distribution multiplies value where all three hold and multiplies cost, producing a distributed monolith, wherever any one of them fails. In short: a boundary is only as valuable as its weakest dimension.</p>
+</blockquote>
+<p>The paper asks that the law be quoted with its enforcement caveat: the weakest-link collapse is algebraic for E and S, which sit in the numerator, but not for L, a bounded denominator penalty. With strong E and S the score floors at about 0.419 even at maximum L, so a failure of L alone is enforced by the high-load gate of Sec 8.1. The law holds as an operational guarantee for all three dimensions and as a score property for two.</p>
+<h3 id="14-the-three-signals-and-the-score">1.4 The three signals and the score</h3>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Paper definition</th>
+<th>Measured from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>E</strong>, Kinetic Efficiency</td>
+<td>E = t_useful / t_total</td>
+<td>distributed traces</td>
+</tr>
+<tr>
+<td><strong>S</strong>, Semantic Distinctness</td>
+<td>S = 1 − co_change</td>
+<td>version history</td>
+</tr>
+<tr>
+<td><strong>L</strong>, Cognitive Load</td>
+<td>L = clamp(complexity / capacity, 0, 1)</td>
+<td>static analysis and team capacity</td>
+</tr>
+</tbody>
+</table>
+<p>RVx_raw = (E^β × S) / (L^α + ε), RVx = RVx_raw / (1 + RVx_raw), with β = 1.2, α = 0.8, ε = 0.1. Section 6 proves seven properties: it is bounded in [0, 0.909), monotone in the right directions, collapses to 0 when E or S does (soft weakest link), has one redundant exponent, cannot be inflated by a vanishing L, keeps its ranking under any squashing function, and becomes a structural metric when team capacity is constant. The bands are below 0.4 distributed monolith, 0.4 to 0.7 at risk, above 0.7 optimal, and the weakest signal names the remedy: low E means batch, make it an event or merge; low S means re-cut along the change seam; high L means shrink the surface or re-own it.</p>
+<p>The paper's default is the multiplicative RVx when all signals are trustworthy, and an additive composite as the confidence-aware fallback when one signal is floor-bound (Sec 12.11). S is floor-bound here: it comes from seven features, and it is 0 on most distributed-monolith boundaries. So this experiment bands the additive <strong>deployment score</strong>, (E + S + 1 − L) / 3 with equal weights, and reports RVx beside it. The paper's fallback goes further and down-weights the degenerate signal; I kept equal weights so the score is easy to recompute by hand. The 0.4 and 0.7 bands are the paper's illustrative defaults, not calibrated for ShopCore.</p>
+<h3 id="15-cost-governance-and-scale">1.5 Cost, governance and scale</h3>
+<ul>
+<li><strong>Distributed-Monolith Cost (Sec 18.5).</strong> The measurable core is the wasted transaction-time W = N × t_total × (1 − E). It needs no price assumption; a dollar overlay is illustrative.</li>
+<li><strong>Fulcrum loop (Sec 8).</strong> Sense the signals, decide against a calibrated band, actuate as an advisory or a safety-gated change, verify before trusting it.</li>
+<li><strong>Saga Complexity Score (Sec 9).</strong> SCS = C × R × I with I = i / (i + 5): low favours choreography, high favours an orchestrator.</li>
+<li><strong>KM3 (Sec 10).</strong> Five maturity levels from ad hoc to self-correcting (scoped), assessing organizational alignment, granularity health and data integrity across an estate.</li>
+<li><strong>RVx-A (Sec 11.5, proposed).</strong> The same form for AI-agent tool surfaces. Not tested here.</li>
+</ul>
+<p><img src="shopcore/img/paper/figure4_fulcrum_loop.png" alt="The Fulcrum loop" /></p>
+<h3 id="16-what-the-evidence-was-before-this-experiment">1.6 What the evidence was before this experiment</h3>
+<p>The paper labels every claim: <strong>proved</strong> (the seven propositions), <strong>demonstrated in simulation</strong> (Exp 3, 40 seeds: the composite's worst-case AUC is 0.749 ± 0.013 against 0.660 ± 0.014 for E alone), <strong>demonstrated on a real AWS benchmark</strong> (a purpose-built, randomized 36-boundary Lambda estate whose outcomes were designed to depend on each signal, 5 replications), and <strong>hypothesized</strong> (RVx predicts cost and incidents on organically grown production systems). What this experiment adds is one real application built both ways, with a recorded change history and failure drills, scored end to end.</p>
+<h2 id="part-2-the-system-and-the-mistakes">Part 2. The system and the mistakes</h2>
+<h3 id="21-shopcore">2.1 ShopCore</h3>
+<p>An order platform with nine bounded contexts (customer, catalog, pricing, inventory, cart, ordering, payment, fulfilment, notification) and real rules: promotions, coupons with atomic use counts, loyalty tiers, regional tax and tax holidays, stock reservations with expiry, fraud rules, carrier zones and fuel surcharge, an order state machine, cancellation and refund. Spring Boot 3.5, Java 21, H2, 27 Maven modules, tests in every build. No Docker and no broker: messaging is a transactional outbox with HTTP delivery and retries.</p>
+<p><img src="shopcore/img/architecture.png" alt="Three builds" /></p>
+<h3 id="22-build-01-the-monolith">2.2 Build 01, the monolith</h3>
+<p><img src="shopcore/img/monolith-checkout.png" alt="Monolith checkout" /></p>
+<p>One checkout is one local transaction. A declined payment rolls back the stock hold, the coupon use and the order together; loyalty points and the email follow after commit.</p>
+<h3 id="23-build-02-the-distributed-monolith">2.3 Build 02, the distributed monolith</h3>
+<p><img src="shopcore/img/dm-checkout.png" alt="Distributed monolith checkout" /></p>
+<p>Seven design decisions made it a distributed monolith. Each looked reasonable at the time:</p>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Why it looked reasonable</th>
+<th>What it did, measured</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. One service per table (price, promotion, tax; payment and fraud)</td>
+<td>small services, one owner each</td>
+<td>per cart: price ×3.0, promotion ×4.19, tax ×3.0; price E = 0.50</td>
+</tr>
+<tr>
+<td>2. Keep the monolith's call sequence, now over HTTP</td>
+<td>no logic rewrite</td>
+<td>33.2 blocking calls and 137 ms wasted wait per checkout</td>
+</tr>
+<tr>
+<td>3. One shared database</td>
+<td>no data migration</td>
+<td>stopping dm-database failed 100% of checkouts</td>
+</tr>
+<tr>
+<td>4. One shared library with every entity, every DTO and some pricing and fulfilment rules</td>
+<td>no duplicated classes</td>
+<td>3 of 7 features edited it, so all 14 deployables (13 services and the database process) rebuilt; S = 0 on 12 of 15 boundaries</td>
+</tr>
+<tr>
+<td>5. Every step on the synchronous path</td>
+<td>simple, read-your-writes</td>
+<td>11 of 12 stopped processes failed every checkout</td>
+</tr>
+<tr>
+<td>6. Compensation code instead of a transaction</td>
+<td>no distributed transaction</td>
+<td>refund and release steps that can themselves fail</td>
+</tr>
+<tr>
+<td>7. Read other services' tables</td>
+<td>fast to build</td>
+<td>dm-customer: 3 sync callers, 5 shared types, L = 0.40</td>
+</tr>
+</tbody>
+</table>
+<h3 id="24-build-03-microservices-and-what-changed">2.4 Build 03, microservices, and what changed</h3>
+<p><img src="shopcore/img/ms-checkout.png" alt="Microservices checkout" /></p>
+<table>
+<thead>
+<tr>
+<th>Build 02 decision</th>
+<th>Build 03 decision</th>
+<th>Measured effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>service per table</td>
+<td>service per bounded context; price, promotion and tax merged into pricing</td>
+<td>one quote per cart, E 0.50 became 0.91</td>
+</tr>
+<tr>
+<td>per-line remote calls</td>
+<td>the whole cart in one request</td>
+<td>33 calls became 3</td>
+</tr>
+<tr>
+<td>shared database</td>
+<td>each service owns its H2; read-only replicas fed by events</td>
+<td>catalog or customer down: 0% failed</td>
+</tr>
+<tr>
+<td>shared entity library</td>
+<td>each service owns its contracts</td>
+<td>shared domain types per service: up to 5 became 0</td>
+</tr>
+<tr>
+<td>everything synchronous</td>
+<td>OrderPlaced through a transactional outbox, retried, consumed idempotently</td>
+<td>blast radius 92% became 43%</td>
+</tr>
+<tr>
+<td>compensation code</td>
+<td>order and event commit in one local transaction</td>
+<td>no refund path after a failed follow-up step</td>
+</tr>
+<tr>
+<td>reading others' tables</td>
+<td>events carry the data the consumer needs</td>
+<td>ordering to inventory: L = 0.05</td>
+</tr>
+</tbody>
+</table>
+<h2 id="part-3-the-calculations-with-the-runs-own-numbers">Part 3. The calculations, with the run's own numbers</h2>
+<p><img src="shopcore/img/method.png" alt="How we measured" /></p>
+<h3 id="30-where-every-number-comes-from">3.0 Where every number comes from</h3>
+<p>Nothing in this article is typed by hand. Each number travels the same path: a probe or the load driver measures it, the harness writes it to a JSON file, <code>harness/analyze.py</code> applies the formula, and <code>harness/worked_examples.py</code> re-derives E, L, the score, RVx, wasted wait and USD from the stored per-call values and stops if any of them disagrees. <code>harness/robustness.py</code> then recomputes the separation with the shared-library rules switched off.</p>
+<table>
+<thead>
+<tr>
+<th>Number</th>
+<th>Measured by</th>
+<th>Raw field</th>
+<th>Formula applied in</th>
+<th>Stored as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>callee own work per call</td>
+<td><code>00-probe/.../ProbeFilter.java</code>: request time minus time blocked on its own outbound calls</td>
+<td><code>inbound[caller].selfNanos</code></td>
+<td><code>analyze.py</code> line 204</td>
+<td><code>cuts[].callee_self_ms_per_call</code></td>
+</tr>
+<tr>
+<td>caller wait per call</td>
+<td><code>00-probe/.../ProbeClients.java</code>: <code>System.nanoTime()</code> around each outbound call</td>
+<td><code>outbound[target].nanos</code>, <code>count</code></td>
+<td><code>analyze.py</code> line 203</td>
+<td><code>cuts[].caller_blocked_ms_per_call</code></td>
+</tr>
+<tr>
+<td><strong>E</strong></td>
+<td>ratio of the two above</td>
+<td></td>
+<td><code>analyze.py</code> line 189: <code>E = clamp(self_ns / out["nanos"])</code></td>
+<td><code>cuts[].E</code></td>
+</tr>
+<tr>
+<td><strong>S</strong></td>
+<td><code>changesets/F0x-*.patch</code>, the 7 recorded features</td>
+<td>modules each patch touches</td>
+<td><code>analyze.py</code> line 91, <code>semantic_distinctness()</code>, with shared-library propagation at lines 81 to 84: <code>1 - co / touched</code></td>
+<td><code>cuts[].S</code>, <code>S_co</code>, <code>S_touched</code></td>
+</tr>
+<tr>
+<td><strong>L</strong></td>
+<td>the source code: <code>import dev.shopcore.platform.*</code> and the call graph</td>
+<td>shared types, sync in/out, event links</td>
+<td><code>analyze.py</code> lines 196 and 197: <code>surface / 20</code>, capped at 1</td>
+<td><code>cuts[].L</code>, <code>cuts[].surface</code></td>
+</tr>
+<tr>
+<td>score and RVx</td>
+<td>E, S, L</td>
+<td></td>
+<td><code>harness/fulcrum_score.py</code> lines 15 and 20</td>
+<td><code>cuts[].score</code>, <code>cuts[].rvx</code></td>
+</tr>
+<tr>
+<td>p50, p95, p99</td>
+<td><code>harness/run_experiment.py</code>: wall-clock time of every checkout</td>
+<td><code>load.checkout_p95_ms</code></td>
+<td><code>run_experiment.py</code> lines 171 and 212</td>
+<td><code>outcomes.&lt;build&gt;.p95_ms</code></td>
+</tr>
+<tr>
+<td>checkouts per second at 16 closed-loop users</td>
+<td><code>run_experiment.py</code>: successful checkouts / wall time</td>
+<td><code>load.checkouts_per_s</code></td>
+<td><code>run_experiment.py</code> line 211</td>
+<td><code>outcomes.&lt;build&gt;.throughput_rps</code></td>
+</tr>
+<tr>
+<td>CPU per checkout</td>
+<td><code>ProbeRegistry.java</code> line 91: <code>getProcessCpuTime()</code> in every JVM</td>
+<td><code>cpuNanos</code></td>
+<td><code>analyze.py</code> line 154: summed over all processes / checkouts</td>
+<td><code>outcomes.&lt;build&gt;.cpu_ms_per_checkout</code></td>
+</tr>
+<tr>
+<td>USD per million</td>
+<td>CPU per checkout</td>
+<td></td>
+<td><code>analyze.py</code> lines 146 and 171, at USD 0.0425 per vCPU-hour</td>
+<td><code>outcomes.&lt;build&gt;.usd_per_million_checkouts</code></td>
+</tr>
+<tr>
+<td>wasted wait (DMC)</td>
+<td>caller wait and callee work</td>
+<td></td>
+<td><code>analyze.py</code> line 160: <code>max(0, wait - callee handling time)</code> summed over sync calls</td>
+<td><code>outcomes.&lt;build&gt;.dmc_wasted_ms_per_checkout</code></td>
+</tr>
+<tr>
+<td>blast radius</td>
+<td><code>run_experiment.py</code> line 223: stop each process, send 40 journeys, count failures</td>
+<td><code>drills.&lt;process&gt;.failed_share</code></td>
+<td><code>analyze.py</code> line 177: mean over processes</td>
+<td><code>outcomes.&lt;build&gt;.blast_radius</code></td>
+</tr>
+<tr>
+<td>AUC</td>
+<td>every boundary's score and its build</td>
+<td></td>
+<td><code>fulcrum_score.py</code> line 38, <code>rank_auc()</code></td>
+<td><code>auc</code></td>
+</tr>
+<tr>
+<td>worked steps</td>
+<td>the stored values above</td>
+<td></td>
+<td><code>harness/worked_examples.py</code></td>
+<td><code>results/worked.json</code></td>
+</tr>
+<tr>
+<td>Khan-family tests</td>
+<td>the stored values above</td>
+<td></td>
+<td><code>harness/khan_family.py</code></td>
+<td><code>results/khan_family.json</code></td>
+</tr>
+</tbody>
+</table>
+<p>Counts written by hand in the prose, each with its source: which modules each feature touched (<code>changesets/*.patch</code>, listed by <code>tools/make_change_folders.py</code>); 14 deployables in build 02 (13 services and the database process, <code>02-distributed-monolith/</code>); 3 of 7 features editing the shared library (<code>F01</code>, <code>F02</code>, <code>F03</code> patches); the KM3 level (section 3.9).</p>
+<p>Raw files: <code>results/raw/&lt;build&gt;-run1.json</code> (loopback) and <code>results/raw/&lt;build&gt;-run1-hop1000.json</code> (1 ms hop). Summaries: <code>results/summary.json</code> and <code>results/summary-hop1000.json</code>.</p>
+<h3 id="31-e-from-the-probes">3.1 E from the probes</h3>
+<p>A probe in every JVM times each incoming request (the callee's own work) and each outgoing call (the caller's wait). For an event hand-off the caller waits only for the outbox insert, so E = 1 by construction; on synchronous boundaries alone E separates the builds with AUC 0.733. Callee time includes CPU queueing on the shared machine, and in build 02 the JDBC time to the shared database counts as callee work.</p>
+<ul>
+<li><strong>dm-checkout → dm-price:</strong> E = 3.213 / 6.471 = <strong>0.496</strong>, called 3.0 times per checkout (once per cart line). About half of every call is HTTP stack, serialization and scheduling on one machine.</li>
+<li><strong>ms-ordering → ms-inventory:</strong> E = 74.425 / 83.538 = <strong>0.891</strong>, called once per checkout for the whole cart.</li>
+</ul>
+<p>Mean E over synchronous boundaries: <strong>0.68</strong> in the distributed monolith, <strong>0.90</strong> in microservices.</p>
+<h3 id="32-s-from-seven-real-feature-changes">3.2 S from seven real feature changes</h3>
+<p>Seven ordinary product changes were made in all three builds, each built, tested and recorded as a patch. A change to a shared library counts against every service that depends on it.</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Distributed monolith edits</th>
+<th>Microservices edits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F01 gift message</td>
+<td>checkout-svc, order-svc, platform-common</td>
+<td>ordering-svc</td>
+</tr>
+<tr>
+<td>F02 tax holiday</td>
+<td>platform-common, tax-svc</td>
+<td>pricing-svc</td>
+</tr>
+<tr>
+<td>F03 fuel surcharge</td>
+<td>platform-common</td>
+<td>fulfilment-svc, ordering-svc</td>
+</tr>
+<tr>
+<td>F04 free shipping for GOLD</td>
+<td>checkout-svc</td>
+<td>ordering-svc</td>
+</tr>
+<tr>
+<td>F05 high-value fraud review</td>
+<td>fraud-svc</td>
+<td>ordering-svc, payment-svc</td>
+</tr>
+<tr>
+<td>F06 longer holds in slow regions</td>
+<td>inventory-svc</td>
+<td>inventory-svc</td>
+</tr>
+<tr>
+<td>F07 tracking number</td>
+<td>order-svc</td>
+<td>ordering-svc</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>dm-checkout → dm-customer:</strong> 3 features touched dm-customer (all through platform-common), 3 of them also touched another service: S = 1 − 3/3 = <strong>0.00</strong>.</li>
+<li><strong>ms-ordering → ms-inventory:</strong> 1 feature touched ms-inventory (F06) and nothing else: S = <strong>1.00</strong>.</li>
+</ul>
+<p><img src="shopcore/img/local-changes.svg" alt="Deployables per feature" /></p>
+<h3 id="33-l-from-the-coupling-surface">3.3 L from the coupling surface</h3>
+<p>L = min(1, (shared domain types + sync dependencies + sync callers + 0.5 × event links) / 20).</p>
+<ul>
+<li><strong>dm-checkout → dm-customer:</strong> 5 shared domain types + 0 dependencies + 3 sync callers + 0 events = 8, so L = 8 / 20 = <strong>0.40</strong>.</li>
+<li><strong>ms-ordering → ms-customer (event):</strong> 0 + 0 + 0 + 0.5 × 1 = 0.5, so L = <strong>0.025</strong>.</li>
+</ul>
+<p>Team capacity is constant here, so by the paper's Proposition 7 this L is structural and is reported as structural.</p>
+<h3 id="34-the-score-and-rvx-step-by-step">3.4 The score and RVx, step by step</h3>
+<p><strong>dm-checkout → dm-customer</strong></p>
+<ul>
+<li>score = (0.868 + 0.000 + 1 − 0.400) / 3 = <strong>0.489</strong>, banded at-risk</li>
+<li>RVx_raw = 0.868^1.2 × 0.000 / (0.400^0.8 + 0.1) = 0.000, so RVx = <strong>0.000</strong>. Weakest signal: S.</li>
+</ul>
+<p><strong>ms-ordering → ms-inventory</strong></p>
+<ul>
+<li>score = (0.891 + 1.000 + 1 − 0.050) / 3 = <strong>0.947</strong>, banded optimal</li>
+<li>RVx_raw = 0.871 / 0.191 = 4.557, so RVx = <strong>0.820</strong>. Weakest signal: E.</li>
+</ul>
+<h3 id="35-khans-law-on-a-measured-boundary">3.5 Khan's Law on a measured boundary</h3>
+<p>Starting from ms-ordering → ms-inventory as measured, change exactly one signal:</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Score</th>
+<th>Band</th>
+<th>RVx</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>as measured</td>
+<td>0.947</td>
+<td>optimal</td>
+<td>0.820</td>
+</tr>
+<tr>
+<td>E falls to 0.10</td>
+<td>0.683</td>
+<td>at-risk</td>
+<td>0.248</td>
+</tr>
+<tr>
+<td>S falls to 0</td>
+<td>0.614</td>
+<td>at-risk</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td>L rises to 1.0</td>
+<td>0.630</td>
+<td>at-risk</td>
+<td>0.442</td>
+</tr>
+</tbody>
+</table>
+<p>RVx shows the paper's asymmetry: S failing collapses it to 0 and E failing cuts it by about 70%, while L failing only lowers it to the at-risk band. The equal-weight score keeps every single failure in the at-risk band, which is why the weakest signal, not the total, names the fix.</p>
+<h3 id="36-distributed-monolith-cost">3.6 Distributed-Monolith Cost</h3>
+<p>Summed over every synchronous boundary, wasted wait per checkout = Σ calls × (caller wait − callee handling time), so time a callee spends waiting on its own downstream call is counted once, at that downstream link = <strong>136.8 ms</strong> in the distributed monolith and <strong>24.3 ms</strong> in microservices. At N = 10,000,000 checkouts a month, W = N × t_total × (1 − E) comes to <strong>380</strong> against <strong>68</strong> wasted request-hours, with no price assumption.</p>
+<h3 id="37-cost">3.7 Cost</h3>
+<p>USD per million checkouts = CPU ms per checkout / 1000 × 1,000,000 / 3600 × USD 0.0425 per vCPU-hour: monolith <strong><span class="math inline">0.48 * *, <em>d</em><em>i</em><em>s</em><em>t</em><em>r</em><em>i</em><em>b</em><em>u</em><em>t</em><em>e</em><em>d</em><em>m</em><em>o</em><em>n</em><em>o</em><em>l</em><em>i</em><em>t</em><em>h</em> * *</span>4.49</strong>, microservices <strong>$1.23</strong>. CPU is summed over every process, so the distributed monolith pays for its 14 JVMs. Memory, instances, network and on-call time come on top.</p>
+<h3 id="38-saga-complexity-score">3.8 Saga Complexity Score</h3>
+<p>I = i / (i + 5): <strong>0.869</strong> for the distributed monolith's 33.2 interactions against <strong>0.375</strong> for microservices' 3. C and R are the same business transaction in both builds, so only the interaction term differs.</p>
+<h3 id="39-km3-estate-reading">3.9 KM3 estate reading</h3>
+<table>
+<thead>
+<tr>
+<th>Estate</th>
+<th>Boundaries</th>
+<th>DM band</th>
+<th>At risk</th>
+<th>Optimal</th>
+<th>Mean score</th>
+<th>Traffic-weighted</th>
+<th>S = 0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distributed monolith</td>
+<td>15</td>
+<td>5</td>
+<td>10</td>
+<td>0</td>
+<td>0.478</td>
+<td>0.486</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Microservices</td>
+<td>7</td>
+<td>0</td>
+<td>2</td>
+<td>5</td>
+<td>0.875</td>
+<td>0.875</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>The distributed monolith's weakest signal is S on every boundary, so one estate-level remedy, stop sharing the model, addresses all of them. This harness takes a team to KM3 Level 2 (instrumented).</p>
+<h3 id="310-the-fulcrum-loop-run-on-shopcore">3.10 The Fulcrum loop, run on ShopCore</h3>
+<ol type="1">
+<li><strong>Sense:</strong> probe timings, seven patches and the code's links on build 02; 15 boundaries scored.</li>
+<li><strong>Decide:</strong> 5 in the monolith band, 10 at risk, none optimal; weakest signal S everywhere, low E on per-line calls.</li>
+<li><strong>Actuate:</strong> re-cut by bounded context, own the data, drop the shared library, batch the three calls that must stay synchronous, move the rest to an outbox.</li>
+<li><strong>Verify:</strong> build 03 re-measured, mean score 0.478 → 0.875, 5 of 7 optimal. Verify also flagged two seams the redesign did not fix: ordering to payment and ordering to fulfilment.</li>
+</ol>
+<h2 id="part-4-the-proof">Part 4. The proof</h2>
+<h3 id="41-pre-registered-checks">4.1 Pre-registered checks</h3>
+<p>Fixed before the measured run (2,000 seeded journeys at 16 concurrent users, then a failure drill per process; repeated with 1,000 journeys and a modelled 1 ms hop on every remote call):</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Claim</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1</td>
+<td>every microservices boundary scores above every distributed-monolith boundary</td>
+<td><strong>FAIL</strong> (AUC 0.981)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>the diagnostic RVx agrees</td>
+<td><strong>FAIL</strong> (AUC 0.829)</td>
+</tr>
+<tr>
+<td>H3</td>
+<td>no distributed-monolith boundary banded optimal, no microservices boundary banded distributed monolith</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>H4</td>
+<td>the distributed monolith is worse on p95, CPU, blast radius and wasted wait</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>H5</td>
+<td>the score separates at least as well as counting calls</td>
+<td><strong>PASS</strong> (calls alone: AUC 0.833)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-outcomes">4.2 Outcomes</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Monolith</th>
+<th>Distributed monolith</th>
+<th>Microservices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>processes</td>
+<td>1</td>
+<td>14</td>
+<td>8</td>
+</tr>
+<tr>
+<td>checkout p50 / p95 (ms)</td>
+<td>31 / 195</td>
+<td>1093 / 1840</td>
+<td>241 / 475</td>
+</tr>
+<tr>
+<td>checkouts per second</td>
+<td>124</td>
+<td>13.2</td>
+<td>57.2</td>
+</tr>
+<tr>
+<td>CPU ms per checkout</td>
+<td>41</td>
+<td>380</td>
+<td>104</td>
+</tr>
+<tr>
+<td>sync calls per checkout</td>
+<td>0</td>
+<td>33.2</td>
+<td>3</td>
+</tr>
+<tr>
+<td>wasted wait per checkout (ms)</td>
+<td>0</td>
+<td>136.8</td>
+<td>24.3</td>
+</tr>
+<tr>
+<td>failed journeys under load</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>blast radius (mean failed share over the drilled processes: 12 in build 02, 7 in build 03)</td>
+<td>n/a</td>
+<td>92%</td>
+<td>43%</td>
+</tr>
+</tbody>
+</table>
+<p><img src="shopcore/img/local-latency.svg" alt="Latency" /> <img src="shopcore/img/local-cpu.svg" alt="CPU" /> <img src="shopcore/img/local-calls.svg" alt="Calls" /> <img src="shopcore/img/local-wasted.svg" alt="Wasted wait" /> <img src="shopcore/img/local-blast.svg" alt="Blast radius" /></p>
+<p><strong>Resilience.</strong> Stopping notification, customer or fulfilment did not fail a single microservices checkout; their events waited in the outbox. Catalog is not called during a journey at all (ordering serves reads from its replica), so stopping it cannot fail one. In the distributed monolith, stopping any service except notification, or the shared database, failed every checkout.</p>
+<p><strong>With a modelled network hop.</strong> I asked the probe for 1 ms per remote call; on this Windows machine each fast call actually gained a median of 9.1 ms (8.4 to 10.9 ms), most likely from timer resolution, so read this run as a heavy-network sensitivity check. Wasted wait per checkout rose to <strong>453 ms</strong> in the distributed monolith and <strong>69 ms</strong> in microservices, and the distributed monolith still used <strong>3.4x</strong> the CPU. The p95 ratio moved from 3.9x to 3.3x on half as many journeys, within what one run can resolve. No cross-machine network was measured in either run.</p>
+<h3 id="43-what-fulcrum-said">4.3 What Fulcrum said</h3>
+<p><img src="shopcore/img/local-scores.svg" alt="Scores" /></p>
+<table>
+<thead>
+<tr>
+<th>Scorer</th>
+<th>AUC (1.0 = perfect)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>deployment score</td>
+<td>0.981</td>
+</tr>
+<tr>
+<td>RVx (diagnostic)</td>
+<td>0.829</td>
+</tr>
+<tr>
+<td>E only</td>
+<td>0.886</td>
+</tr>
+<tr>
+<td>S only</td>
+<td>0.829</td>
+</tr>
+<tr>
+<td>1 − L only</td>
+<td>1.000</td>
+</tr>
+<tr>
+<td>baseline: −calls per checkout</td>
+<td>0.833</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How much of the separation is built in.</strong> 1 − L alone separated the builds perfectly, because L counts imports from the shared library that only build 02 has, and S charges every shared-library edit to all of build 02's deployables. <code>harness/robustness.py</code> switches those rules off:</p>
+<table>
+<thead>
+<tr>
+<th>Variant</th>
+<th>Score AUC</th>
+<th>RVx AUC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>as built</td>
+<td>0.981</td>
+<td>0.829</td>
+</tr>
+<tr>
+<td>L without shared domain types</td>
+<td>0.924</td>
+<td>0.829</td>
+</tr>
+<tr>
+<td>S from directly edited modules only</td>
+<td>0.743</td>
+<td>0.724</td>
+</tr>
+<tr>
+<td>both rules off</td>
+<td>0.676</td>
+<td>0.629</td>
+</tr>
+</tbody>
+</table>
+<p>The shared library is part of what makes build 02 a distributed monolith, so counting it is the point of the method. The table shows that the runtime signal and the direct co-change still separate the builds without it, with less margin. Read 0.98 as the instrument reporting the design I built.</p>
+<h3 id="44-why-h1-and-h2-failed">4.4 Why H1 and H2 failed</h3>
+<p>ms-ordering → ms-payment scored <strong>0.617</strong>: E = 0.902, L = 0.050, but S = 0.00 because feature F05 (fraud review for high-value orders) had to change both ordering and payment. dm-checkout → dm-inventory scored <strong>0.645</strong>. So one good boundary sits below the best bad ones. RVx multiplies by S and returns 0.000: the soft weakest-link collapse of Proposition 3, which also pulls good and bad boundaries together. It rests on one feature (F05), so it is a seam to watch rather than an established weakness. I report both strict checks as missed rather than changing them after the fact.</p>
+<h3 id="46-the-falsification-check-and-how-fulcrum-compares-with-established-metrics">4.6 The falsification check, and how Fulcrum compares with established metrics</h3>
+<p>Before the run I wrote three ways this result could be wrong (see "How to falsify this"). Check 2 says the claim fails if, with the shared-library rules removed from S and L, the score separates the builds no better than counting calls. <strong>That check was triggered:</strong> with both rules off the score's AUC is <strong>0.676</strong> and RVx's is 0.629, against 0.833 for counting calls.</p>
+<p>To put that in context, the same boundaries scored with established coupling metrics, using tie-aware AUC (a tie counts one half) and DeLong 95% intervals (<code>harness/baselines.py</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Scorer</th>
+<th>AUC</th>
+<th>95% interval</th>
+<th>misordered pairs</th>
+<th>tied pairs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fulcrum deployment score, as built</td>
+<td>0.981</td>
+<td>0.94 to 1.00</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Fulcrum RVx, as built</td>
+<td>0.829</td>
+<td>0.61 to 1.00</td>
+<td>6</td>
+<td>24</td>
+</tr>
+<tr>
+<td>Fulcrum score, shared-library rules off</td>
+<td>0.676</td>
+<td>0.35 to 1.00</td>
+<td>34</td>
+<td>0</td>
+</tr>
+<tr>
+<td>fewer calls per checkout</td>
+<td>0.833</td>
+<td>0.71 to 0.96</td>
+<td>0</td>
+<td>35</td>
+</tr>
+<tr>
+<td>lower synchronous fan-in + fan-out (structural coupling)</td>
+<td>0.867</td>
+<td>0.75 to 0.99</td>
+<td>0</td>
+<td>28</td>
+</tr>
+<tr>
+<td>lower logical coupling (co-changes, direct edits)</td>
+<td>0.424</td>
+<td>0.22 to 0.63</td>
+<td>26</td>
+<td>69</td>
+</tr>
+<tr>
+<td>no shared-library dependency (shared-model smell)</td>
+<td>1.000</td>
+<td>1.00 to 1.00</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What this means.</strong> In ShopCore the two builds differ above all in one design decision, the shared model library, and a single smell check ("does the callee import the shared library?") separates them perfectly. Fulcrum detects that decision through L and S, which is what it is designed to do, but this experiment cannot show that E and direct co-change add information beyond call counts and structural coupling: with only 15 and 7 boundaries, one design difference and seven features, the intervals are wide and the groups are separated by construction. The honest claim is therefore:</p>
+<ul>
+<li><strong>Shown here:</strong> the instrument is computable end to end on real code, its arithmetic and properties hold, and it flags a shared-model distributed monolith and names the remedy.</li>
+<li><strong>Not shown here:</strong> that the composite beats simpler coupling metrics. That needs boundaries whose quality is labelled independently of the signals, from systems that differ in more than one decision, which is the organic-production study the paper designs (H2).</li>
+</ul>
+<h3 id="47-open-loop-load-with-repeats">4.7 Open-loop load with repeats</h3>
+<p>A closed loop (16 users, each waiting for a reply before the next request) understates tail latency. So I also ran each build 3 times with <strong>open-loop</strong> load: journeys arrive at a fixed 8 per second whatever happened to earlier ones, and latency is measured from each journey's intended start, so waiting for a free worker counts (<code>--rate</code>, <code>harness/run_experiment.py</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Build</th>
+<th>p95 checkout ms, mean (95% interval)</th>
+<th>CPU ms per checkout, mean (95% interval)</th>
+<th>failed journeys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monolith</td>
+<td>40 (0 to 90)</td>
+<td>79 (35 to 124)</td>
+<td>0 of 1800</td>
+</tr>
+<tr>
+<td>Distributed monolith</td>
+<td>4067 (1186 to 6949)</td>
+<td>560 (417 to 703)</td>
+<td>68 of 1800</td>
+</tr>
+<tr>
+<td>Microservices</td>
+<td>197 (0 to 537)</td>
+<td>321 (182 to 460)</td>
+<td>0 of 1800</td>
+</tr>
+<tr>
+<td><strong>Distributed monolith ÷ microservices</strong></td>
+<td><strong>32.8x</strong> (0.0 to 102.2)</td>
+<td><strong>1.8x</strong> (1.1 to 2.4)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>At this arrival rate the distributed monolith fell behind: journeys queued and some timed out, while the monolith and microservices kept up. In every repeat its p95 was at least <strong>16x</strong> the microservices' (range 16.5x to 65.0x); with three repeats on a shared machine the interval on the mean is wide, so the per-run range is the better summary. The CPU ratio is smaller than in the closed-loop run because at a fixed arrival rate every build runs for the same time, so the idle CPU of 14 JVMs against 8 counts in both. A closed loop cannot show this, because it slows the arrivals down to whatever the system can serve. These runs shared the machine with other workloads (CPU about 70% busy before the run), so absolute latencies are higher than in the main run; each repeat ran the three builds back to back under the same conditions, which is what the ratios compare. The load generator still ran on the same machine.</p>
+<h3 id="45-questions-a-reviewer-should-ask">4.5 Questions a reviewer should ask</h3>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Is build 02 a strawman?</td>
+<td>Every decision in 2.3 is common migration practice, and it passes the same journeys with zero failures.</td>
+</tr>
+<tr>
+<td>Was the score tuned after seeing the data?</td>
+<td>Definitions, weights, bands and H1 to H5 were written before the measured run and not changed; H1 and H2 missed and are reported. The record is in this folder, not externally timestamped; the next run's protocol will be deposited with a hash first.</td>
+</tr>
+<tr>
+<td>Loopback hides network cost.</td>
+<td>It does, which favours build 02; 14 JVMs on one machine add CPU contention, which penalizes it. Section "How this is validated on AWS" lists what each run can and cannot show.</td>
+</tr>
+<tr>
+<td>One run only?</td>
+<td>One full measured run per setting. <code>harness/run_experiment.py --repeats 5</code> and <code>harness/repeats_summary.py</code> add mean and 95% intervals; they need an otherwise idle machine. Next after that: open-loop load and a separate load-generator host.</td>
+</tr>
+<tr>
+<td>Seven features is a short history.</td>
+<td>Yes, and it is why ordering to payment hit S = 0. Real estates should use 6 to 12 months.</td>
+</tr>
+<tr>
+<td>Is L really cognitive load?</td>
+<td>No. Capacity is constant, so L is structural (Proposition 7).</td>
+</tr>
+<tr>
+<td>Does this prove RVx predicts production outcomes?</td>
+<td>No. It is a known-groups test; the paper's organic-production study (H2) is still to be run.</td>
+</tr>
+<tr>
+<td>Does the composite beat simpler metrics?</td>
+<td>Not in this experiment: with the shared-library rules off it is below counting calls (section 4.6).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="part-5-every-khan-family-contribution-tested-on-shopcore">Part 5. Every Khan-family contribution, tested on ShopCore</h2>
+<p>The paper's Appendix E names fifteen contributions. Below, each one gets its claim, the formula, the numbers from this run substituted into it, where those numbers come from, and a verdict. The verdicts are computed by <code>harness/khan_family.py</code>:</p>
+<ul>
+<li><strong>tested-held</strong>: a claim that could have failed on this data, checked, and it held.</li>
+<li><strong>partly held</strong> / <strong>partly applied</strong>: the direction held or the method ran, but only part of the claim could be checked (D1: crossing overhead explains a minority of the latency gap; D6: only the interaction term of SCS was measured).</li>
+<li><strong>mixed</strong>: held as built, not with the shared-library rules switched off (D2).</li>
+<li><strong>verified</strong>: a mathematical property, confirmed numerically on every measured boundary.</li>
+<li><strong>illustrated</strong>: a what-if computed from a measured boundary.</li>
+<li><strong>computed</strong>: the quantity computed from measured data.</li>
+<li><strong>applied</strong>: the method run end to end on this system.</li>
+<li><strong>harness ready</strong>: the agentic experiment is built and runs on Amazon Bedrock (Part 9).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Contribution</th>
+<th>Paper</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Law</td>
+<td>Khan's Law of Service Granularity</td>
+<td>Sec 3</td>
+<td>illustrated</td>
+</tr>
+<tr>
+<td>D1</td>
+<td>The Granularity Paradox</td>
+<td>Sec 3</td>
+<td>partly held</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>The RVx Index</td>
+<td>Sec 5</td>
+<td>mixed</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>Soft weakest-link scoring, Propositions 1 to 7</td>
+<td>Sec 6</td>
+<td>verified</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>Operational definition of a microservice</td>
+<td>Sec 5.8</td>
+<td>applied</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>The Fulcrum loop</td>
+<td>Sec 8</td>
+<td>applied</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>Saga Complexity Score</td>
+<td>Sec 9</td>
+<td>partly applied</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>KM3 maturity model</td>
+<td>Sec 10</td>
+<td>applied</td>
+</tr>
+<tr>
+<td>D8</td>
+<td>Distributed-Monolith Cost</td>
+<td>Sec 18.5</td>
+<td>computed</td>
+</tr>
+<tr>
+<td>D9</td>
+<td>Khan Microservice Granularity Pattern</td>
+<td>App E.1</td>
+<td>applied</td>
+</tr>
+<tr>
+<td>D10</td>
+<td>RVx-A</td>
+<td>Sec 11.5</td>
+<td>computed</td>
+</tr>
+<tr>
+<td>D11</td>
+<td>Model-tool mirroring hypothesis</td>
+<td>Sec 11.5</td>
+<td>harness ready</td>
+</tr>
+<tr>
+<td>D12</td>
+<td>Verified Agentic Action</td>
+<td>Sec 11.6</td>
+<td>harness ready</td>
+</tr>
+<tr>
+<td>D13</td>
+<td>Adaptive Tool Surfacing</td>
+<td>Sec 11.7</td>
+<td>harness ready</td>
+</tr>
+<tr>
+<td>Corollary</td>
+<td>Khan's Mirroring Corollary</td>
+<td>Sec 11.5</td>
+<td>harness ready</td>
+</tr>
+</tbody>
+</table>
+<h3 id="law-khans-law-of-service-granularity-illustrated">Law: Khan's Law of Service Granularity (illustrated)</h3>
+<p><strong>Claim.</strong> A boundary is only as valuable as its weakest dimension.</p>
+<p><strong>Test.</strong> Take a measured healthy boundary, ms-ordering → ms-inventory (E = 0.891, S = 1.000, L = 0.050, from <code>results/summary.json</code>, <code>cuts[]</code>), and break exactly one signal, keeping the other two as measured.</p>
+<ul>
+<li>As measured: score = (0.891 + 1.000 + 1 − 0.050) / 3 = <strong>0.947</strong>, optimal; RVx 0.820.</li>
+<li>E → 0.10: score = (0.100 + 1.000 + 1 − 0.050) / 3 = <strong>0.683</strong>, no longer optimal; RVx 0.248.</li>
+<li>S → 0: score = (0.891 + 0 + 1 − 0.050) / 3 = <strong>0.614</strong>; RVx = 0.891^1.2 × 0 / (0.050^0.8 + 0.1) = <strong>0.000</strong>.</li>
+<li>L → 1: score = (0.891 + 1.000 + 1 − 1) / 3 = <strong>0.630</strong>; RVx 0.442.</li>
+</ul>
+<p>Breaking any single dimension removed the boundary from the optimal band, and in the distributed monolith the weakest signal of all 15 boundaries is S (15 of 15): good E did not save them. RVx shows the paper's stated asymmetry. E or S failing collapses it; L failing lowers it to the at-risk band without collapsing it (Proposition 3 remark).</p>
+<h3 id="d1-the-granularity-paradox-partly-held">D1: The Granularity Paradox (partly held)</h3>
+<p><strong>Claim (Sec 3.3).</strong> Cost ≈ k + m × o: a split crossed <em>m</em> times per transaction with per-crossing overhead <em>o</em> adds m × o, and if the coupling stays, no independence is bought.</p>
+<p><strong>Numbers.</strong> <em>m</em> = sync calls per checkout (<code>outcomes.&lt;build&gt;.remote_calls_per_checkout</code>); m × o = wasted wait per checkout (<code>outcomes.&lt;build&gt;.dmc_wasted_ms_per_checkout</code>); o = (m × o) / m.</p>
+<ul>
+<li>Distributed monolith: m = 33.19, o = 136.8 / 33.19 = 4.12 ms, so m × o = <strong>136.8 ms</strong> per checkout.</li>
+<li>Microservices: m = 3.0, o = 8.10 ms, so m × o = <strong>24.3 ms</strong>.</li>
+<li>Median checkout: monolith 31 ms, distributed monolith 1093 ms, microservices 241 ms.</li>
+<li>Independence bought: none. S = 0 on 12 of 15 distributed-monolith boundaries, and a shared-model feature redeployed 14 deployables.</li>
+</ul>
+<p>The distributed monolith paid 137 ms of crossing overhead per checkout against 24 ms, and kept the coupling. That overhead is 13% of its median gap to the monolith; the rest is queueing and CPU contention among 14 JVMs, which the k + m × o arithmetic does not model.</p>
+<h3 id="d2-the-rvx-index-mixed-with-a-caveat">D2: The RVx Index (mixed, with a caveat)</h3>
+<p><strong>Claim.</strong> One bounded composite separates healthy boundaries from distributed monoliths.</p>
+<p><strong>Numbers</strong> (<code>summary.json</code>, <code>auc</code>): deployment score AUC <strong>0.981</strong>, RVx 0.829, E alone 0.886, S alone 0.829, and the trivial baseline "fewer calls is better" 0.833. The additive deployment score beat the baseline as built; RVx was level with it (0.829 against 0.833). With the shared-library rules switched off, the score fell to 0.676, below the baseline, so the verdict is mixed (section 4.6). The stricter pre-registered claim, perfect separation (H1 and H2), failed; section 4.4 shows the two boundaries responsible.</p>
+<h3 id="d3-soft-weakest-link-scoring-and-propositions-1-to-7-verified">D3: Soft weakest-link scoring and Propositions 1 to 7 (verified)</h3>
+<p>Checked numerically on all <strong>22</strong> measured boundaries, with β = 1.2, α = 0.8, ε = 0.1:</p>
+<table>
+<thead>
+<tr>
+<th>Proposition</th>
+<th>Check on the measured boundaries</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Boundedness</td>
+<td>every RVx in [0, 10/11 = 0.909); highest measured 0.868</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>2 Monotonicity</td>
+<td>raise E or S by 0.01, or lower L by 0.01, on each boundary: RVx rose in 16 of 16 cases</td>
+<td>16 / 16</td>
+</tr>
+<tr>
+<td>3 Weakest-link collapse</td>
+<td>all 14 boundaries with S = 0 have RVx = 0, whatever their E and L</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>4 Exponent identifiability</td>
+<td>doubling every exponent kept the order of 230 of 231 pairs; exact only when ε is negligible, as the paper says</td>
+<td>near-exact</td>
+</tr>
+<tr>
+<td>5 Ceiling from ε</td>
+<td>perfect E and S at the lowest measured L (0.025) give 0.868; the L → 0 limit is the cap itself, 0.909</td>
+<td>held</td>
+</tr>
+<tr>
+<td>6 Normalizer invariance</td>
+<td>ranking with x/(1+x) equals ranking with 1 − e^(−x) on every boundary pair</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>7 Degradation</td>
+<td>team capacity is constant here, so L is structural and reported as such</td>
+<td>applies</td>
+</tr>
+</tbody>
+</table>
+<p>(A monotonicity step is skipped when that signal is already at its limit, E or S = 1 or L = 0, and on boundaries with E or S = 0, where RVx is 0 by Proposition 3.)</p>
+<h3 id="d4-operational-definition-of-a-microservice-applied">D4: Operational definition of a microservice (applied)</h3>
+<p><strong>Claim.</strong> A boundary earns the name microservice when its value clearly exceeds the distributed complexity it adds; otherwise it is a distributed-monolith fragment in function.</p>
+<p><strong>Numbers</strong> (<code>cuts[].band</code>): build 02 has 13 services plus the database process (14 deployables) and 15 boundaries: <strong>5</strong> in the distributed-monolith band, <strong>0</strong> optimal. Build 03 has 8 services and 7 boundaries: <strong>0</strong> fragments, <strong>5</strong> optimal. By the paper's definition, no boundary in build 02 clearly earns the name: it has 14 deployables (13 services and the database process), and every one of its boundaries is either a fragment or at risk.</p>
+<h3 id="d5-the-fulcrum-loop-applied">D5: The Fulcrum loop (applied)</h3>
+<p>Run once on ShopCore (section 3.10): mean score 0.478 before, 0.875 after; optimal boundaries 0 → 5 of 7; sync calls 33.19 → 3.0. Verify kept the change and flagged 2 remaining seams with S = 0.</p>
+<h3 id="d6-saga-complexity-score-partly-applied">D6: Saga Complexity Score (partly applied)</h3>
+<p>I = i / (i + 5), with i = sync interactions per checkout (<code>outcomes.&lt;build&gt;.remote_calls_per_checkout</code>): distributed monolith 33.19 / (33.19 + 5) = <strong>0.869</strong>, microservices 3.0 / (3.0 + 5) = <strong>0.375</strong>. With C and R the same business transaction in both builds, SCS(DM) / SCS(MS) = 2.32. Build 02 runs a high-SCS saga as a synchronous chain with hand-written compensation; build 03 keeps 3 steps under one coordinator and uses choreography for the rest, which is the split SCS points to. I counts synchronous calls; counting events or distinct interactions narrows the ratio, and C and R were not scored, so this is the interaction term only.</p>
+<h3 id="d7-km3-applied">D7: KM3 (applied)</h3>
+<p>Estate roll-up, weighted by calls per checkout: distributed monolith mean 0.478, traffic-weighted 0.486; microservices 0.875 and 0.875. Fix first, ranked by (1 - score) x calls per checkout: dm-checkout -&gt; dm-promotion (0.561) in build 02, and ms-ordering -&gt; ms-payment (0.617) in build 03. The harness reaches KM3 Level 2 (instrumented); Level 3 would need the score gating pull requests on a calibrated profile.</p>
+<h3 id="d8-distributed-monolith-cost-computed">D8: Distributed-Monolith Cost (computed)</h3>
+<p>W = N × t_total × (1 − E), summed over sync boundaries, is N × Σ calls × (wait − work). Per checkout: <strong>136.8 ms</strong> (recomputed) against 136.8 ms (stored by <code>analyze.py</code>) in the distributed monolith, and <strong>24.3 ms</strong> against 24.3 ms in microservices. At N = 10,000,000 checkouts: <strong>380</strong> against <strong>68</strong> wasted request-hours. The illustrative dollar overlay (CPU only) is $44.85 against $12.26 a month. The wasted-time core is demonstrated; the causal saving (the paper's H4) needs a before-and-after intervention on one live system.</p>
+<h3 id="d9-the-khan-microservice-granularity-pattern-applied">D9: The Khan Microservice Granularity Pattern (applied)</h3>
+<p>The umbrella method. In this experiment D2, D3, D4, D5, D6, D7 and D8 were all run on one system with one data set, which is what the pattern describes.</p>
+<h3 id="d10-to-d13-and-the-mirroring-corollary-computed-and-harness-ready">D10 to D13 and the Mirroring Corollary (computed and harness ready)</h3>
+<p>These are the agentic contributions. Part 9 builds the experiment for them: an MCP tool server and an LLM agent on Amazon Bedrock. The structural part of RVx-A is computed; the model run is pending, so no accuracy, token or latency results are reported yet.</p>
+<h2 id="part-6-the-benefits">Part 6. The benefits</h2>
+<table>
+<thead>
+<tr>
+<th>Build 03 against build 02</th>
+<th>Measured</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>p95 checkout</td>
+<td>3.9x faster</td>
+</tr>
+<tr>
+<td>checkouts per second at the same 16 users</td>
+<td>4.3x higher (follows from latency)</td>
+</tr>
+<tr>
+<td>compute per checkout</td>
+<td>73% less</td>
+</tr>
+<tr>
+<td>blocking calls per checkout</td>
+<td>33 → 3</td>
+</tr>
+<tr>
+<td>checkouts lost while one process is down</td>
+<td>92% → 43%</td>
+</tr>
+<tr>
+<td>deployables per feature</td>
+<td>F01 14 → 1, F02 14 → 1, F03 14 → 2, F04 1 → 1, F05 1 → 2, F06 1 → 1, F07 1 → 1</td>
+</tr>
+</tbody>
+</table>
+<p>The monolith was still the fastest and cheapest. Microservices are worth it when you need independent deployment, scaling or failure isolation, not by default.</p>
+<p><strong>Real-world cases that match.</strong></p>
+<ul>
+<li><strong>Amazon Prime Video</strong> moved a stream-monitoring tool from distributed components into a single process and reported an infrastructure cost reduction of over 90% (<a href="https://web.archive.org/web/20230323220106/https://www.primevideotech.com/video-streaming/scaling-up-the-prime-video-audio-video-monitoring-service-and-reducing-costs-by-90">Prime Video Tech blog, March 2023, archived</a>, on one Video Quality Analysis monitoring tool; covered by <a href="https://www.devclass.com/ci-cd/2023/05/05/reduce-costs-by-90-by-moving-from-microservices-to-monolith-amazon-internal-case-study-raises-eyebrows/1621790">DevClass</a> in May 2023; <a href="https://www.allthingsdistributed.com/2023/05/monoliths-are-not-dinosaurs.html">Werner Vogels</a>). It was one service, not all of Prime Video.</li>
+<li><strong>Segment</strong> (now part of Twilio; engineering blog, July 2018) consolidated over 140 per-destination services into one after shared-library changes had to be deployed across dozens of services (<a href="https://www.twilio.com/en-us/blog/developers/best-practices/goodbye-microservices">Goodbye Microservices</a>).</li>
+<li><strong>Istio</strong> 1.5 (March 2020) merged Pilot, Galley, Citadel and the sidecar injector into istiod because they were released, run and scaled together (<a href="https://istio.io/latest/blog/2020/istiod/">Istio blog</a>). Mixer was deprecated rather than merged, and the per-pod proxy stays outside istiod.</li>
+<li><strong>Google's Service Weaver</strong> (HotOS 2023) prototype reports up to 9× lower cost and 15× lower latency than a typical microservices deployment (<a href="https://sigops.org/s/conferences/hotos/2023/papers/ghemawat.pdf">HotOS 2023 paper</a>) when every component runs in one process; its default multi-process deployment gained about 2 to 3×. The project moved to maintenance mode in December 2024 and was archived in 2025 (<a href="https://github.com/ServiceWeaver/weaver">project status</a>), so read it as a research result.</li>
+</ul>
+<p><strong>Where a team uses Fulcrum.</strong> Before a split (estimate S and L from the monolith, model E from the planned calls); on every pull request (which boundary got worse, and which signal); in CI/CD (a gate on a calibrated band); and across the portfolio with KM3 (fix the lowest scores with the most traffic first).</p>
+<h2 id="part-7-what-each-build-costs-on-a-single-server-on-containers-and-on-serverless">Part 7. What each build costs on a single server, on containers and on serverless</h2>
+<p>Section 3.7 priced CPU only. Teams choose a deployment model, so <code>harness/deploy_cost.py</code> prices each build three ways from its <strong>measured per-service profile</strong> (<code>results/raw/&lt;build&gt;-run1.json</code>: CPU, heap, requests received, handling time and own work per process). Prices are illustrative public list prices in <code>harness/pricing.json</code>, with their source pages; no account or region is assumed, and every figure scales linearly if you put in your own.</p>
+<p><strong>Assumptions</strong> (all are arguments): 10,000,000 checkout journeys a month, sized for a peak of 50 journeys per second at 60% CPU utilization, 2 copies of everything for availability, 1024 MB functions. Servers and tasks are provisioned for the peak around the clock, while functions are billed per use at the monthly volume, so serverless is the cheapest column partly by construction. The serverless column prices no database; build 02's shared database would need a managed database on top.</p>
+<table>
+<thead>
+<tr>
+<th>Build</th>
+<th>Single server (2 VMs)</th>
+<th>Containers (one task per process)</th>
+<th>Serverless (one function per process)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monolith</td>
+<td>$248</td>
+<td>$288 (2 tasks)</td>
+<td>$24</td>
+</tr>
+<tr>
+<td>Distributed monolith</td>
+<td>$1,986</td>
+<td>$3,532 (28 tasks)</td>
+<td>$453</td>
+</tr>
+<tr>
+<td>Microservices</td>
+<td>$558</td>
+<td>$778 (16 tasks)</td>
+<td>$101</td>
+</tr>
+<tr>
+<td><strong>Distributed monolith ÷ microservices</strong></td>
+<td><strong>3.6x</strong></td>
+<td><strong>4.5x</strong></td>
+<td><strong>4.5x</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>How each column is computed.</strong></p>
+<ul>
+<li><strong>Single server:</strong> vCPUs per VM = peak × CPU per journey ÷ utilization, at least 2. The distributed monolith needs 380 ms of CPU per journey against 104 ms, so 32 vCPUs per VM against 9.</li>
+<li><strong>Containers:</strong> each process gets a task at the next valid size above its own CPU share at peak, with memory for the 384 MB heap limit plus 256 MB overhead. Rounding every process up to a valid task size costs many small services more, and the distributed monolith runs 28 tasks.</li>
+<li><strong>Serverless:</strong> every request a process receives is an invocation, billed for its whole handling time. Per checkout journey the distributed monolith makes <strong>38.2 invocations</strong> billed for <strong>2,257 ms</strong>, of which <strong>53% is a function waiting for another function</strong>. Microservices: 8.3 invocations and 507 ms. Monolith: 5 invocations and 85 ms.</li>
+</ul>
+<p><strong>What this shows.</strong></p>
+<ol type="1">
+<li><strong>Serverless amplifies a distributed monolith the most in absolute waiting</strong> (4.5x the microservices bill, 18.8x the monolith's). Synchronous chains bill the caller and the callee for the same wall-clock time: 1,195 ms of billed waiting per journey against 246 ms for microservices. Prime Video's monitoring service met a related cost: per-step orchestration and data hand-offs between serverless components.</li>
+<li><strong>Containers tax many processes.</strong> Every process is rounded up to a valid task size and runs two copies, whether it is busy or not.</li>
+<li><strong>On a single server the bill follows CPU</strong>, so the gap is the CPU gap from section 4.2.</li>
+<li><strong>The monolith is cheapest on every model.</strong> Distribution must buy something (independent deployment, isolation, scaling) to be worth it.</li>
+</ol>
+<p><strong>Limits of this model.</strong> It prices a measured local profile; it was not run on those platforms. It does not model cold starts, function CPU that scales with memory, container bin-packing, load balancers, NAT or data transfer, or reserved and savings-plan discounts. Sizing for 50 journeys per second extrapolates CPU linearly beyond the rate observed at 16 closed-loop users (capacity was not measured). Run <code>python harness/deploy_cost.py --help</code> to change any assumption.</p>
+<h2 id="part-8-the-fulcrum-pattern-playbook-ten-rules-for-anyone-building-microservices">Part 8. The Fulcrum pattern playbook: ten rules for anyone building microservices</h2>
+<p>Each rule comes from a measured difference between build 02 and build 03, names the Fulcrum signal that catches its violation, and says what to do.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Pattern</th>
+<th>Violation looks like</th>
+<th>Signal that catches it</th>
+<th>Measured in ShopCore</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Score before you split.</strong> Estimate S and L from the monolith's history and code, model E from the planned calls, before moving code.</td>
+<td>splitting along tables or packages</td>
+<td>S near 0 and high planned call count</td>
+<td>build 02's cut: S = 0 on 12 of 15 boundaries</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>One service per bounded context, not per table.</strong></td>
+<td>price, promotion and tax as three services</td>
+<td>low E on many tiny calls</td>
+<td>dm-price E = 0.50, ms-pricing E = 0.91</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Batch the aggregate.</strong> Send the whole cart, not one call per line.</td>
+<td>calls per request grow with the input size</td>
+<td>calls per checkout, E</td>
+<td>33 calls became 3</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Commit with an outbox.</strong> Write the state change and its event in one local transaction.</td>
+<td>compensation code and dual writes</td>
+<td>blast radius, failure drills</td>
+<td>92% became 43%</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Replicate, don't call, for reference data.</strong> Keep a read-only copy fed by events.</td>
+<td>a remote read on every request</td>
+<td>sync callers in L, drills</td>
+<td>customer or catalog down: 0% of checkouts failed</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Own your contract.</strong> No shared entity or DTO library.</td>
+<td>one jar every service imports</td>
+<td>S (shared-library changes), L (shared types)</td>
+<td>a shared-model feature: 14 deployables became 1</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Keep the critical path short and explicit.</strong> Only steps that must succeed before the reply are synchronous.</td>
+<td>everything on the request path</td>
+<td>blast radius</td>
+<td>3 of 7 microservices can fail a checkout, by design</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Never chain synchronous functions on serverless.</strong></td>
+<td>function A waits on B waits on C</td>
+<td>E, wasted wait, billed waiting time</td>
+<td>modelled: 1,195 ms of billed waiting per journey against 246 ms</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Gate the boundary in CI.</strong> Fail or flag a pull request that lowers a boundary's score.</td>
+<td>regressions found in production</td>
+<td>the deployment score and its weakest signal</td>
+<td>F01 editing the shared library would be flagged against 13 services</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Re-measure after every redesign and watch the seams it flags.</strong></td>
+<td>celebrating a redesign without verifying</td>
+<td>the Fulcrum loop's Verify step</td>
+<td>ordering to payment and ordering to fulfilment still have S = 0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Choosing a deployment model with the same signals.</strong></p>
+<ul>
+<li>Mostly in-process work and one team: a <strong>monolith on a single server</strong> is the cheapest and fastest option here.</li>
+<li>High E and high S boundaries with independent scaling needs: <strong>containers</strong>, with services sized so the per-task minimum does not dominate.</li>
+<li>Event-driven, high-E, independent units with spiky load: <strong>serverless</strong>, but only with batched calls and events between functions, never synchronous chains (rule 8).</li>
+<li>Low E or low S anywhere: fix the boundary first. On every model here the distributed monolith costs 3.6x to 4.5x what microservices cost for the same work.</li>
+</ul>
+<h2 id="part-9-fulcrum-for-ai-agents-llms-and-mcp">Part 9. Fulcrum for AI agents, LLMs and MCP</h2>
+<p><strong>Status: proposal with a working harness.</strong> The surfaces and their structural RVx-A terms are measured. The Bedrock run that measures accuracy, tokens and latency has not been run yet, so this part reports no agent results.</p>
+<p>The paper's agentic extension (Sec 11.4 to 11.7) says an agent with too many overlapping tools behaves like a distributed monolith: extra round trips, confused tool choice, an overloaded context. The <code>agentic/</code> folder tests that on ShopCore's own business. An LLM agent quotes and checks out carts through a <strong>Model Context Protocol</strong> server (stdio transport, <code>tools/list</code> and <code>tools/call</code>; it uses the 2025-06-18 <code>initialize</code> lifecycle, which the 2026-07-28 revision replaces with sessionless discovery), and only the tool surface changes, the way only the service boundaries changed between builds 02 and 03.</p>
+<h3 id="91-the-four-tool-surfaces">9.1 The four tool surfaces</h3>
+<table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>Tools</th>
+<th>Schema tokens</th>
+<th>S_a (tool distinctness)</th>
+<th>L_a (context load)</th>
+<th>Mirrors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bounded</td>
+<td>4</td>
+<td>235</td>
+<td>1.00</td>
+<td>0.06</td>
+<td>build 03: one batched tool per bounded context</td>
+</tr>
+<tr>
+<td>sprawl</td>
+<td>24</td>
+<td>1266</td>
+<td>0.71</td>
+<td>0.32</td>
+<td>build 02: per-table tools with duplicates</td>
+</tr>
+<tr>
+<td>noisy</td>
+<td>48</td>
+<td>2308</td>
+<td>0.71</td>
+<td>0.58</td>
+<td>a tool estate grown without governance</td>
+</tr>
+<tr>
+<td>adaptive</td>
+<td>12 of 48</td>
+<td>590</td>
+<td>0.42</td>
+<td>0.15</td>
+<td>Adaptive Tool Surfacing (D13)</td>
+</tr>
+</tbody>
+</table>
+<p>S_a = 1 − share of visible tools with a functional duplicate (<code>get_price</code>, <code>lookup_price</code>, <code>get_price_legacy</code> answer the same question; <code>get_promotion_v2</code> returns a stale feed). L_a = schema tokens ÷ an attention budget of 4,000 tokens. Both are measured from the surfaces themselves (<code>agentic/analyze_agentic.py</code>). For the adaptive surface, S_a is computed on the 12 tools actually surfaced for a quote and a checkout task: retrieval picks the relevant tools, duplicates included, so S_a falls even though L_a falls. Going from 4 to 48 tools multiplies the schema the model must carry in every turn by about ten, and Adaptive Tool Surfacing cuts it back by three quarters before the model sees the task.</p>
+<h3 id="92-how-each-agentic-contribution-is-run">9.2 How each agentic contribution is run</h3>
+<table>
+<thead>
+<tr>
+<th>Contribution</th>
+<th>Implementation in <code>agentic/</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D10 RVx-A</td>
+<td>E_a from the model's own token counts and round trips, S_a and L_a from the surface; RVx-A = r ÷ (1 + r), r = E_a^1.2 × S_a ÷ (L_a^0.8 + 0.1)</td>
+</tr>
+<tr>
+<td>D11 Model-tool mirroring</td>
+<td>one model, the same 40 tasks, four surfaces; accuracy, tokens, latency and tool errors per surface</td>
+</tr>
+<tr>
+<td>D12 Verified Agentic Action</td>
+<td>the agent declares the order total; the MCP server compares it with the actual order, payment and reservations, and rolls the transaction back on any mismatch</td>
+</tr>
+<tr>
+<td>D13 Adaptive Tool Surfacing</td>
+<td>BM25-style retrieval keeps the 12 tools that best match each task</td>
+</tr>
+<tr>
+<td>Mirroring Corollary</td>
+<td>the agent's reliability compared across the four surface structures</td>
+</tr>
+</tbody>
+</table>
+<p>The correct answer for every task comes from an oracle over the same database, never from the model, and every checkout is verified against the real rows it wrote.</p>
+<h3 id="93-run-it-on-amazon-bedrock">9.3 Run it on Amazon Bedrock</h3>
+<pre class="powershell"><code>python agentic/agent.py --provider scripted --tasks 4        # offline self-test of the harness
+python agentic/agent.py --provider bedrock --profile &lt;your-profile&gt; --region &lt;your-region&gt; --model &lt;bedrock-model-id&gt; --tasks 40
+python agentic/analyze_agentic.py                             # RVx-A, accuracy, tokens, latency per surface
+python harness/khan_family.py; python harness/write_article.py</code></pre>
+<p>The agent uses the Bedrock Converse API with tool use. The profile, region and model id are arguments; none of them is stored in the repository. After the Bedrock run, <code>khan_family.py</code> marks D10 to D13 as measured and this section fills in from <code>results/agentic/summary.json</code>.</p>
+<h3 id="94-the-fulcrum-playbook-for-agents-and-mcp-servers">9.4 The Fulcrum playbook for agents and MCP servers</h3>
+<ol type="1">
+<li><strong>One tool per bounded context, batched.</strong> <code>quote_cart</code> replaces seven per-table lookups, the way one pricing quote replaced price, promotion and tax calls in build 03.</li>
+<li><strong>No duplicate tools.</strong> Duplicates lower S_a and invite the model to pick a stale one.</li>
+<li><strong>Budget the schema.</strong> Keep L_a well below 1; every tool definition rides in every turn's prompt.</li>
+<li><strong>Surface adaptively.</strong> Retrieve the few relevant tools per task instead of exposing the whole estate.</li>
+<li><strong>Verify before commit.</strong> Have the agent declare the effect, compare it with the actual effect, and commit only on a match.</li>
+<li><strong>Gate new tools in CI.</strong> Score the server's RVx-A before a new tool ships, the same way a new service boundary is gated.</li>
+<li><strong>Watch the estate (KM3-A).</strong> Roll RVx-A up across every MCP server an agent fleet uses.</li>
+</ol>
+<h2 id="related-work-and-how-fulcrum-relates-to-it">Related work and how Fulcrum relates to it</h2>
+<p>Fulcrum combines signals that each have a literature of their own. These are the closest, and the ones a comparison should use:</p>
+<ul>
+<li><strong>Structural coupling for microservices.</strong> Panichella, Rahman and Taibi adapt structural coupling to microservices and validate it on 17 open-source projects (<a href="https://arxiv.org/abs/2103.04674">CLOSER 2021</a>). The fan-in plus fan-out baseline in section 4.6 is the simplest form of this idea.</li>
+<li><strong>Logical (change) coupling.</strong> Gall, Hajek and Jazayeri introduced coupling detected from release history (<a href="https://ieeexplore.ieee.org/document/738508">ICSM 1998</a>). Fulcrum's S is a per-boundary form of it.</li>
+<li><strong>Decomposition quality.</strong> Mono2Micro and later comparisons evaluate decompositions with Structural Modularity, Interface Number, Inter-partition Communication and Non-Extreme Distribution (<a href="https://arxiv.org/abs/2107.09698">Mono2Micro</a>; <a href="https://arxiv.org/abs/2601.23141">a 2026 comparative evaluation</a>).</li>
+<li><strong>Microservice anti-patterns and smells.</strong> Taibi, Lenarduzzi and Pahl's taxonomy of 20 anti-patterns includes wrong cuts and shared persistence (<a href="https://arxiv.org/abs/1908.04101">Microservices Anti-patterns: A Taxonomy</a>). Arcan detects three microservice smells, including shared persistence (<a href="https://dl.acm.org/doi/10.1145/3387906.3388625">TechDebt 2020</a>). The shared-library smell check in section 4.6 belongs to this family, and it separated ShopCore's builds on its own.</li>
+<li><strong>Validating a measure.</strong> Kitchenham, Pfleeger and Fenton's framework for software measurement validation (<a href="https://ieeexplore.ieee.org/document/489070">IEEE TSE 1995</a>) is the standard to hold RVx to; a known-groups test like this one is one strand of construct validity, not the whole of it.</li>
+<li><strong>Measuring latency.</strong> Open and closed load models behave very differently (<a href="https://www.usenix.org/conference/nsdi-06/open-versus-closed-cautionary-tale">Schroeder, Wierman and Harchol-Balter, NSDI 2006</a>), and a closed-loop generator hides the slowest periods (coordinated omission; see <a href="https://github.com/giltene/wrk2">wrk2</a>). Section 4.7 adds an open-loop run measured from each request's intended start.</li>
+</ul>
+<p>What Fulcrum adds to these is the combination at the unit of one boundary, the weakest-signal remedy, and the governance loop. Whether the combination predicts outcomes better than any one of them is the open question this experiment could not settle (section 4.6).</p>
+<h2 id="environment">Environment</h2>
+<table>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>Intel(R) Core(TM) Ultra 7 165U, 12 cores, 14 logical CPUs</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>31.4 GB</td>
+</tr>
+<tr>
+<td>OS</td>
+<td>Windows 11 (Microsoft Windows 11 Enterprise)</td>
+</tr>
+<tr>
+<td>Java</td>
+<td>openjdk version "21.0.12.1" 2026-08-18 LTS; -Xms128m -Xmx384m -XX:+UseSerialGC (every process)</td>
+</tr>
+<tr>
+<td>Spring Boot</td>
+<td>3.5.9</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>3.13.2</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>H2 in memory (one per process in build 03; one shared TCP server in build 02)</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>loopback 127.0.0.1 on one machine</td>
+</tr>
+<tr>
+<td>Load</td>
+<td>closed loop, 16 concurrent users, no think time; 2,000 journeys, then 40 per failure drill</td>
+</tr>
+<tr>
+<td>Run recorded</td>
+<td>2026-12-25T00:55:08</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-this-is-validated-on-aws">How this is validated on AWS</h2>
+<p>ShopCore's numbers come from one machine. AWS evidence comes from two separate places, and it helps to keep them apart.</p>
+<p><strong>1. The paper's AWS benchmark (Sec 12.11), already run.</strong> The paper deployed a purpose-built estate of 36 boundaries as AWS Lambda functions with X-Ray tracing and least-privilege IAM. Local work, hop count, memory, code size and coupling cluster were drawn at random, and the estate was designed so that each signal drives its own outcome: synchronous hops drive tail latency, memory and code size drive cost, and coupling drives errors. Over five replications E tracked p95 latency, L tracked cost and S tracked the error rate, and a fused composite was the most robust scorer across domains. That establishes that the three signals can be measured on real AWS infrastructure and point the right way. Its change history was generated, so it is construct evidence, not organic-production evidence.</p>
+<p><strong>2. The ShopCore AWS runner in <code>aws/</code>, ready to run.</strong> Terraform starts one EC2 instance from the latest Amazon Linux 2023 image, runs all three builds one after another with three repeats, uploads the raw results to a private S3 bucket and terminates itself. It is built to run in a dev account safely:</p>
+<ul>
+<li><strong>No inbound access.</strong> The security group has no inbound rules and allows outbound HTTPS and HTTP only; there is no SSH key. IMDSv2 is required with hop limit 1.</li>
+<li><strong>Least privilege.</strong> The instance role can read <code>bundle/*</code> and write <code>results/*</code> in one bucket, and nothing else.</li>
+<li><strong>Private, temporary storage.</strong> The bucket blocks public access, enforces TLS, is encrypted and versioned, and expires objects after 7 days. The root volume is encrypted and deleted on termination.</li>
+<li><strong>Cost cannot run away.</strong> A hard stop powers the instance off after <code>max_runtime_minutes</code>, and shutdown terminates it.</li>
+<li><strong>No environment data in the repository.</strong> Region, instance type, profile and account id are required variables with placeholders in <code>terraform.tfvars.example</code>; <code>allowed_account_ids</code> makes Terraform refuse any other account. <code>tools/scan_cloud.py</code> and <code>tools/scan_secrets.py</code> check the repository for regions, instance types, ARNs, account ids and keys.</li>
+</ul>
+<p><strong>What the runner adds:</strong> three repeats on cloud hardware and Linux timers, so the AUC and the latency ratios get run-to-run intervals, and a <code>host.json</code> record of the instance type, vCPU count and Java version. <strong>What it does not add:</strong> a network between services (all processes still talk over 127.0.0.1 on one host), Lambda or container billing (Part 7 stays a model), multi-host failure behaviour, a managed database, or organic change history. Measuring a real network needs one service per instance or per task; that layout is the natural next step for the runner.</p>
+<p>To run it: build with <code>mvn package</code>, run <code>python aws/make_bundle.py</code>, fill in every placeholder in <code>aws/terraform/envs/dev/terraform.tfvars</code>, then <code>terraform init</code>, <code>terraform plan</code>, <code>terraform apply</code>, fetch the results, analyze them with <code>python harness/analyze.py --raw results/aws/raw --out results/aws</code>, and <code>terraform destroy</code>. <code>aws/README.md</code> has the exact commands.</p>
+<h2 id="threats-to-validity">Threats to validity</h2>
+<ul>
+<li><strong>Internal.</strong> One author designed both builds and all seven features, and build 02's shared library holds some business rules, which made features F02 and F03 touch it. Each setting ran once, on one machine.</li>
+<li><strong>Construct.</strong> L is structural (team capacity is constant) and counts the shared-library imports that define build 02. S comes from zero to four feature changes per service. E includes CPU queueing and, in build 02, database time. The modelled hop ran at about 9 ms per fast call, not 1 ms.</li>
+<li><strong>Conclusion.</strong> 15 distributed-monolith and 7 microservices boundaries, some sharing a callee. Bootstrap 95% intervals: score AUC 0.91 to 1.00, RVx AUC 0.60 to 1.00 (optimistic, because those boundaries are not independent).</li>
+<li><strong>Measurement.</strong> CPU per checkout counts every process's CPU from the probe reset to the metrics read, including idle and background time over the run; a slower build runs longer, so it is charged more idle CPU. The ratios are therefore an upper estimate of the CPU gap.</li>
+<li><strong>External.</strong> One Java and Spring domain, in-memory H2, loopback, closed-loop load (an open-loop check is in section 4.7).</li>
+</ul>
+<h2 id="how-to-falsify-this">How to falsify this</h2>
+<p>The result should be considered wrong if any of these happens:</p>
+<ol type="1">
+<li>Over five repeats, the lower 95% bound of the deployment score's AUC falls below 0.8.</li>
+<li>With the shared-library rules removed from S and L, the score separates no better than counting calls.</li>
+<li>A distributed monolith built independently, without a shared library, scores at risk or better on most boundaries while showing the same p95, CPU and blast-radius penalties.</li>
+</ol>
+<h2 id="limits">Limits</h2>
+<ul>
+<li><strong>Known-groups test.</strong> I built both designs, so this shows the measurement and the score agree with a known answer, not that the score predicts outcomes on an organically grown system.</li>
+<li><strong>One machine, loopback network.</strong> Loopback hides network cost, which favours the distributed monolith; 14 JVMs sharing one CPU add contention, which penalizes it.</li>
+<li><strong>Seven features</strong> is a short history for S.</li>
+<li><strong>L is structural:</strong> team capacity is held constant.</li>
+</ul>
+<h2 id="use-it-on-your-own-system-a-call-for-participants">Use it on your own system: a call for participants</h2>
+<ol type="1">
+<li><strong>E:</strong> from OpenTelemetry, Jaeger or X-Ray traces, divide the callee span's self time by the caller's client span time.</li>
+<li><strong>S:</strong> from 6 to 12 months of git history, count changes that also touched another service, and count shared-library changes against every dependant.</li>
+<li><strong>L:</strong> count shared-model imports, synchronous dependencies and callers; add team capacity if you have it.</li>
+<li><strong>Score</strong> with <code>harness/fulcrum_score.py</code> or the <a href="https://vaquarkhan.github.io/fulcrum-rxy/calculator.html">calculator</a>.</li>
+<li><strong>Share</strong> an anonymised table (boundary, E, S, L, plus p95, error rate, cost, deployment frequency if you have them). That is the organic-production evidence the paper's protocol asks for.</li>
+</ol>
+<h2 id="ide-prompts-to-reproduce-or-extend">IDE prompts to reproduce or extend</h2>
+<ul>
+<li><em>"Open <code>fulcrum/README.md</code>, build with <code>mvn package</code>, run <code>harness/run_experiment.py</code>, then <code>harness/analyze.py</code> and <code>harness/worked_examples.py</code>, and summarise <code>results/RESULTS.md</code>."</em></li>
+<li><em>"Using <code>tools/features.py</code> as a model, add an F08 feature to all three builds, record it with <code>tools/record.ps1 -Name F08-...</code>, and report how S changes."</em></li>
+<li><em>"Rerun with <code>--hop-delay-micros 2000</code> and compare the distributed monolith's wasted wait to the loopback run."</em></li>
+<li><em>"Read <code>03-microservices/ordering-svc/.../app/CheckoutService.java</code> and explain which three calls the checkout waits for, and why each cannot be an event."</em></li>
+</ul>
+<h2 id="conclusion">Conclusion</h2>
+<p>The paper gave the instrument and the law; this experiment put both against real code. The distributed monolith was not a strawman. It was the shortest path from a working monolith to a diagram with many boxes, and it was slower, costlier and more fragile than both alternatives. The fix came from boundaries drawn where the data and the change actually separate, with the remaining calls batched and everything else made asynchronous. Fulcrum's three signals saw that from the outside, from timings, change history and coupling, and they also named the two seams the good design still gets wrong. Every number here regenerates from this folder, so check it yourself, or better, run it on your own system and tell me what you find.</p>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>The paper: <a href="https://zenodo.org/records/23284522">Fulcrum: Quantitative, Governed Granularity for Microservice Boundaries with the RVx Index</a></li>
+<li><em>Microservices Recipes: The Architect's Field Guide</em>, the free book where Fulcrum appears as the Adaptive Granularity Governance chapter: <a href="https://vaquarkhan.github.io/microservices-recipes-a-free-gitbook/">read online</a>, <a href="https://github.com/vaquarkhan/microservices-recipes-a-free-gitbook">source on GitHub</a></li>
+<li>Code, calculator and lab: <a href="https://github.com/vaquarkhan/fulcrum-rxy">github.com/vaquarkhan/fulcrum-rxy</a>, <a href="https://vaquarkhan.github.io/fulcrum-rxy/calculator.html">calculator</a>, <a href="https://vaquarkhan.github.io/fulcrum-rxy/lab.html">lab</a></li>
+</ul>
+<h2 id="how-to-cite-this-work">How to cite this work</h2>
+<p>If you use the paper, this experiment or the book, please cite it.</p>
+<ul>
+<li><strong>Paper:</strong> Khan, V. (2026). Fulcrum: Quantitative, governed granularity for microservice boundaries with the RVx Index. Zenodo. <a href="https://zenodo.org/records/23284522">https://zenodo.org/records/23284522</a></li>
+<li><strong>This experiment:</strong> Khan, V. (2026). ShopCore: a reproducible test of the Fulcrum / RVx Index on one shop built three ways [Software and report]. <a href="https://github.com/vaquarkhan/fulcrum-rxy">https://github.com/vaquarkhan/fulcrum-rxy</a></li>
+<li><strong>Book:</strong> Khan, V. (2026). Microservices recipes: The architect's field guide (Version 2.1). <a href="https://doi.org/10.5281/zenodo.22654421">https://doi.org/10.5281/zenodo.22654421</a></li>
+</ul>
+<pre class="bibtex"><code>@misc{khan2026fulcrum,
+  author = {Khan, Viquar},
+  title  = {Fulcrum: Quantitative, Governed Granularity for Microservice Boundaries with the RVx Index},
+  year   = {2026},
+  publisher = {Zenodo},
+  url    = {https://zenodo.org/records/23284522}
+}
+@misc{khan2026shopcore,
+  author = {Khan, Viquar},
+  title  = {ShopCore: a reproducible test of the Fulcrum / RVx Index on one shop built three ways},
+  year   = {2026},
+  url    = {https://github.com/vaquarkhan/fulcrum-rxy}
+}
+@book{khan2026recipes,
+  author = {Khan, Viquar},
+  title  = {Microservices Recipes: The Architect&#39;s Field Guide},
+  edition = {2}, version = {2.1}, year = {2026},
+  doi    = {10.5281/zenodo.22654421},
+  url    = {https://vaquarkhan.github.io/microservices-recipes-a-free-gitbook/}
+}</code></pre>
+<h2 id="learn-more">Learn more</h2>
+<p>Questions, collaboration, or data to share for the study: message me on <a href="https://www.linkedin.com/in/vaquar-khan-b695577/">LinkedIn</a>. Mentorship sessions are on <a href="https://adplist.org/mentors/vaquar-khan">ADPList</a>; my research record is on <a href="https://orcid.org/0009-0008-3592-4162">ORCID</a>.</p>
+<p><a href="https://vaquarkhan.github.io/microservices-recipes-a-free-gitbook/"><img src="shopcore/img/book/cover.png" alt="Microservices Recipes: The Architect&#39;s Field Guide" /></a></p>
+<p>Book online: <a href="https://vaquarkhan.github.io/microservices-recipes-a-free-gitbook/">https://vaquarkhan.github.io/microservices-recipes-a-free-gitbook/</a> · source on GitHub: <a href="https://github.com/vaquarkhan/microservices-recipes-a-free-gitbook">https://github.com/vaquarkhan/microservices-recipes-a-free-gitbook</a></p>
+<p><em>Microservices Recipes: The Architect's Field Guide</em>, free to read <a href="https://vaquarkhan.github.io/microservices-recipes-a-free-gitbook/">online</a> with its <a href="https://github.com/vaquarkhan/microservices-recipes-a-free-gitbook">source on GitHub</a> (DOI 10.5281/zenodo.22654421).</p>
+<h2 id="disclaimer">Disclaimer</h2>
+<ul>
+<li>This is independent research by the author. The views are his own and do not represent his employer or any other organization; it is not affiliated with or endorsed by any vendor named here.</li>
+<li>Experiment numbers come from the author's own runs on one machine, as described; they are a known-groups test, not a prediction for any production system.</li>
+<li>Prices are illustrative public list prices used to compare architectures; check your own provider and region before making a decision.</li>
+<li>Real-world cases are summarized from their public sources, which are cited; all product names and trademarks belong to their owners.</li>
+<li>The material is provided as is, without warranty of any kind. Measure your own system before acting on any number here.</li>
+</ul>
+<hr />
+<p><em>© 2026 Viquar Khan. All rights reserved. US Copyright registration via the Electronic Copyright Office (ECO), service request 1-15279518201.</em></p>
+</article>
+    <div class="related">
+      <a href="calculator.html"><b>Calculator</b>Score your own E, S and L.</a>
+      <a href="lab.html"><b>Lab</b>Watch a healthy cut and a chatty cut.</a>
+      <a href="https://zenodo.org/records/23284522" target="_blank" rel="noopener noreferrer"><b>Paper</b>Read the Fulcrum research on Zenodo.</a>
+    </div>
+  </div>
+</div>
+<footer><div class="wrap">
+  <b>Copyright &copy; 2026 Viquar Khan.</b> All rights reserved.
+  ORCID <a href="https://orcid.org/0009-0008-3592-4162" target="_blank" rel="noopener noreferrer">0009-0008-3592-4162</a>.
+</div></footer>
+<script>
+const bar=document.getElementById('progress');
+const links=[...document.querySelectorAll('.toc a')];
+const heads=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+function onScroll(){
+  const h=document.documentElement;
+  const max=h.scrollHeight-h.clientHeight;
+  bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+  let current=heads[0];
+  for(const el of heads){ if(el.getBoundingClientRect().top<120) current=el; }
+  links.forEach(a=>a.style.color='');
+  if(current){
+    const active=document.querySelector('.toc a[href="#'+current.id+'"]');
+    if(active) active.style.color='#33518a';
+  }
+}
+document.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+</script>
+</body>
+</html>
