@@ -27,7 +27,7 @@ blockquote{border-left:5px solid var(--blue);margin:14px 0;padding:6px 16px;back
 .stat b{display:block;font-size:28px;color:var(--blue)} .stat span{color:var(--muted);font-size:14px}
 .deckframe{width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:12px;background:#fff}
 footer{max-width:1000px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:13px}
-</style></head><body><nav><div class='wrap'><div class='brand'>Fulcrum <span>- ShopCore proof</span></div><div class='navlinks'><a href="index.html">Overview</a><a href="tutorial.html">Tutorial</a><a href="ai-agents.html">AI agents and MCP</a><a href="aws.html">AWS</a><a href="deck.html">Deck</a><a href="../index.html">Fulcrum home</a><a class='cta' href='../calculator.html'>Open calculator</a></div></div></nav><main><article><h1 id="run-the-proof-on-aws-terraform">Run the proof on AWS (Terraform)</h1>
+</style></head><body><nav><div class='wrap'><div class='brand'>Fulcrum <span>- ShopCore proof</span></div><div class='navlinks'><a href="index.html">Overview</a><a href="../article.html">Article</a><a href="tutorial.html">Tutorial</a><a href="ai-agents.html">AI agents and MCP</a><a href="aws.html">AWS</a><a href="deck.html">Deck</a><a href="../index.html">Fulcrum home</a><a class='cta' href='../calculator.html'>Open calculator</a></div></div></nav><main><article><h1 id="run-the-proof-on-aws-terraform">Run the proof on AWS (Terraform)</h1>
 <p>One temporary EC2 instance runs all three builds, one after another, on the same hardware. It uploads the raw results to a private S3 bucket and terminates itself. You download the results and run the same analysis as locally.</p>
 <h2 id="layout">Layout</h2>
 <pre><code>aws/

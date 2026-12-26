@@ -4,7 +4,7 @@ One real order platform (9 bounded contexts, about 6,000 lines of Java) built as
 **distributed monolith** and as **microservices**. Each build is the same shopper API, cut three ways,
 so the Fulcrum signals (E, S, L) can score every service boundary.
 
-- **Article with graphs:** `article/ARTICLE.md`
+- **Article with graphs:** `article/ARTICLE.md` and the Pages article at https://vaquarkhan.github.io/fulcrum-rxy/article.html
 - **The research:** Viquar Khan, *Fulcrum: Quantitative, Governed Granularity for Microservice
   Boundaries with the RVx Index* (https://zenodo.org/records/23284522)
 
@@ -99,7 +99,7 @@ real history and real traffic. See the article's limits section.
 
 - Paper: [Fulcrum: Quantitative, Governed Granularity for Microservice Boundaries with the RVx Index](https://zenodo.org/records/23284522)
 - Free book, *Microservices Recipes: The Architect's Field Guide*: [read online](https://vaquarkhan.github.io/microservices-recipes-a-free-gitbook/), [source on GitHub](https://github.com/vaquarkhan/microservices-recipes-a-free-gitbook)
-- Code, calculator and lab: [fulcrum-rxy](https://github.com/vaquarkhan/fulcrum-rxy), [tutorials](https://vaquarkhan.github.io/fulcrum-rxy/tutorials.html), [deck](https://vaquarkhan.github.io/fulcrum-rxy/deck.html), [calculator](https://vaquarkhan.github.io/fulcrum-rxy/calculator.html), [lab](https://vaquarkhan.github.io/fulcrum-rxy/lab.html)
+- Code, calculator and lab: [fulcrum-rxy](https://github.com/vaquarkhan/fulcrum-rxy), [article](https://vaquarkhan.github.io/fulcrum-rxy/article.html), [tutorials](https://vaquarkhan.github.io/fulcrum-rxy/tutorials.html), [deck](https://vaquarkhan.github.io/fulcrum-rxy/deck.html), [calculator](https://vaquarkhan.github.io/fulcrum-rxy/calculator.html), [lab](https://vaquarkhan.github.io/fulcrum-rxy/lab.html)
 
 ---
 
